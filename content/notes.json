@@ -627,5 +627,84 @@
         ]
       }
     ]
+  },
+  {
+    "slug": "confluence-parametric-roof-and-building-controls",
+    "date": "2026-11-28",
+    "project": "Project Confluence",
+    "title": "Project Confluence — A Parametric Roof and Per-Building Controls",
+    "summary": "Completing the modular building shell with a parametric roof, editable facade layouts on each placed building, and a centred actor origin.",
+    "tags": [
+      "Unreal Engine 5",
+      "Blueprint",
+      "Modular Environment"
+    ],
+    "hero": {
+      "src": "/assets/notes/confluence-parametric-roof-and-building-controls/building-shell-with-roof.webp",
+      "width": 1920,
+      "height": 1080,
+      "alt": "High-angle view of the finished modular shell in the district blockout, with a flat roof slab, two visible facades and a corner column running down to the ground.",
+      "caption": "Cover · The completed modular shell in the district blockout."
+    },
+    "media": [],
+    "body": [
+      {
+        "paragraphs": [
+          "I finished the first version of Confluence’s modular building system by adding a roof slab, exposing facade layouts on each building placed in the level, and moving the building origin to the centre of its footprint."
+        ]
+      },
+      {
+        "heading": "Closing the shell",
+        "paragraphs": [
+          "The previous iteration joined four modular facades with instanced corner columns. The new roof uses a single slab mesh that scales along the two facade spans. A pivot at one of its top corners lets the Blueprint place the top face at the height of the assembled walls. The slab stays 20 cm thick as the footprint changes.",
+          "In the comparison below, I reduced the depth from three bays to two while keeping the width at three bays and the height at two storeys. The roof shortens with the side facades and still meets the corners."
+        ],
+        "media": [
+          {
+            "layout": "paired",
+            "images": [
+              {
+                "src": "/assets/notes/confluence-parametric-roof-and-building-controls/roof-3-by-3.webp",
+                "width": 720,
+                "height": 887,
+                "alt": "Blueprint viewport showing the roof slab over a shell three bays wide and three bays deep. The settings below show Width Modules 3, Depth Modules 3 and Floor Count 2."
+              },
+              {
+                "src": "/assets/notes/confluence-parametric-roof-and-building-controls/roof-3-by-2.webp",
+                "width": 720,
+                "height": 887,
+                "alt": "Blueprint viewport from the same angle, showing a shorter roof over a shell three bays wide and two bays deep. The settings below show Width Modules 3, Depth Modules 2 and Floor Count 2."
+              }
+            ],
+            "caption": "Roof comparison · Two-storey shells at 3 × 3 and 3 × 2 bays, shown from the same Blueprint viewport angle."
+          }
+        ]
+      },
+      {
+        "heading": "Editing a building in the level",
+        "paragraphs": [
+          "I moved the layout controls from the child facade templates to BP_ModularBuilding. Each placed building stores its own width, depth, floor count, and four facade layouts. Opposite sides share the same bay count, and each side can arrange its solid walls, windows, and full-height openings independently. The parent Blueprint passes each layout to its facade and calls the same rebuild function.",
+          "The level screenshot shows how that works on two adjacent sides. Facade A has a full-height opening between two ground-floor windows. Facade B has a solid ground floor with two windows above."
+        ],
+        "media": [
+          {
+            "src": "/assets/notes/confluence-parametric-roof-and-building-controls/placed-building-facade-settings.webp",
+            "width": 1710,
+            "height": 1134,
+            "alt": "The 3 × 2, two-storey building next to its selected BP_ModularBuilding Details panel. Module Type A shows 0, 1, 0, 0, 2, 0 and Module Type B shows 2, 2, 0, 0. The left facade has a ground-floor opening between two windows, and the right facade has two windows above a solid ground floor.",
+            "caption": "Instance configuration · The selected 3 × 2 building in the Level Editor, with Facade A and Facade B expanded in Details.",
+            "disclosure": "View instance configuration",
+            "readableWidth": 900
+          }
+        ]
+      },
+      {
+        "heading": "Centring the building origin",
+        "paragraphs": [
+          "I grouped the span and wall-thickness calculations in CalculateDimensions. CenterAssembly then offsets the shared AssemblyRoot, which moves the facades, corner columns, and roof together. This puts the actor origin at the centre of the footprint, so I can place and rotate the building around its centre in the level.",
+          "With T0 accepted, I’m moving on to the first housing study beside V2 on the 50 m terrace. I’ll start with the building’s original massing and facade rhythm. Once those are established, I can see where a balcony, shade structure, or larger opening would serve a purpose in the retrofit."
+        ]
+      }
+    ]
   }
 ]
