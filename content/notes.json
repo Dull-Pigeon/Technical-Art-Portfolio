@@ -787,15 +787,15 @@
             "layout": "paired",
             "images": [
               {
-                "src": "/assets/notes/confluence-designing-architecture-to-adapt/balcony-initial.webp",
-                "width": 1680,
-                "height": 920,
+                "src": "/assets/notes/confluence-designing-architecture-to-adapt/balcony-initial.webp?v=20261206-crop",
+                "width": 1134,
+                "height": 1107,
                 "alt": "Two balconies recessed into the upper facade, with solid parapets and deep shadow around their rear openings."
               },
               {
-                "src": "/assets/notes/confluence-designing-architecture-to-adapt/balcony-refined.webp",
-                "width": 1680,
-                "height": 920,
+                "src": "/assets/notes/confluence-designing-architecture-to-adapt/balcony-refined.webp?v=20261206-crop",
+                "width": 1134,
+                "height": 1107,
                 "alt": "Matching view of the same two balcony positions, with shallow projecting slabs and the solid parapets removed."
               }
             ],
