@@ -136,6 +136,12 @@
         "paragraphs": [
           "Formal environment production began with the ProjectConfluence project and its first working level, L_District_Blockout_01, following the initial engine studies. The current Landscape covers approximately 252 × 504 meters, with three principal terrain elevations around 30m, 50m, and 70m. Initial graybox work establishes building masses, a local coastal tram corridor and station, bridge approaches, steep terrain, and distant-island context.",
           "The blockout prioritizes terrain hierarchy, transit alignment, architectural massing, and the relationship between inhabited terraces and the ocean. Within that framework, the current planning iteration examines how the station area, middle neighborhood street, upper residential zone, and connecting pedestrian routes might form a coherent district. These circulation proposals remain under evaluation."
+        ],
+        "links": [
+          {
+            "label": "Design reference · World and Design",
+            "url": "https://github.com/Dull-Pigeon/Project-Confluence-Public/blob/main/Documentation/World-and-Design.md"
+          }
         ]
       },
       {
@@ -312,6 +318,12 @@
             "caption": "Window-frame UV preparation · The frame geometry and its UV layout inspected in Blender.",
             "disclosure": "Supporting evidence / Window-frame UVs"
           }
+        ],
+        "links": [
+          {
+            "label": "Archived asset standard · Window Kit 1.1.0",
+            "url": "https://github.com/Dull-Pigeon/Project-Confluence-Public/blob/48c809e0517ce03310aaf1b3c20a787d091fdb84/Tools/Blender/WindowKit/README.md#fixed-asset-standard"
+          }
         ]
       },
       {
@@ -366,6 +378,16 @@
             "caption": "Window Kit in Blender · A wall, frame, and glass module shown alongside the tool’s parameter and export interface.",
             "disclosure": "Supporting evidence / Window Kit interface",
             "readableWidth": 900
+          }
+        ],
+        "links": [
+          {
+            "label": "Archived tool · Window Kit 1.1.0",
+            "url": "https://github.com/Dull-Pigeon/Project-Confluence-Public/tree/48c809e0517ce03310aaf1b3c20a787d091fdb84/Tools/Blender/WindowKit"
+          },
+          {
+            "label": "Current tool · Wall Kit",
+            "url": "https://github.com/Dull-Pigeon/Project-Confluence-Public/tree/main/Tools/Blender/WallKit"
           }
         ]
       },
@@ -453,6 +475,12 @@
         "heading": "Make each facade rebuildable",
         "paragraphs": [
           "Once the facade could contain different modules, I moved its generation logic into a callable function, RebuildFacade. It clears the existing Instanced Static Mesh instances before generating the new arrangement. The building Blueprint can use this function to update a child facade’s parameters and rebuild it with the same logic the facade uses on its own."
+        ],
+        "links": [
+          {
+            "label": "Archived system · T0 Facade Generation",
+            "url": "https://github.com/Dull-Pigeon/Project-Confluence-Public/blob/main/Documentation/Modular-Building-System.md#facade-generation"
+          }
         ]
       },
       {
@@ -552,6 +580,12 @@
             "disclosure": "PositionFacades · Facade B placement",
             "readableWidth": 3200
           }
+        ],
+        "links": [
+          {
+            "label": "Archived system · T0 Building Assembly",
+            "url": "https://github.com/Dull-Pigeon/Project-Confluence-Public/blob/main/Documentation/Modular-Building-System.md#building-assembly"
+          }
         ]
       }
     ]
@@ -589,6 +623,12 @@
             "height": 790,
             "alt": "High-angle view into the open building shell, showing the tops of all four walls and the near corner piece joining two facades. The lower walls extend past the bottom of the view.",
             "caption": "Corner placement · An instanced corner piece at the junction of the modular facades."
+          }
+        ],
+        "links": [
+          {
+            "label": "Archived system · T0 Corner Placement",
+            "url": "https://github.com/Dull-Pigeon/Project-Confluence-Public/blob/main/Documentation/Modular-Building-System.md#building-assembly"
           }
         ]
       },
@@ -703,6 +743,12 @@
         "paragraphs": [
           "I grouped the span and wall-thickness calculations in CalculateDimensions. CenterAssembly then offsets the shared AssemblyRoot, which moves the facades, corner columns, and roof together. This puts the actor origin at the centre of the footprint, so I can place and rotate the building around its centre in the level.",
           "With T0 accepted, I’m moving on to the first housing study beside V2 on the 50 m terrace. I’ll start with the building’s original massing and facade rhythm. Once those are established, I can see where a balcony, shade structure, or larger opening would serve a purpose in the retrofit."
+        ],
+        "links": [
+          {
+            "label": "Archived system · Modular Building System T0",
+            "url": "https://github.com/Dull-Pigeon/Project-Confluence-Public/blob/main/Documentation/Modular-Building-System.md"
+          }
         ]
       }
     ]
@@ -731,12 +777,6 @@
         "heading": "From System to Architecture",
         "paragraphs": [
           "I wrapped up the first version of the modular building system last week. It could assemble a four-sided shell and let me configure its proportions and window patterns directly in Unreal Engine. This week I used it at a specific address. Building 01 sits beside V2 on the middle terrace, where the district’s pedestrian routes meet an existing neighbourhood. Giving that shell an address also gave it a history, a street frontage, and a reason to change over time."
-        ],
-        "links": [
-          {
-            "label": "Previous note · A Parametric Roof and Per-Building Controls",
-            "url": "/notes/confluence-parametric-roof-and-building-controls/"
-          }
         ]
       },
       {
@@ -751,6 +791,12 @@
         "paragraphs": [
           "I’m working with three architectural conditions. Inherited buildings carry the proportions, materials, and everyday uses of the district before major adaptation. Retrofitted buildings retain that structure while taking on new uses or connections. Integrated New buildings can incorporate climate response and public circulation from the outset. V2 is where I’m exploring that last approach.",
           "Building 01 starts as an inherited mixed-use building with shops at street level and five residential floors above. Its original circulation runs through a stair annex at the end away from V2 and along a rear access gallery on the hillside. The retrofit would keep that route and add an external lift on the V2 side. A footbridge from V2 would also give the second floor a new public approach, making it possible to convert that former residential floor to shops. That change in access is what gives the retrofit a reason to exist."
+        ],
+        "links": [
+          {
+            "label": "Design reference · World and Design",
+            "url": "https://github.com/Dull-Pigeon/Project-Confluence-Public/blob/main/Documentation/World-and-Design.md#first-retrofit-building-study"
+          }
         ]
       },
       {
@@ -810,7 +856,7 @@
         ],
         "links": [
           {
-            "label": "Building System T0 reference",
+            "label": "Archived system · Modular Building System T0",
             "url": "https://github.com/Dull-Pigeon/Project-Confluence-Public/blob/main/Documentation/Modular-Building-System.md"
           }
         ]
@@ -841,12 +887,6 @@
         "paragraphs": [
           "In the last note, I blocked out a balcony for Building 01 on the middle terrace. I set its rear wall 1.5 m inside the facade and projected the slab 0.5 m toward the street. That study gave me a specific assembly problem to solve. The building facade establishes one line, while the back of the balcony and the front edge of the slab need to move independently of it.",
           "My first building system, T0, assembled a rectangular shell from four facade layouts. It gave me a working way to repeat windows and walls. For T1, I kept modular meshes and instanced placement, and changed what the layout describes. A row now specifies wall segments, balconies and reserved gaps. Each entry occupies a number of 2 m bays, and the floor assembly passes its position to the appropriate generator."
-        ],
-        "links": [
-          {
-            "label": "Previous note · Designing Architecture to Adapt",
-            "url": "/notes/confluence-designing-architecture-to-adapt/"
-          }
         ]
       },
       {

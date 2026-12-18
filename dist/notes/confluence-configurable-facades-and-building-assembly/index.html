@@ -13,7 +13,7 @@
 <h2 id="section-2">Make each facade rebuildable</h2>
 <p>Once the facade could contain different modules, I moved its generation logic into a callable function, RebuildFacade. It clears the existing Instanced Static Mesh instances before generating the new arrangement. The building Blueprint can use this function to update a child facade’s parameters and rebuild it with the same logic the facade uses on its own.</p>
 
-
+<div class="note-links"><a class="text-link action-link" href="https://github.com/Dull-Pigeon/Project-Confluence-Public/blob/main/Documentation/Modular-Building-System.md#facade-generation"><span class="action-label">Archived system · T0 Facade Generation</span></a></div>
 </section><section>
 <h2 id="section-3">Assemble a building corner</h2>
 <p>I used two facade actors to prototype a building corner in BP_ModularBuilding. The Blueprint uses module dimensions to calculate where the second facade sits relative to the first. In the editor test, I changed Building Module Width from 200 to 240 while keeping Width Modules at three. The wider setting increased the spacing between modules and moved the second facade, making the relationship between grid spacing and corner placement visible.</p><p>The next step is to test a change in the number of modules across the building (WidthModules). After that change, the facade’s column count, the length of its ModuleTypes array, and the corner position all need to agree. Once that behavior is verified, I can test the prototype against a more representative building layout in Confluence.</p>
