@@ -1019,22 +1019,11 @@
         ],
         "media": [
           {
-            "layout": "paired",
-            "images": [
-              {
-                "src": "/assets/notes/confluence-a-building-in-two-metre-bays/window-and-balcony.webp",
-                "width": 1536,
-                "height": 864,
-                "alt": "A single window beside a recessed balcony with two tall rear openings and five posts supporting its front rail."
-              },
-              {
-                "src": "/assets/notes/confluence-a-building-in-two-metre-bays/handrail-ends.webp",
-                "width": 1536,
-                "height": 864,
-                "alt": "Close view of two green handrails meeting opposite sides of the concrete divider between adjacent balconies."
-              }
-            ],
-            "caption": "One flat’s 6 m frontage and a closer view of the divider between the last two flats. The handrails reach the concrete while the posts stand back from it."
+            "src": "/assets/notes/confluence-a-building-in-two-metre-bays/handrail-ends.webp",
+            "width": 1536,
+            "height": 864,
+            "alt": "Close view of two green handrails meeting opposite sides of the concrete divider between adjacent balconies.",
+            "caption": "At the divider between the last two flats, the handrails reach the concrete while the posts stand back from it."
           }
         ]
       },
@@ -1135,15 +1124,6 @@
         "paragraphs": [
           "I defined the architectural rules, designed the three-panel editor and tested the interactions. ChatGPT helped plan the work. Codex led implementation and automated testing across Blueprints, the browser and the editor. It also helped write this note and capture the examples.",
           "I’ve accepted the configurator for this stage of production. The test shell leaves the interior open. Building 01 still needs to be assembled in the district, including its stair annex and hillside access gallery. For the retrofit, I plan to convert the second floor to shops and connect it to V2 by footbridge. Where should the entrance interrupt the rhythm of those four flats?"
-        ],
-        "media": [
-          {
-            "src": "/assets/notes/confluence-a-building-in-two-metre-bays/street-corner.webp",
-            "width": 1600,
-            "height": 900,
-            "alt": "Looking up from street level at the paired balconies, thin dividing walls and the vertical line of windows on the right corner.",
-            "caption": "Looking up at the assembly test from pedestrian height. The narrow divider separates the last two balconies on each floor, and a column of windows marks the turn."
-          }
         ]
       }
     ],
