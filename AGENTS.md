@@ -35,6 +35,10 @@ Use the shared action helper with restrained text links by default. Reserve the 
 
 Use the shared back helper for parent navigation. Title-case Selected Work consistently and keep visible keyboard focus. Homepage Notes has thin dividers below its heading and before About; preserve balanced spacing and the overall section gap. Maintain README's Visual interaction grammar when adding or editing content; don't revert primary/secondary roles or reintroduce duplicate CTAs.
 
+## Publication language
+
+Publish Portfolio documentation and site content in English only. This includes project pages, Development Notes, captions, alt text, navigation, and visible text in new screenshots and other media. Review both the authored sources and the rendered pages before publishing. Keep established project names, technical identifiers and stable URLs intact.
+
 ## Commit Messages
 
 Use only a concise, single-line English title for every Portfolio commit. Start with a capitalized imperative verb, describe the actual change and omit type prefixes and the final period. Leave the commit description empty. When preparing a squash merge, clear any auto-filled body, including PR text and commit lists.
