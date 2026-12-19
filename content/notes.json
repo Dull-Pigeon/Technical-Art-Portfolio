@@ -974,5 +974,186 @@
       }
     ],
     "media": []
+  },
+  {
+    "slug": "confluence-a-building-in-two-metre-bays",
+    "date": "2026-12-19",
+    "project": "Project Confluence",
+    "title": "Project Confluence — A Building in Two-Metre Bays",
+    "summary": "Four flats fit across a 24 m frontage, but the last balcony runs into the side wall. A six-storey assembly study traces that problem from a floor plan in the Building Configurator to the street view in Unreal Engine.",
+    "tags": [
+      "Unreal Engine 5",
+      "Procedural Architecture",
+      "Technical Art"
+    ],
+    "body": [
+      {
+        "heading": "The fourth balcony",
+        "paragraphs": [
+          "The arithmetic for Building 01 looked easy. The original design has shops at ground level and five residential storeys above. Four flats share the 24 m street frontage on each residential floor. Give each flat a 2 m window bay and a 4 m balcony, repeat the pair four times, and the last balcony ends exactly at the corner.",
+          "The first prototype of Building System T1 assembled a single row of walls and balconies. Wrapping that row around a 24 × 12 m footprint gave the last balcony a neighbour on the short side of the building. If the side wall starts at the corner, the two units overlap. Leaving the first side bay empty clears the overlap, but opens a gap in the wall.",
+          "The study above tries a different arrangement. Reversing the last pair puts the third and fourth balconies side by side, with a window at the end of the street front and a solid wall around the corner. It’s a small edit in plan. Repeated over five storeys, it gives the right-hand end of the building a much broader band of shadow."
+        ],
+        "links": [
+          {
+            "label": "Earlier study · Building Beyond the Facade Grid",
+            "url": "/notes/confluence-building-beyond-the-facade-grid/"
+          }
+        ],
+        "media": [
+          {
+            "src": "/assets/notes/confluence-a-building-in-two-metre-bays/residential-plan.webp",
+            "width": 988,
+            "height": 544,
+            "alt": "Rectangular plan with four green balcony spans along the lower edge. The last two touch, followed by a selected orange corner at the lower right.",
+            "caption": "Floor 03 in the Building Configurator. Read facade A from left to right. Each number counts 2 m bays. The selected corner takes the last bay of A and the first bay of B."
+          }
+        ]
+      },
+      {
+        "heading": "Where the handrail ends",
+        "paragraphs": [
+          "For the pre-retrofit frontage, I set the rear wall 1.5 m back and kept both slabs flush with the facade. Within the 2 m floor strip, that leaves room for a 20 cm rear wall and another 30 cm behind it. Splitting each side wall at the rear wall keeps the window modules at their full width.",
+          "The floor and ceiling can project independently. Extending the canopy changes the shade, but only the lower slab determines which edges need railings. A projecting floor gets side rails that meet the front rail at shared posts. Here, a single rail spans each recess.",
+          "When I checked the handrails in Unreal, I found small gaps at the walls. The posts need clearance for their base plates, but the rail needs to reach the concrete. Codex separated the two end conditions in the Blueprint. On a 4 m recessed balcony, the end posts sit 15 cm in from each end. The generator divides the 3.7 m between their centres into four intervals of 92.5 cm and spaces eight pickets within each one."
+        ],
+        "media": [
+          {
+            "layout": "paired",
+            "images": [
+              {
+                "src": "/assets/notes/confluence-a-building-in-two-metre-bays/window-and-balcony.webp",
+                "width": 1536,
+                "height": 864,
+                "alt": "A single window beside a recessed balcony with two tall rear openings and five posts supporting its front rail."
+              },
+              {
+                "src": "/assets/notes/confluence-a-building-in-two-metre-bays/handrail-ends.webp",
+                "width": 1536,
+                "height": 864,
+                "alt": "Close view of two green handrails meeting opposite sides of the concrete divider between adjacent balconies."
+              }
+            ],
+            "caption": "One flat’s 6 m frontage and a closer view of the divider between the last two flats. The handrails reach the concrete while the posts stand back from it."
+          }
+        ]
+      },
+      {
+        "heading": "A floor that turns the corner",
+        "paragraphs": [
+          "T1 now plans all four sides of a rectangular floor before placing the first wall. A corner belongs to the end of one facade and reserves the start of the next. The window bay in the fourth flat takes one bay in each direction. Its solid return forms one side of the window opening, keeping the frame and glass at their original size.",
+          "A larger corner exposed a problem that was hard to see from the street. In a separate test, a corner ran 6 m along the front and 4 m down the side. The side row correctly started 4 m in, but the slab filled the entire 6 × 4 m rectangle. Looking straight down, I could see the corners stepping into the space reserved for the interior.",
+          "The floor strip in that test was 2 m deep. Where both legs extend beyond that depth, two pieces now form an L. One covers 6 × 2 m and the other fills the remaining 2 × 2 m of the return. The 16 m² corner now meets both straight runs with a continuous inner edge."
+        ],
+        "media": [
+          {
+            "layout": "paired",
+            "images": [
+              {
+                "src": "/assets/notes/confluence-a-building-in-two-metre-bays/corner-rectangles.webp",
+                "width": 1280,
+                "height": 694,
+                "alt": "Overhead Unreal view of wide rectangular corner slabs stepping into the open centre of a test floor."
+              },
+              {
+                "src": "/assets/notes/confluence-a-building-in-two-metre-bays/corner-returns.webp",
+                "width": 1280,
+                "height": 694,
+                "alt": "Matching overhead view with the inner edge of the slabs following a continuous rectangular outline."
+              }
+            ],
+            "caption": "A separate 24 × 12 m test floor seen from the same camera. Replacing full corner rectangles with L-shaped returns leaves a clear 20 × 8 m opening inside the 2 m perimeter strip."
+          }
+        ]
+      },
+      {
+        "heading": "Editing the frontage in plan",
+        "paragraphs": [
+          "A building in T1 is a stack of independent floor plans. Each has its own dimensions, horizontal offset and four lists of spatial units. The assembly centres each footprint on a common local origin, applies the offset and steps up 3.4 m per storey. I can duplicate a residential floor, then change the openings on just one level.",
+          "In Unreal’s Details panel, finding the fourth balcony meant expanding a floor, choosing a facade and counting through a list. A window bay and a balcony each take one entry, even though one occupies twice the frontage of the other. The list gave me little sense of what sat directly above a particular opening.",
+          "I designed the Building Configurator around the way I read a plan. I choose a storey on the left, draw along the perimeter in the centre and edit the selection on the right. A simplified 3D preview lets me check the elevation alongside the plan. I go back to Unreal to judge the actual window and railing meshes.",
+          "On the street side, I paint a wall across one cell and a balcony across the next two. I can copy both and click along the frontage to repeat them. At the last flat I reverse the arrangement and use a corner for the window bay. Its return immediately takes up the first cell of the side wall."
+        ],
+        "media": [
+          {
+            "src": "/assets/notes/confluence-a-building-in-two-metre-bays/building-configurator.webp",
+            "width": 1600,
+            "height": 960,
+            "alt": "Building Configurator showing six storeys, the third-floor plan, a simplified 3D model and the settings for the selected two-bay balcony.",
+            "caption": "The configurator reads the six-storey test building from Unreal. Floor 03 is active, with a 150 cm inset and zero floor and ceiling extensions on the selected balcony.",
+            "disclosure": "Inspect the Building Configurator in split view",
+            "readableWidth": 1320
+          }
+        ]
+      },
+      {
+        "heading": "What should stay put",
+        "paragraphs": [
+          "Suppose I want to try two windows in place of a balcony. Deleting the balcony’s entry from the list would pull the rest of the row two bays to the left. An early version kept the width by leaving a single two-bay space. I still had to split it to select either bay independently.",
+          "Clear now returns each bay to the grid as an independent empty cell. The same principle applies around a corner. Shorten its return and the released cells become available on the next facade. Extend it into an occupied bay and the editor asks me to clear that bay first."
+        ],
+        "media": [
+          {
+            "src": "/assets/notes/confluence-a-building-in-two-metre-bays/two-empty-bays.webp",
+            "width": 935,
+            "height": 199,
+            "alt": "Two dashed cells replace the second green balcony along facade A. The remaining windows and balconies retain their positions.",
+            "caption": "A draft edit on Floor 03. Clearing one two-bay balcony leaves two independently editable cells. The pair of balconies beside the corner stays in place."
+          }
+        ]
+      },
+      {
+        "heading": "From the draft to Unreal",
+        "paragraphs": [
+          "In the browser I bind the configurator to a selected Unreal building and edit a local draft. Early tests exposed a problem with direct property writes. Adding a third storey worked. After deleting it, Unreal still reported three.",
+          "When I choose Apply, a dedicated Python adapter in the Unreal Editor checks that the selected building and its configuration still match the starting point of my draft. It replaces the whole floor array in one undoable transaction. The existing T1 Blueprints rebuild the geometry and the browser reads the result back. I can undo a sketch in the browser or undo an applied change in Unreal. Saving the level is a separate decision.",
+          "To check what survived a rebuild, Codex compared the mesh instances in a separate two-storey Unreal test. Clearing one 4 m balcony removed 54 instances, down to the individual pickets. All 588 remaining instances kept their positions, rotations and scales. A street view could tell me the balcony was gone. Comparing the transforms also told me that nothing upstairs had shifted."
+        ],
+        "media": [
+          {
+            "layout": "paired",
+            "images": [
+              {
+                "src": "/assets/notes/confluence-a-building-in-two-metre-bays/floor-03-before.webp",
+                "width": 1280,
+                "height": 720,
+                "alt": "Three rows of recessed balconies with rails, tall rear openings and narrow window bays between them."
+              },
+              {
+                "src": "/assets/notes/confluence-a-building-in-two-metre-bays/floor-03-cleared.webp",
+                "width": 1280,
+                "height": 720,
+                "alt": "The central balcony has disappeared, revealing the open interior. The surrounding windows and railings line up as before."
+              }
+            ],
+            "caption": "The six-storey study in Unreal, before and after applying the Floor 03 edit. The same camera looks through the new opening towards the back wall."
+          }
+        ]
+      },
+      {
+        "heading": "Back to Building 01",
+        "paragraphs": [
+          "I defined the architectural rules, designed the three-panel editor and tested the interactions. ChatGPT helped plan the work. Codex led implementation and automated testing across Blueprints, the browser and the editor. It also helped write this note and capture the examples.",
+          "I’ve accepted the configurator for this stage of production. The test shell leaves the interior open. Building 01 still needs to be assembled in the district, including its stair annex and hillside access gallery. For the retrofit, I plan to convert the second floor to shops and connect it to V2 by footbridge. Where should the entrance interrupt the rhythm of those four flats?"
+        ],
+        "media": [
+          {
+            "src": "/assets/notes/confluence-a-building-in-two-metre-bays/street-corner.webp",
+            "width": 1600,
+            "height": 900,
+            "alt": "Looking up from street level at the paired balconies, thin dividing walls and the vertical line of windows on the right corner.",
+            "caption": "Looking up at the assembly test from pedestrian height. The narrow divider separates the last two balconies on each floor, and a column of windows marks the turn."
+          }
+        ]
+      }
+    ],
+    "media": [],
+    "hero": {
+      "src": "/assets/notes/confluence-a-building-in-two-metre-bays/six-storey-study.webp",
+      "width": 1920,
+      "height": 1080,
+      "alt": "A six-storey concrete shell seen from the front and right, with two adjacent stacks of recessed balconies near the corner.",
+      "caption": "Building 01 assembly study in Unreal Engine 5.9. Five residential floors repeat above a test layout for the shopfronts. The window surfaces still use placeholder materials."
+    }
   }
 ]
