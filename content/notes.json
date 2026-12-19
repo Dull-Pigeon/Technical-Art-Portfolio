@@ -936,5 +936,43 @@
       }
     ],
     "media": []
+  },
+  {
+    "slug": "confluence-ai-assisted-development",
+    "date": "2026-12-19",
+    "project": "Project Confluence",
+    "title": "Project Confluence — AI-Assisted Development and Authorship",
+    "summary": "I direct the design of Project Confluence and use AI for a substantial share of its technical implementation. This note explains how I divide the work and what I claim as my own.",
+    "tags": [
+      "Technical Art",
+      "AI-Assisted Development",
+      "Creative Direction"
+    ],
+    "body": [
+      {
+        "heading": "Why I changed my workflow",
+        "paragraphs": [
+          "Early in Project Confluence, I used AI mainly to discuss design problems and work through unfamiliar techniques. I now use it throughout production, from planning a tool to debugging its implementation in Unreal Engine.",
+          "The scale of the project drove that change. A single decision about how a balcony meets a facade can affect dozens of variations across a district. I want to test those decisions in context, see how they look from the street and revise them while the design is still open. Delegating more of the implementation gives me time to do that."
+        ]
+      },
+      {
+        "heading": "How I divide the work",
+        "paragraphs": [
+          "I define the world, design the buildings and decide how the systems behind them should behave. I set the visual direction, make key technical decisions and review the results in Unreal Engine.",
+          "I use ChatGPT to explore alternatives and plan technical work. Codex can take the lead on Blueprint implementation, Blender tools, asset processing, debugging and automated checks. I also use AI for procedural modeling, material development and documentation. ChatGPT helped draft this note from my own account of the process.",
+          "For example, I specified which balcony edges needed railings and how the handrails should terminate against the walls. Codex implemented those rules in Blueprints. When I found gaps at the ends of the handrails, I reproduced the problem in Unreal and used those cases to check the revisions."
+        ]
+      },
+      {
+        "heading": "Authorship and technical understanding",
+        "paragraphs": [
+          "I consider the city and its architectural direction my own work. AI tools also suggest design details and technical approaches that I sometimes adopt. Choosing to keep a suggestion makes me responsible for the decision. It does not make me the originator of the idea.",
+          "The main trade-off is that the project can advance faster than my understanding of its underlying code. I can define how a system should behave, identify a failure and verify a correction while still relying on Codex to trace the cause. That distinction matters when assessing my technical skills.",
+          "In these notes, I aim to distinguish what I designed, what I implemented myself, what AI contributed and what I personally tested. I make the final decision about what belongs in the scene."
+        ]
+      }
+    ],
+    "media": []
   }
 ]
