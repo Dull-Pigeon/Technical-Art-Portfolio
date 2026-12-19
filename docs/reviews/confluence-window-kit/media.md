@@ -2,7 +2,7 @@
 
 Note: `confluence-window-kit-facade-assembly`, published 2026-10-31.
 
-All four supplied originals are 3840 × 2160. Coordinates below are original-image pixels, expressed as `(left, top, right, bottom)` with right/bottom excluded. Originals are preserved. Exports use faithful crops and proportional reduction only; parameter composites retain genuine interface pixels without text edits or upscaling.
+All four supplied originals are 3840 × 2160. Coordinates below are original-image pixels, expressed as `(left, top, right, bottom)` with right/bottom excluded. Originals are preserved. The interface WebP and desktop review PNG have local output paths removed with opaque background pixels. All other pixels are unchanged. Exports otherwise use faithful crops and proportional reduction only; parameter composites retain genuine interface pixels without text edits or upscaling.
 
 | Original | Use / export | Crop coordinates | Final dimensions |
 | --- | --- | --- | --- |

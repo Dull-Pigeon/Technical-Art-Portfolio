@@ -32,3 +32,11 @@ Use the shared action helper with restrained text links by default. Reserve the 
 
 
 Use the shared back helper for parent navigation. Title-case Selected Work consistently and keep visible keyboard focus. Homepage Notes has thin dividers below its heading and before About; preserve balanced spacing and the overall section gap. Maintain README's Visual interaction grammar when adding or editing content; don't revert primary/secondary roles or reintroduce duplicate CTAs.
+
+## Screenshot and Media Privacy
+
+Review new or changed public media and related copies, including Notes, homepage and case-study images, editor and browser captures, video posters and frames, and repository review screenshots. Before capture, check output directories, file pickers, recent files, logs, terminals and debug output for local paths, OS usernames, account details, API keys, tokens and other credentials. Hide unrelated tabs, notifications, desktop content and unauthorized school, contact or identity details. Reframe, collapse panels or retake shots as needed.
+
+For historical captures, replace sensitive text and its edges in the source image with opaque pixels sampled from the surrounding background. Never redraw technical screenshots with generative AI or rely on blur, translucent masks or page overlays. Preserve parameters, results, versions, node connections and runtime state. Keep relevant authorized names, GitHub handles and public links, project and asset names, Unreal virtual paths, relative paths, node names and code. Strip unnecessary EXIF, GPS and XMP data while retaining required color profiles.
+
+Inspect final files visually, including Blender, Unreal, Unity, Blueprint, Shader Graph, plugin and debug views at native resolution. OCR may assist. Check thumbnails, derivatives and review copies, then verify the built page loads the sanitized asset. If redaction risks altering evidence or exposing sensitive information, hold the affected media and report it to the user.
