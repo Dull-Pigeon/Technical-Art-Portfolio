@@ -33,6 +33,10 @@ Use the shared action helper with restrained text links by default. Reserve the 
 
 Use the shared back helper for parent navigation. Title-case Selected Work consistently and keep visible keyboard focus. Homepage Notes has thin dividers below its heading and before About; preserve balanced spacing and the overall section gap. Maintain README's Visual interaction grammar when adding or editing content; don't revert primary/secondary roles or reintroduce duplicate CTAs.
 
+## Commit Messages
+
+Use only a concise, single-line English title for every Portfolio commit. Start with a capitalized imperative verb, describe the actual change and omit type prefixes and the final period. Leave the commit description empty. When preparing a squash merge, clear any auto-filled body, including PR text and commit lists.
+
 ## Screenshot and Media Privacy
 
 Review new or changed public media and related copies, including Notes, homepage and case-study images, editor and browser captures, video posters and frames, and repository review screenshots. Before capture, check output directories, file pickers, recent files, logs, terminals and debug output for local paths, OS usernames, account details, API keys, tokens and other credentials. Hide unrelated tabs, notifications, desktop content and unauthorized school, contact or identity details. Reframe, collapse panels or retake shots as needed.
