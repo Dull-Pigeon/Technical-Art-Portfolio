@@ -43,7 +43,9 @@ Use the shared back helper for parent navigation. Title-case Selected Work consi
 
 Use initial capitals for every directory segment, including nested folders. Keep the top-level names Content, Design, Dist, Documentation and Scripts. Preserve established names such as BlueShift. Under Dist use About/Authorship, Assets/Confluence, Assets/Fonts, Assets/Kinetica, Assets/Notes, Downloads, Notes and Projects/Kinetica. Capitalize each hyphen-separated word in note folders, preserving AI. Use the same folder name for the article and its media.
 
-Use uppercase Markdown stems with underscores between words and a lowercase .md extension, as in README.md, AGENTS.md and MEDIA_PROVENANCE.md. Keep media and web filenames lowercase with hyphens between words and Python scripts lowercase with underscores. Preserve case-sensitive license names, .github/workflows, .openai and the ignored local qa directory. Keep temporary review captures in qa.
+Keep README.md and AGENTS.md as the only Markdown files at the repository root. Put supporting documentation in Documentation, including [media provenance](Documentation/MEDIA_PROVENANCE.md). Use uppercase Markdown stems with underscores between words and a lowercase .md extension.
+
+Keep media and web filenames lowercase with hyphens between words and Python scripts lowercase with underscores. Preserve case-sensitive license names, .github/workflows, .openai and the ignored local qa directory. Keep temporary review captures in qa.
 
 Keep published URL directories and note slugs lowercase. Use repository casing in filesystem references and Markdown links. Scripts/check_links.py exports lowercase URL directories with filenames unchanged. Check both builds and verify existing URLs after any rename.
 

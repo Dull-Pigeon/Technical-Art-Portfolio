@@ -29,7 +29,7 @@ Repository directories use initial capitals at every level. Public URLs use lowe
 - `Dist/about.css`: the About link and the authorship page layout.
 - `Content/kinetica.json`: Kinetica copy, public source link, credits and media records.
 - `Scripts/render.mjs`: shared templates.
-- [Media provenance](MEDIA_PROVENANCE.md) records Kinetica verification and Window Kit crops.
+- [Media provenance](Documentation/MEDIA_PROVENANCE.md) records Kinetica verification and Window Kit crops.
 - `Dist/styles.css`: existing visual system.
 - `Dist/Assets/Kinetica/`: optimized Showcase stills, architecture SVG and supplied Shader Graph captures.
 - `Dist/Downloads/project-kinetica-breakdown.pdf`: public final Breakdown.

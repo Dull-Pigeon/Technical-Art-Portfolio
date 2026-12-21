@@ -4,7 +4,7 @@
 
 The supplied Showcase provides the optimized stills. `hero.webp` and `debug.webp` show representative frames. `materials.webp` and `weapons.webp` are the comparison strips from the final Breakdown, ordered Slime / Stone / Metal and Hammer / Sword / Spear. The architecture SVG comes from the final Breakdown workflow. The two Shader Graph captures preserve the supplied nodes and connections. The supplied nine-page PDF was checked for metadata and rendering before integration.
 
-The full Showcase is hosted on YouTube and configured in `Dist/video-config.json`. The three approved local clips are covered by the [export specifications](README.md#local-kinetica-clip-exceptions) and the [publication audit](Scripts/audit_public.py).
+The full Showcase is hosted on YouTube and configured in `Dist/video-config.json`. The three approved local clips are covered by the [export specifications](../README.md#local-kinetica-clip-exceptions) and the [publication audit](../Scripts/audit_public.py).
 
 `Dist/Assets/Kinetica/homepage-hammer-slime.mp4` uses source seconds 0.40–2.40 of the user-supplied `Hammer vs Slime.mp4` clip (4.53 seconds, 3840 × 2160, 60fps). This 2.00-second excerpt retains the complete impact, particles, rebound and recovery with short pauses, scaled proportionally to 1920 × 1080 and reduced to 30fps. Its H.264 High / yuv420p export uses NVENC slow VBR CQ 19, no audio, fast start, and no speed change, crop, reversal, padding, graphics or frame synthesis. It is 343,328 bytes and is pinned by SHA-256 in the publication audit. The source clip and processing files are not published. The homepage reuses the existing `hero.webp` poster; all case-study YouTube media remains unchanged.
 
@@ -12,7 +12,7 @@ The two case-study comparisons use 16.00–20.30 and 33.00–37.30 seconds of th
 
 ### Frozen implementation evidence
 
-The content review used commit `eb011e727cf2e4299ad9a5585ee6a5ecf75b9e35` from [the Kinetica record](Content/kinetica.json) and the public selected-source repository. Evidence included eight C# scripts, three animation clips and their attack events, six ScriptableObject presets, Shader Graph connections, three VFX prefabs, the Breakdown and the Showcase. The final credits establish the Lin Wenqi / Dull Pigeon identity.
+The content review used commit `eb011e727cf2e4299ad9a5585ee6a5ecf75b9e35` from [the Kinetica record](../Content/kinetica.json) and the public selected-source repository. Evidence included eight C# scripts, three animation clips and their attack events, six ScriptableObject presets, Shader Graph connections, three VFX prefabs, the Breakdown and the Showcase. The final credits establish the Lin Wenqi / Dull Pigeon identity.
 
 - Mass × velocity provides a momentum-inspired strength. The attack window uses animation events on non-looping clips, a single-hit SphereCast and collider deduplication.
 - The system calls deformation directly before raising the event. VFX and Debug subscribe to the event. Glancing impacts still produce material particles.
@@ -23,7 +23,7 @@ The content review used commit `eb011e727cf2e4299ad9a5585ee6a5ecf75b9e35` from [
 
 ## Project Confluence / Window Kit
 
-The [Window Kit figures](Dist/Assets/Notes/Confluence-Window-Kit-Facade-Assembly/) come from four 3840 × 2160 originals. Crop coordinates are in source pixels as `(left, top, right, bottom)`, excluding the right and bottom edges. Opaque background pixels remove local output paths from the interface capture. The visible run summary refers to a different output directory and cannot validate the pictured module.
+The [Window Kit figures](../Dist/Assets/Notes/Confluence-Window-Kit-Facade-Assembly/) come from four 3840 × 2160 originals. Crop coordinates are in source pixels as `(left, top, right, bottom)`, excluding the right and bottom edges. Opaque background pixels remove local output paths from the interface capture. The visible run summary refers to a different output directory and cannot validate the pictured module.
 
 | Original | Use / export | Crop coordinates | Final dimensions |
 | --- | --- | --- | --- |
