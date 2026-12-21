@@ -4,6 +4,10 @@ const site = JSON.parse(readFileSync(new URL('../Content/site.json', import.meta
 const project = JSON.parse(readFileSync(new URL('../Content/kinetica.json', import.meta.url)));
 const notes = JSON.parse(readFileSync(new URL('../Content/notes.json', import.meta.url)));
 const root = new URL('../Dist/', import.meta.url);
+// Repository folders use title case. Published slugs and links stay lowercase.
+const noteFolder = slug => slug.split('-').map(word =>
+ word === 'ai' ? 'AI' : word[0].toUpperCase()+word.slice(1)
+).join('-');
 const stylesheet = name => {
  const version = createHash('sha256').update(readFileSync(new URL(name, root))).digest('hex').slice(0, 12);
  return `<link rel="stylesheet" href="/${name}?v=${version}">`;
@@ -24,7 +28,7 @@ if (!Array.isArray(site.focusAreas) || !site.focusAreas.length || site.focusArea
 const a = (url,label,cls='',download=false) => `<a class="${cls}" href="${e(url)}"${download?' download':''}>${label}</a>`;
 // Text links are the default; only primary actions opt into button styling.
 const portfolioUrl = new URL('https://dull-pigeon.github.io/Technical-Art-Portfolio/');
-const githubMark = readFileSync(new URL('assets/github-mark.svg',root),'utf8').trim();
+const githubMark = readFileSync(new URL('Assets/github-mark.svg',root),'utf8').trim();
 const action = (url,label,cls='text-link',icon='') => {
  const clean = label.replace(/^[←]\s*|\s*[→↗↓↑]$/g,'');
  const download = /\.pdf$/i.test(new URL(url,portfolioUrl).pathname);
@@ -253,14 +257,14 @@ const study = `
     </div><div class="credits"><h3>Credits</h3>${project.credits.map(([use,asset,source])=>`<div><span class="micro">${e(use)}</span><p><strong>${e(asset)}</strong><br>${e(source)}</p></div>`).join('')}</div></div>
   </section>
 </div>`;
-mkdirSync(new URL('projects/kinetica/',root),{recursive:true});
-writeFileSync(new URL('projects/kinetica/index.html',root),shell('Project Kinetica',project.summary,study+'<script type="module" src="/home-preview.mjs"></script><script type="module" src="/case-contents.mjs"></script>','work','kinetica-case'));
+mkdirSync(new URL('Projects/Kinetica/',root),{recursive:true});
+writeFileSync(new URL('Projects/Kinetica/index.html',root),shell('Project Kinetica',project.summary,study+'<script type="module" src="/home-preview.mjs"></script><script type="module" src="/case-contents.mjs"></script>','work','kinetica-case'));
 const missingPage = `<div class="error-message">
  <h1><span>404</span> <em>Page not found.</em></h1>
  ${back('/','Portfolio')}
 </div>`;
 writeFileSync(new URL('404.html',root),shell('404 — Page not found','The requested page could not be found. Return to the portfolio.',missingPage,null,'portfolio-error'));
-mkdirSync(new URL('notes/',root),{recursive:true});
+mkdirSync(new URL('Notes/',root),{recursive:true});
 const monthName = new Intl.DateTimeFormat('en', {month:'long', year:'numeric', timeZone:'UTC'});
 const archiveMonths = new Map();
 for (const note of notes) {
@@ -278,7 +282,7 @@ const notesIndex = `<section class="journal" aria-labelledby="journal-title">
  </div>
  ${archive || '<p>No development notes published yet.</p>'}
 </section>`;
-writeFileSync(new URL('notes/index.html',root),shell('Development Notes','Development records for technical art and environment projects.',notesIndex,'notes','portfolio-journal'));
+writeFileSync(new URL('Notes/index.html',root),shell('Development Notes','Development records for technical art and environment projects.',notesIndex,'notes','portfolio-journal'));
 
 const articleSection = (block,index) => `<section>
 ${block.heading?`<h2 id="section-${index+1}">${e(block.heading)}</h2>`:''}
@@ -291,12 +295,12 @@ const authorshipPage = `<article class="authorship note-page" aria-labelledby="a
  <div class="note-heading"><h1 id="authorship-title">${e(authorship.title)}</h1><p class="note-summary">${e(authorship.summary)}</p></div>
  <div class="note-body">${authorship.body.map(articleSection).join('')}</div>
 </article>`;
-const authorshipDir = new URL(authorshipUrl.slice(1),root);
+const authorshipDir = new URL('About/Authorship/',root);
 mkdirSync(authorshipDir,{recursive:true});
 writeFileSync(new URL('index.html',authorshipDir),shell(authorship.title,authorship.summary,authorshipPage,'about','portfolio-journal'));
 
 // Keep published bookmarks working without duplicating the statement or requiring JavaScript.
-const legacyDir = new URL('notes/'+legacySlug+'/',root);
+const legacyDir = new URL('Notes/'+noteFolder(legacySlug)+'/',root);
 const destination = basePath + authorshipUrl;
 mkdirSync(legacyDir,{recursive:true});
 writeFileSync(new URL('index.html',legacyDir),`<!doctype html><html lang="en"><head>
@@ -322,7 +326,8 @@ ${note.tags?.length?`<div class="tags" aria-label="Technical tags">${note.tags.m
    <div class="neighbors">${adjacentNote(notes[index+1],'previous')}${adjacentNote(notes[index-1],'next')}</div>
   </nav>
  </article>`;
- mkdirSync(new URL('notes/'+note.slug+'/',root),{recursive:true});
- writeFileSync(new URL('notes/'+note.slug+'/index.html',root),shell(note.title,note.summary,body,'notes','portfolio-journal'));
+ const directory = new URL('Notes/'+noteFolder(note.slug)+'/',root);
+ mkdirSync(directory,{recursive:true});
+ writeFileSync(new URL('index.html',directory),shell(note.title,note.summary,body,'notes','portfolio-journal'));
 }
 console.log(`Rendered home, authorship, legacy redirect, Kinetica, 404, notes index and ${notes.length} note pages.`);

@@ -15,7 +15,7 @@ def main():
         for folder in ('Content', 'Dist', 'Scripts'):
             shutil.copytree(project / folder, build / folder)
         subprocess.run(['node', 'Scripts/render.mjs'], cwd=build, env=env, check=True)
-        subprocess.run([sys.executable, 'Scripts/check_links.py'], cwd=build, env=env, check=True)
+        subprocess.run([sys.executable, 'Scripts/check_links.py', '--output', 'public'], cwd=build, env=env, check=True)
 
 
 if __name__ == '__main__':

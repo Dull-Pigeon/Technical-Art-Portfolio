@@ -32,9 +32,9 @@ jobs:
           node --check Dist/home-preview.mjs
           python3 Scripts/audit_public.py
           node Scripts/render.mjs
-          python3 Scripts/check_links.py
+          python3 Scripts/check_links.py --output "$RUNNER_TEMP/portfolio"
       - uses: actions/upload-pages-artifact@v4
         with:
-          path: Dist
+          path: ${{ runner.temp }}/portfolio
       - uses: actions/deploy-pages@v4
         id: deployment

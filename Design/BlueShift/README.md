@@ -4,13 +4,13 @@ Blue Shift is Lin Wenqi's visual identity for presenting technical art and build
 
 The Portfolio introduced the contrast between an emphatic condensed title and an offset italic serif phrase. The same composition gives the author a small signature and the work a large, uninterrupted field. Cool paper, mist-blue sections, deep navy and thin rules carry that hierarchy into long articles. In the Building Configurator, the same colors help distinguish the drawing, the controls and the current selection.
 
-The reference typefaces are **Anton** for display, **Source Serif 4** for editorial headings and italics, and **Inter** for reading and controls. The Portfolio serves its own WOFF2 files. See [Typography](Guidelines.md#typography) for the font sources, licenses, fallback order and web-specific adjustments.
+The reference typefaces are **Anton** for display, **Source Serif 4** for editorial headings and italics, and **Inter** for reading and controls. The Portfolio serves its own WOFF2 files. See [Typography](GUIDELINES.md#typography) for the font sources, licenses, fallback order and web-specific adjustments.
 
 ## Start here
 
 | Question | Reference |
 | --- | --- |
-| What should lead, how should it read, and what can change? | The [guidelines](Guidelines.md) cover visual decisions, measured contrast, examples and adaptations. |
+| What should lead, how should it read, and what can change? | The [guidelines](GUIDELINES.md) cover visual decisions, measured contrast, examples and adaptations. |
 | Which values can a tool or agent reuse? | The [token file](tokens.json) records the palette, semantic roles and scoped parameters in plain JSON. |
 | What does the website actually render? | [Shared templates](../../Scripts/render.mjs), [base styles](../../Dist/styles.css), [Blue Shift styles](../../Dist/home.css), [Kinetica](../../Dist/kinetica.css), [Notes](../../Dist/notes.css) and [About](../../Dist/about.css) define the cascade. |
 
@@ -34,4 +34,4 @@ The identity governs the presentation around the work. The game world's art dire
 
 Update the guidelines and tokens together when an approved identity decision changes. Record the role, scope, evidence and any exceptions. Promote a local adjustment only after reviewing its use across projects. Keep project-specific mappings with the project and link back here for the full specification. Use Git history to trace revisions.
 
-**For AI agents** — Read this entry point, the [guidelines](Guidelines.md) and [tokens](tokens.json) alongside the destination project's instructions. Resolve roles before copying values. Check actual rendering and flag conflicts, missing fonts or unverified assumptions. Keep proposed treatments out of established defaults. Follow the [Portfolio maintenance rules](../../AGENTS.md) for changes here.
+**For AI agents** — Read this entry point, the [guidelines](GUIDELINES.md) and [tokens](tokens.json) alongside the destination project's instructions. Resolve roles before copying values. Check actual rendering and flag conflicts, missing fonts or unverified assumptions. Keep proposed treatments out of established defaults. Follow the [Portfolio maintenance rules](../../AGENTS.md) for changes here.

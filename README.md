@@ -17,7 +17,11 @@ python3 Scripts/audit_public.py
 python3 -m http.server 8000 --directory Dist
 ```
 
-Open http://localhost:8000. Stop with Ctrl+C. Edit CSS and refresh; after changing templates or content JSON, rerun the renderer. Never clear `Dist`: it also contains authored assets.
+The direct preview above works on case-insensitive filesystems. On a case-sensitive filesystem, run `python3 Scripts/check_links.py --output qa/preview` after rendering and serve that directory with `python3 -m http.server 8000 --directory qa/preview`. Use a fresh output directory for each export.
+
+Open http://localhost:8000. Stop with Ctrl+C. For a direct preview, edit CSS and refresh; after changing templates or content JSON, rerun the renderer. Never clear `Dist`: it also contains authored assets.
+
+Repository directories use initial capitals at every level. Public URLs use lowercase directories. For example, `Dist/Assets/Notes/Confluence-Window-Kit-Facade-Assembly/window-kit-interface.webp` is served at `/assets/notes/confluence-window-kit-facade-assembly/window-kit-interface.webp`. Use the public form in JSON links and CSS URLs. The exporter preserves filenames, including license names.
 
 ## Files to edit
 
@@ -25,9 +29,10 @@ Open http://localhost:8000. Stop with Ctrl+C. Edit CSS and refresh; after changi
 - `Dist/about.css`: the About link and the authorship page layout.
 - `Content/kinetica.json`: Kinetica copy, public source link, credits and media records.
 - `Scripts/render.mjs`: shared templates.
+- [Media provenance](MEDIA_PROVENANCE.md) records Kinetica verification and Window Kit crops.
 - `Dist/styles.css`: existing visual system.
-- `Dist/assets/kinetica/`: optimized Showcase stills, architecture SVG and supplied Shader Graph captures.
-- `Dist/downloads/project-kinetica-breakdown.pdf`: public final Breakdown.
+- `Dist/Assets/Kinetica/`: optimized Showcase stills, architecture SVG and supplied Shader Graph captures.
+- `Dist/Downloads/project-kinetica-breakdown.pdf`: public final Breakdown.
 - `Dist/video-config.json`: external Showcase URL.
 
 `Content/site.json` also defines the ordered `focusAreas` array of nonempty labels shared by the homepage intro and every page footer. Update this list once when the portfolio's scope changes; keep the mobile footer scope and back-to-top arrow visible. Native evidence disclosures use a shared marker that changes from `+` to `−` when open.
@@ -46,7 +51,7 @@ Keep homepage intro spacing and preview styles scoped to homepage classes. The H
 
 ### Local Kinetica clip exceptions
 
-Only three exact Kinetica exports are approved for local video publication. `Dist/assets/kinetica/homepage-hammer-slime.mp4` uses source seconds 0.40–2.40 of the supplied 4.53-second Hammer–Slime clip: a 2.00-second loop retaining a short lead-in, impact, particles, rebound and recovery while removing excess idle time. The 343,328-byte homepage export remains unchanged.
+Only three exact Kinetica exports are approved for local video publication. `Dist/Assets/Kinetica/homepage-hammer-slime.mp4` uses source seconds 0.40–2.40 of the supplied 4.53-second Hammer–Slime clip: a 2.00-second loop retaining a short lead-in, impact, particles, rebound and recovery while removing excess idle time. The 343,328-byte homepage export remains unchanged.
 
 The case-study `materials` and `weapons` records in `Content/kinetica.json` use `type: "local-video"`, their exact `src` paths `/assets/kinetica/material-comparison.mp4` and `/assets/kinetica/weapon-comparison.mp4`, the existing `poster`/`alt`, real `width: 1920` / `height: 1080`, and a nonempty `previewLabel` for the control. Their `start`/`end` fields retain source provenance: 16.00–20.30 and 33.00–37.30 seconds of the supplied complete Showcase, each a 4.30-second loop. The reviewed ranges retain the three-way comparisons, impact, particles and recovery while excluding neighboring solo shots and film transitions. They are baked into the exports, not applied again by the player. Keep captions accurate for video excerpts. The renderer accepts only these two key/path pairs for local comparisons; it must not allow arbitrary video records.
 
@@ -64,7 +69,7 @@ Maintain the standing AI use and authorship statement in `Content/site.json` und
 
 To add a note, append an object with a unique lowercase, hyphen-separated `slug`, an ISO `date` (`YYYY-MM-DD`, the publication date), `project`, `title`, `summary`, `body`, and `media`. `body` contains sections with an optional `heading`, a `paragraphs` array of plain text, and optional `links` (`label` and `url`, with `primary: true` only for an important download). Link order in JSON is preserved; place the primary PDF download before related secondary links. Optional `tags` is an array of strings. Text is escaped by the renderer; HTML and Markdown are not interpreted. Keep published slugs stable and do not silently rewrite old notes when adding new ones.
 
-Use only supplied media. Store note-specific images under `Dist/assets/notes/<slug>/`; existing project images may be referenced directly. Optional `hero` and each `media` item use `src`, meaningful `alt`, positive integer `width` and `height`, and optional `caption`. URLs must be site-relative (for example `/assets/notes/<slug>/image.webp`) or HTTPS. Images retain their aspect ratios; optimize supplied files consistently with existing assets. Captioned note figures, including comparisons and disclosed evidence, keep a shared thin outer border and a thin separator above the caption. No placeholder imagery or local video in notes.
+Use only supplied media. Store note-specific images under `Dist/Assets/Notes/<Title-Case-Slug>/`; existing project images may be referenced directly. Optional `hero` and each `media` item use `src`, meaningful `alt`, positive integer `width` and `height`, and optional `caption`. URLs must be site-relative (for example `/assets/notes/<slug>/image.webp`) or HTTPS. Images retain their aspect ratios; optimize supplied files consistently with existing assets. Captioned note figures, including comparisons and disclosed evidence, keep a shared thin outer border and a thin separator above the caption. No placeholder imagery or local video in notes.
 
 Each body section may also include an optional `media` array, using the same image fields. It renders after that section's paragraphs, before any related links. Omit `layout` for a full-width figure; use `layout: "portrait"` to center and constrain a tall diagram, or mark two adjacent images `layout: "paired"` for a desktop comparison that stacks at 850px and below. Pairs must contain two adjacent images; a wide technical figure may follow the pair in the same array. The existing hero and end-of-article media arrays remain supported. Keep readable source resolution, use supplied imagery only, and retain original aspect ratios without fixed crops.
 
@@ -98,7 +103,7 @@ Apart from the three exact reviewed Kinetica clips above, never add MP4s or othe
 
 ## Deployment
 
-GitHub Pages uses **GitHub Actions** as its publishing source. `.github/workflows/pages.yml` validates, builds and deploys `Dist` on every push to `main`, and supports manual runs. No personal token or stored deployment secret is required. Pages supplies the repository base path through `SITE_BASE_PATH`; this keeps routes, styles, downloads and images correct under the repository URL. Local builds default to the domain root.
+GitHub Pages uses **GitHub Actions** as its publishing source. `.github/workflows/pages.yml` validates and builds on every push to `main` and supports manual runs. It uploads the verified copy exported by `Scripts/check_links.py --output` so published paths retain their original casing. No personal token or stored deployment secret is required. Pages supplies the repository base path through `SITE_BASE_PATH`; this keeps routes, styles, downloads and images correct under the repository URL. Local builds default to the domain root.
 
 Codex workflow: edit this repository, run the checks above, review the diff, commit and push to `main`; check the Pages workflow completes successfully. Generated HTML is retained for direct previews; Actions rebuilds it before deployment. URL-only updates require only the video configuration change.
 

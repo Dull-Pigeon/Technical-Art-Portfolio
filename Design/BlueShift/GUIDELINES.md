@@ -71,7 +71,7 @@ The Portfolio primary action uses Ink on `#C5E5F6` (11.70:1). The footer uses `#
 | Current selection | A pale blue fill with a stronger edge, or an inverse mark for the active mode | Keep selection distinguishable from hover, focus and validity. |
 | Functional categories | Use local keys and labels for the kinds of elements in a view | A category describes what an item is. A status describes what happened. Keep the two readings independent. |
 
-The tool observations come from a read-only review of its stylesheet and documentation. The [published example](../../Dist/notes/confluence-a-building-in-two-metre-bays/index.html) shows the working view. No cross-project category palette has been established.
+The tool observations come from a read-only review of its stylesheet and documentation. The [published example](../../Dist/Notes/Confluence-A-Building-In-Two-Metre-Bays/index.html) shows the working view. No cross-project category palette has been established.
 
 ## Typography
 
@@ -92,9 +92,9 @@ The files below are the Latin WOFF2 subsets supplied by Google Fonts. Keep each 
 
 | Family and source | Hosted files | License |
 | --- | --- | --- |
-| [Anton](https://fonts.google.com/specimen/Anton) | [Regular](../../Dist/assets/fonts/anton-normal.woff2) | [Anton OFL](../../Dist/assets/fonts/anton-OFL.txt) |
-| [Source Serif 4](https://fonts.google.com/specimen/Source+Serif+4) | [Upright](../../Dist/assets/fonts/sourceserif4-normal.woff2) · [Italic](../../Dist/assets/fonts/sourceserif4-italic.woff2) | [Source Serif 4 OFL](../../Dist/assets/fonts/sourceserif4-OFL.txt) |
-| [Inter](https://fonts.google.com/specimen/Inter) | [Upright](../../Dist/assets/fonts/inter-normal.woff2) · [Italic](../../Dist/assets/fonts/inter-italic.woff2) · [U+2260 for the Kinetica inequality sign](../../Dist/assets/fonts/inter-not-equal.woff2) | [Inter OFL](../../Dist/assets/fonts/inter-OFL.txt) |
+| [Anton](https://fonts.google.com/specimen/Anton) | [Regular](../../Dist/Assets/Fonts/anton-normal.woff2) | [Anton OFL](../../Dist/Assets/Fonts/anton-OFL.txt) |
+| [Source Serif 4](https://fonts.google.com/specimen/Source+Serif+4) | [Upright](../../Dist/Assets/Fonts/sourceserif4-normal.woff2) · [Italic](../../Dist/Assets/Fonts/sourceserif4-italic.woff2) | [Source Serif 4 OFL](../../Dist/Assets/Fonts/sourceserif4-OFL.txt) |
+| [Inter](https://fonts.google.com/specimen/Inter) | [Upright](../../Dist/Assets/Fonts/inter-normal.woff2) · [Italic](../../Dist/Assets/Fonts/inter-italic.woff2) · [U+2260 for the Kinetica inequality sign](../../Dist/Assets/Fonts/inter-not-equal.woff2) | [Inter OFL](../../Dist/Assets/Fonts/inter-OFL.txt) |
 
 **Portfolio calibration.** Inter uses `size-adjust: 96%` on each face to keep the reading measure close to the earlier Segoe UI layout. Keep nominal sizes and line heights in the styles below. Do not apply this correction twice. Source Serif 4 uses weight 450 for headings and 400 for regular prose and the main italic accents. Check the actual faces, including the inequality sign, in a browser after replacing any files.
 
@@ -185,6 +185,6 @@ All video transitions, durations and easing choices remain **Proposed** until re
 | Reference | Preserve | Common misuse |
 | --- | --- | --- |
 | [Portfolio opening](../../Dist/index.html) | The offset italic phrase completes MAKING. The small signature leaves room for the work. | Enlarging the signature to fill the open space or repeating the discipline above each project. |
-| [Kinetica architecture](../../Dist/assets/kinetica/architecture.svg) and [case study](../../Dist/projects/kinetica/index.html) | Solid and dashed paths retain distinct meanings. The caption explains them. | Unifying all strokes for visual consistency or cropping a subscriber off the diagram. |
-| [Corner modules and dimensions](../../Dist/notes/confluence-corner-modules-and-building-dimensions/index.html) | Two and three columns are compared at a fixed 200 cm module width. The settings remain visible. | Rescaling the buildings independently or cutting off the setting that explains the change. |
-| [A building in two-metre bays](../../Dist/notes/confluence-a-building-in-two-metre-bays/index.html) | One plan identifies the selected corner. Matched views show the effect of the balcony edit. | Pairing unrelated plan and perspective views as if they were before and after. |
+| [Kinetica architecture](../../Dist/Assets/Kinetica/architecture.svg) and [case study](../../Dist/Projects/Kinetica/index.html) | Solid and dashed paths retain distinct meanings. The caption explains them. | Unifying all strokes for visual consistency or cropping a subscriber off the diagram. |
+| [Corner modules and dimensions](../../Dist/Notes/Confluence-Corner-Modules-And-Building-Dimensions/index.html) | Two and three columns are compared at a fixed 200 cm module width. The settings remain visible. | Rescaling the buildings independently or cutting off the setting that explains the change. |
+| [A building in two-metre bays](../../Dist/Notes/Confluence-A-Building-In-Two-Metre-Bays/index.html) | One plan identifies the selected corner. Matched views show the effect of the balcony edit. | Pairing unrelated plan and perspective views as if they were before and after. |

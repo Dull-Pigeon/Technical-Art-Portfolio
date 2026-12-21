@@ -24,9 +24,9 @@ qa/
 
 # Full Showcase stays on YouTube; only these three reviewed clips are allowed.
 *.mp4
-!/Dist/assets/kinetica/homepage-hammer-slime.mp4
-!/Dist/assets/kinetica/material-comparison.mp4
-!/Dist/assets/kinetica/weapon-comparison.mp4
+!/Dist/Assets/Kinetica/homepage-hammer-slime.mp4
+!/Dist/Assets/Kinetica/material-comparison.mp4
+!/Dist/Assets/Kinetica/weapon-comparison.mp4
 *.mov
 *.webm
 *.avi
