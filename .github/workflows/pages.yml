@@ -27,14 +27,14 @@ jobs:
         env:
           SITE_BASE_PATH: ${{ steps.pages.outputs.base_path }}
         run: |
-          node --check scripts/render.mjs
-          node --check dist/external-video.mjs
-          node --check dist/home-preview.mjs
-          python3 scripts/audit_public.py
-          node scripts/render.mjs
-          python3 scripts/check_links.py
+          node --check Scripts/render.mjs
+          node --check Dist/external-video.mjs
+          node --check Dist/home-preview.mjs
+          python3 Scripts/audit_public.py
+          node Scripts/render.mjs
+          python3 Scripts/check_links.py
       - uses: actions/upload-pages-artifact@v4
         with:
-          path: dist
+          path: Dist
       - uses: actions/deploy-pages@v4
         id: deployment

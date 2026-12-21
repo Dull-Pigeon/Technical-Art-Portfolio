@@ -4,7 +4,7 @@ from pathlib import Path
 from urllib.parse import urlsplit, unquote
 
 base = os.environ.get('SITE_BASE_PATH', '').rstrip('/')
-root = Path(__file__).resolve().parents[1] / 'dist'
+root = Path(__file__).resolve().parents[1] / 'Dist'
 class Page(HTMLParser):
     def __init__(self, path):
         super().__init__()

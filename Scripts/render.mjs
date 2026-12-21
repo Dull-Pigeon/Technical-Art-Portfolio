@@ -1,9 +1,9 @@
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
-const site = JSON.parse(readFileSync(new URL('../content/site.json', import.meta.url)));
-const project = JSON.parse(readFileSync(new URL('../content/kinetica.json', import.meta.url)));
-const notes = JSON.parse(readFileSync(new URL('../content/notes.json', import.meta.url)));
-const root = new URL('../dist/', import.meta.url);
+const site = JSON.parse(readFileSync(new URL('../Content/site.json', import.meta.url)));
+const project = JSON.parse(readFileSync(new URL('../Content/kinetica.json', import.meta.url)));
+const notes = JSON.parse(readFileSync(new URL('../Content/notes.json', import.meta.url)));
+const root = new URL('../Dist/', import.meta.url);
 const stylesheet = name => {
  const version = createHash('sha256').update(readFileSync(new URL(name, root))).digest('hex').slice(0, 12);
  return `<link rel="stylesheet" href="/${name}?v=${version}">`;

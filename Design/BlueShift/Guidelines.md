@@ -24,9 +24,9 @@ Blue Shift gives technical work two reading distances. Across a page, a condense
 
 **Application-specific.** The [Portfolio redesign](https://github.com/Dull-Pigeon/Technical-Art-Portfolio/commit/d8f70b055c03941875faa5ce62b90ca8d7d8a460) established the current web composition. A [later comparison revision](https://github.com/Dull-Pigeon/Technical-Art-Portfolio/commit/bec75fbe681dc8010499791c6b3786f0df8aeb3d) tightened the presentation of paired evidence. Use the current rendering when a historical example differs.
 
-The [renderer](../../scripts/render.mjs) loads [base CSS](../../dist/styles.css) first. It supplies the reset, body metrics, links, figures, controls and older root defaults. [Blue Shift CSS](../../dist/home.css) defines the shared palette and type on `.portfolio-home`, `.kinetica-case`, `.portfolio-journal` and `.portfolio-error`. These body values supersede inherited root values. [Case](../../dist/kinetica.css), [Notes](../../dist/notes.css) and [About](../../dist/about.css) styles follow where needed. Check selector specificity, inherited properties, the active media query and the nearest painted background.
+The [renderer](../../Scripts/render.mjs) loads [base CSS](../../Dist/styles.css) first. It supplies the reset, body metrics, links, figures, controls and older root defaults. [Blue Shift CSS](../../Dist/home.css) defines the shared palette and type on `.portfolio-home`, `.kinetica-case`, `.portfolio-journal` and `.portfolio-error`. These body values supersede inherited root values. [Case](../../Dist/kinetica.css), [Notes](../../Dist/notes.css) and [About](../../Dist/about.css) styles follow where needed. Check selector specificity, inherited properties, the active media query and the nearest painted background.
 
-The shared frame uses a 1520px maximum and Accent `#226BB8`. The [404 page](../../dist/404.html) pairs Anton numerals with an offset Source Serif 4 italic message and a secondary return link on Paper. It uses the shared signature, navigation and footer. The footer reassigns two color variables locally and shows a single descriptor on wider screens.
+The shared frame uses a 1520px maximum and Accent `#226BB8`. The [404 page](../../Dist/404.html) pairs Anton numerals with an offset Source Serif 4 italic message and a secondary return link on Paper. It uses the shared signature, navigation and footer. The footer reassigns two color variables locally and shows a single descriptor on wider screens.
 
 ## Color system
 
@@ -71,7 +71,7 @@ The Portfolio primary action uses Ink on `#C5E5F6` (11.70:1). The footer uses `#
 | Current selection | A pale blue fill with a stronger edge, or an inverse mark for the active mode | Keep selection distinguishable from hover, focus and validity. |
 | Functional categories | Use local keys and labels for the kinds of elements in a view | A category describes what an item is. A status describes what happened. Keep the two readings independent. |
 
-The tool observations come from a read-only review of its stylesheet and documentation. The [published example](../../dist/notes/confluence-a-building-in-two-metre-bays/index.html) shows the working view. No cross-project category palette has been established.
+The tool observations come from a read-only review of its stylesheet and documentation. The [published example](../../Dist/notes/confluence-a-building-in-two-metre-bays/index.html) shows the working view. No cross-project category palette has been established.
 
 ## Typography
 
@@ -92,9 +92,9 @@ The files below are the Latin WOFF2 subsets supplied by Google Fonts. Keep each 
 
 | Family and source | Hosted files | License |
 | --- | --- | --- |
-| [Anton](https://fonts.google.com/specimen/Anton) | [Regular](../../dist/assets/fonts/anton-normal.woff2) | [Anton OFL](../../dist/assets/fonts/anton-OFL.txt) |
-| [Source Serif 4](https://fonts.google.com/specimen/Source+Serif+4) | [Upright](../../dist/assets/fonts/sourceserif4-normal.woff2) · [Italic](../../dist/assets/fonts/sourceserif4-italic.woff2) | [Source Serif 4 OFL](../../dist/assets/fonts/sourceserif4-OFL.txt) |
-| [Inter](https://fonts.google.com/specimen/Inter) | [Upright](../../dist/assets/fonts/inter-normal.woff2) · [Italic](../../dist/assets/fonts/inter-italic.woff2) · [U+2260 for the Kinetica inequality sign](../../dist/assets/fonts/inter-not-equal.woff2) | [Inter OFL](../../dist/assets/fonts/inter-OFL.txt) |
+| [Anton](https://fonts.google.com/specimen/Anton) | [Regular](../../Dist/assets/fonts/anton-normal.woff2) | [Anton OFL](../../Dist/assets/fonts/anton-OFL.txt) |
+| [Source Serif 4](https://fonts.google.com/specimen/Source+Serif+4) | [Upright](../../Dist/assets/fonts/sourceserif4-normal.woff2) · [Italic](../../Dist/assets/fonts/sourceserif4-italic.woff2) | [Source Serif 4 OFL](../../Dist/assets/fonts/sourceserif4-OFL.txt) |
+| [Inter](https://fonts.google.com/specimen/Inter) | [Upright](../../Dist/assets/fonts/inter-normal.woff2) · [Italic](../../Dist/assets/fonts/inter-italic.woff2) · [U+2260 for the Kinetica inequality sign](../../Dist/assets/fonts/inter-not-equal.woff2) | [Inter OFL](../../Dist/assets/fonts/inter-OFL.txt) |
 
 **Portfolio calibration.** Inter uses `size-adjust: 96%` on each face to keep the reading measure close to the earlier Segoe UI layout. Keep nominal sizes and line heights in the styles below. Do not apply this correction twice. Source Serif 4 uses weight 450 for headings and 400 for regular prose and the main italic accents. Check the actual faces, including the inequality sign, in a browser after replacing any files.
 
@@ -139,9 +139,9 @@ The homepage introduction uses a 35ch measure on wide screens. About uses up to 
 - **Focus and selection.** Links and summaries normally have a 3px solid focus outline with 6px offset. Use the local inset or contrasting outline on media and dark fields. The 2px image highlight accompanies keyboard focus. Keep focus visible even where hover only changes text color. Text selection, the active page and a selected object in an editor are separate states.
 - **Surfaces and rules.** Use a continuous section field for a change of subject and a 1px rule for adjacent entries. The sticky Kinetica contents bar follows the Paper or Panel underneath when enhanced. The footer places Contact opposite a GitHub mark and label in a 1px Panel outline with an 8px radius. Below its rule, the signature and Back to top flank an independently centered descriptor, hidden at 560px and below. The badge radius belongs to this component.
 - **Technical disclosures.** Use a descriptive native summary, a plus or minus marker and a focusable, named scrolling region for wide evidence. Enter and Space operate the summary. Keep the result and its interpretation accessible outside optional implementation detail.
-- **Video.** Keep the central Showcase play affordance separate from the local video controls. The [local player](../../dist/home-preview.mjs) uses a 44px circular button at the lower right, outside the homepage project link. Local clips are muted and can start at 50% visibility. Pause offscreen and in a hidden tab. Honor manual pause, keep the poster after blocked playback and wait for deliberate play under reduced motion. The [Showcase](../../dist/external-video.mjs) loads on activation.
+- **Video.** Keep the central Showcase play affordance separate from the local video controls. The [local player](../../Dist/home-preview.mjs) uses a 44px circular button at the lower right, outside the homepage project link. Local clips are muted and can start at 50% visibility. Pause offscreen and in a hidden tab. Honor manual pause, keep the poster after blocked playback and wait for deliberate play under reduced motion. The [Showcase](../../Dist/external-video.mjs) loads on activation.
 
-**Application-specific web motion.** The [homepage sequence](../../dist/home-motion.mjs) and its CSS use a 500ms entrance from 12px below, with delays of 0, 80 and 160ms. Sections reveal their text groups once over 420ms from 8px below. Both use `cubic-bezier(.22, .65, .28, 1)`. Link color transitions take 180ms with ease-out. Keep the media, its controls and section edges stationary. The reading order survives with scripting off. Reduced motion skips the entrances and reveals.
+**Application-specific web motion.** The [homepage sequence](../../Dist/home-motion.mjs) and its CSS use a 500ms entrance from 12px below, with delays of 0, 80 and 160ms. Sections reveal their text groups once over 420ms from 8px below. Both use `cubic-bezier(.22, .65, .28, 1)`. Link color transitions take 180ms with ease-out. Keep the media, its controls and section edges stationary. The reading order survives with scripting off. Reduced motion skips the entrances and reveals.
 
 **Application-specific tool behavior.** Persistent modes and selected items can use a filled surface, edge and icon. Compact controls and tabular values leave space for the working view. Keep controls grouped by task and retain feedback for keyboard operation. A tool's selection fill is too strong for the Portfolio's ordinary navigation.
 
@@ -184,7 +184,7 @@ All video transitions, durations and easing choices remain **Proposed** until re
 
 | Reference | Preserve | Common misuse |
 | --- | --- | --- |
-| [Portfolio opening](../../dist/index.html) | The offset italic phrase completes MAKING. The small signature leaves room for the work. | Enlarging the signature to fill the open space or repeating the discipline above each project. |
-| [Kinetica architecture](../../dist/assets/kinetica/architecture.svg) and [case study](../../dist/projects/kinetica/index.html) | Solid and dashed paths retain distinct meanings. The caption explains them. | Unifying all strokes for visual consistency or cropping a subscriber off the diagram. |
-| [Corner modules and dimensions](../../dist/notes/confluence-corner-modules-and-building-dimensions/index.html) | Two and three columns are compared at a fixed 200 cm module width. The settings remain visible. | Rescaling the buildings independently or cutting off the setting that explains the change. |
-| [A building in two-metre bays](../../dist/notes/confluence-a-building-in-two-metre-bays/index.html) | One plan identifies the selected corner. Matched views show the effect of the balcony edit. | Pairing unrelated plan and perspective views as if they were before and after. |
+| [Portfolio opening](../../Dist/index.html) | The offset italic phrase completes MAKING. The small signature leaves room for the work. | Enlarging the signature to fill the open space or repeating the discipline above each project. |
+| [Kinetica architecture](../../Dist/assets/kinetica/architecture.svg) and [case study](../../Dist/projects/kinetica/index.html) | Solid and dashed paths retain distinct meanings. The caption explains them. | Unifying all strokes for visual consistency or cropping a subscriber off the diagram. |
+| [Corner modules and dimensions](../../Dist/notes/confluence-corner-modules-and-building-dimensions/index.html) | Two and three columns are compared at a fixed 200 cm module width. The settings remain visible. | Rescaling the buildings independently or cutting off the setting that explains the change. |
+| [A building in two-metre bays](../../Dist/notes/confluence-a-building-in-two-metre-bays/index.html) | One plan identifies the selected corner. Matched views show the effect of the balcony edit. | Pairing unrelated plan and perspective views as if they were before and after. |

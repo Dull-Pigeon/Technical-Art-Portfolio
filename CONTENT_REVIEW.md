@@ -23,7 +23,7 @@ The site uses representative Showcase stills and an external YouTube player; no 
 
 ## External updates
 
-- Set the final YouTube URL in `dist/video-config.json` when supplied. The same configuration powers the main Showcase and timed comparison excerpts.
+- Set the final YouTube URL in `Dist/video-config.json` when supplied. The same configuration powers the main Showcase and timed comparison excerpts.
 
 ## Validation
 

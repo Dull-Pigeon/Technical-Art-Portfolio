@@ -12,7 +12,7 @@ The reference typefaces are **Anton** for display, **Source Serif 4** for editor
 | --- | --- |
 | What should lead, how should it read, and what can change? | The [guidelines](Guidelines.md) cover visual decisions, measured contrast, examples and adaptations. |
 | Which values can a tool or agent reuse? | The [token file](tokens.json) records the palette, semantic roles and scoped parameters in plain JSON. |
-| What does the website actually render? | [Shared templates](../../scripts/render.mjs), [base styles](../../dist/styles.css), [Blue Shift styles](../../dist/home.css), [Kinetica](../../dist/kinetica.css), [Notes](../../dist/notes.css) and [About](../../dist/about.css) define the cascade. |
+| What does the website actually render? | [Shared templates](../../Scripts/render.mjs), [base styles](../../Dist/styles.css), [Blue Shift styles](../../Dist/home.css), [Kinetica](../../Dist/kinetica.css), [Notes](../../Dist/notes.css) and [About](../../Dist/about.css) define the cascade. |
 
 ## Scope
 
