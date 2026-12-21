@@ -4,6 +4,8 @@ Existing static portfolio: Node.js renders HTML from JSON. No framework, package
 
 Kinetica has three approved muted local clips: the homepage preview and the two short case-study comparisons. The complete Showcase remains on YouTube.
 
+See [Blue Shift](Design/BlueShift/README.md) for the visual identity, application guidelines and reusable design tokens.
+
 ## Local development and build
 
 Requires Node.js 20+ and Python 3. From the repository root:

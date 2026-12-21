@@ -1,10 +1,10 @@
 .journal-opening h1 {
   margin: clamp(16px, 2vw, 30px) 0 0;
-  font-size: clamp(2.5rem, 5vw, 4.75rem);
+  font-size: clamp(2.35rem, 4.7vw, 4.5rem);
 }
 .archive-month {
   display: grid;
-  grid-template-columns: minmax(9rem, .22fr) minmax(0,1fr);
+  grid-template-columns: minmax(9rem, .2fr) minmax(0,1fr);
   column-gap: clamp(22px, 3vw, 48px);
   border-top: 1px solid var(--line);
 }
@@ -20,12 +20,12 @@
   text-transform: uppercase;
 }
 .archive-month .note-list { border: 0; }
-.archive-month .note-preview-copy { grid-template-columns: 7rem minmax(0,1fr); column-gap: clamp(16px, 2vw, 30px); }
+.archive-month .note-preview-copy { grid-template-columns: 6rem minmax(0,1fr); column-gap: clamp(16px, 2vw, 30px); }
 .article-dateline { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 20px; }
 .article-dateline .note-date { grid-row: auto; }
 .note-heading { margin-block: clamp(24px, 3.5vw, 54px) clamp(22px, 2.6vw, 38px); }
-.note-heading h1 { margin: 0 0 16px; font: 500 clamp(2rem, 3.55vw, 3.55rem)/1.1 var(--serif); letter-spacing: -.045em; }
-.note-summary { font-size: clamp(1.06rem, 1.4vw, 1.23rem); line-height: 1.55; }
+.note-heading h1 { margin: 0 0 16px; font: 450 clamp(1.95rem, 3.55vw, 3.55rem)/1.1 var(--serif); letter-spacing: -.045em; text-wrap: balance; }
+.note-summary { font-size: clamp(1.06rem, 1.4vw, 1.23rem); line-height: 1.55; text-wrap: pretty; }
 .note-page > .note-media { margin: 0; }
 .note-page .note-media { background: var(--panel); }
 .note-section-media { column-gap: 0; }
@@ -39,8 +39,8 @@
 .article-reading aside nav a:is(:hover,:focus-visible) { color: var(--accent); }
 .note-body section { margin-bottom: clamp(30px, 3.5vw, 55px); }
 .note-body section:last-child, .note-body .tags { margin-bottom: 0; }
-.note-body h2 { font: 500 clamp(1.55rem, 2.35vw, 2.2rem)/1.15 var(--serif); letter-spacing: -.035em; }
-.note-body section > p { color: var(--ink); font-size: 1.0625rem; line-height: 1.72; }
+.note-body h2 { font: 450 clamp(1.55rem, 2.35vw, 2.2rem)/1.15 var(--serif); letter-spacing: -.035em; text-wrap: balance; }
+.note-body section > p { color: var(--ink); font-size: 1.0625rem; line-height: 1.72; letter-spacing: -.01em; text-wrap: pretty; }
 .note-body summary { padding: 4px; font-size: 1rem; color: var(--accent); }
 .article-navigation { display: block; border-top: 1px solid var(--line); padding: 16px 0 clamp(26px, 3.5vw, 54px); }
 .neighbors { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px clamp(28px, 5vw, 78px); align-items: start; }
@@ -48,7 +48,7 @@
 .neighbor-next { grid-column: 2; justify-items: end; text-align: right; }
 .neighbor:only-child { grid-column: 1 / -1; }
 .neighbor > span { color: var(--muted); font-size: .94rem; font-weight: 400; line-height: 1.45; }
-.neighbor .heading-link { padding: 0; font: 500 clamp(1.2rem, 1.7vw, 1.65rem)/1.2 var(--serif); letter-spacing: -.025em; }
+.neighbor .heading-link { padding: 0; font: 450 clamp(1.2rem, 1.7vw, 1.65rem)/1.2 var(--serif); letter-spacing: -.025em; }
 @media (max-width: 850px) {
   .note-section-media { row-gap: 0; }
   .note-section-media > * + :not(.note-media-paired + .note-media-paired) { margin-top: 24px; }
