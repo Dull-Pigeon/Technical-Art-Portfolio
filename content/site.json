@@ -7,6 +7,46 @@
   "headline": ["MAKING", "visual ideas real."],
   "intro": "From shader-driven material response to modular environment construction, I build and refine the systems behind visual ideas.",
   "about": "I’m a computer science undergraduate exploring technical art and environment art. Whether it’s the spring of a soft surface or the shape of a hillside street, the look I have in mind guides what I build. The breakdown and development notes share the tests and revisions behind the images.",
+  "authorship": {
+    "linkLabel": "How I use AI in Project Confluence",
+    "title": "AI Use and Authorship",
+    "summary": "Project Confluence is a personal exploration of environment art, architectural design and technical art. I direct its creative and technical development, using AI extensively throughout production. The division of work varies across projects and stages of development.",
+    "body": [
+      {
+        "heading": "World and architectural design",
+        "paragraphs": [
+          "I develop the city's history, geography and visual identity, and design its architecture around the conditions in which people live.",
+          "For a mixed-use apartment building, this means establishing its original structure and circulation before considering how residents might adapt it to a changing coastline. Decisions about access, shelter, privacy and everyday use influence both the appearance of the building and the technical systems I develop to construct it."
+        ]
+      },
+      {
+        "heading": "System and tool design",
+        "paragraphs": [
+          "I translate architectural requirements into reusable systems, define their responsibilities and decide where automation is useful.",
+          "The original building system arranged modules along a facade grid. When I began designing recessed balconies and covered walkways, I needed a way to describe the space behind and beyond that grid. I introduced Spatial Units to represent spans, depth and local variations, with visual editing in mind from the outset.",
+          "I subsequently designed the Building Configurator's three-panel workflow and defined how architectural elements should behave when painted, moved, copied or removed. One requirement was that removing a balcony should leave the surrounding units in their original positions.",
+          "These decisions shape how the tools work and what kinds of architecture they can express."
+        ]
+      },
+      {
+        "heading": "AI-assisted implementation",
+        "paragraphs": [
+          "I use ChatGPT to explore design alternatives, examine technical approaches, plan development and organise documentation.",
+          "Codex leads a substantial share of the implementation, including Unreal Blueprints, editor integration, Blender tools, procedural asset generation, scripting, debugging and automated testing. I also use AI in material development, asset production and technical writing.",
+          "AI contributes ideas as well as implementation. I evaluate those suggestions against the project's design goals and make the final decisions about what to adopt."
+        ]
+      },
+      {
+        "heading": "Review and technical development",
+        "paragraphs": [
+          "I test the tools through actual design work, inspect generated geometry in Unreal Engine and establish the criteria used to evaluate revisions.",
+          "For example, I identified gaps between balcony handrails and adjacent walls. The posts needed clearance for their base plates while the handrails needed to reach the concrete. I specified those separate requirements, reviewed the Blueprint revisions implemented by Codex and checked the resulting geometry.",
+          "My technical development focuses on understanding system behaviour, tracing problems, evaluating trade-offs and improving my ability to design and validate these systems. My familiarity with individual implementations varies, and I rely on AI for much of the detailed programming.",
+          "Throughout my development notes and technical breakdowns, I aim to distinguish my own design decisions, implementation and hands-on testing from the contributions of AI tools."
+        ]
+      }
+    ]
+  },
   "projects": [
     {
       "slug": "kinetica",

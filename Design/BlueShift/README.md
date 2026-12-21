@@ -12,11 +12,11 @@ The reference typefaces are **Anton** for display, **Source Serif 4** for editor
 | --- | --- |
 | What should lead, how should it read, and what can change? | The [guidelines](Guidelines.md) cover visual decisions, measured contrast, examples and adaptations. |
 | Which values can a tool or agent reuse? | The [token file](tokens.json) records the palette, semantic roles and scoped parameters in plain JSON. |
-| What does the website actually render? | [Shared templates](../../scripts/render.mjs), [base styles](../../dist/styles.css), [Blue Shift styles](../../dist/home.css), [Kinetica](../../dist/kinetica.css) and [Notes](../../dist/notes.css) define the cascade. |
+| What does the website actually render? | [Shared templates](../../scripts/render.mjs), [base styles](../../dist/styles.css), [Blue Shift styles](../../dist/home.css), [Kinetica](../../dist/kinetica.css), [Notes](../../dist/notes.css) and [About](../../dist/about.css) define the cascade. |
 
 ## Scope
 
-**Applied today** — Technical Art Portfolio, Kinetica Case Study, Development Notes and Project Confluence Building Configurator. The first three share a web implementation. The Configurator adapts the identity to a dense editing workspace.
+**Applied today** — The Technical Art Portfolio shares one web implementation across the homepage, Kinetica Case Study, Development Notes, authorship statement and 404 page. The Project Confluence Building Configurator adapts the identity to a dense editing workspace.
 
 **Proposed extensions** — Technical Breakdown, Motion Graphics, Technical Diagrams, Presentation Slides, Technical Documentation and additional Development Tools. Existing diagrams and downloads provide examples of content. Each new medium still needs its own review.
 

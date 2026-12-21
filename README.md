@@ -21,7 +21,8 @@ Open http://localhost:8000. Stop with Ctrl+C. Edit CSS and refresh; after changi
 
 ## Files to edit
 
-- `content/site.json`: home, About and project listing.
+- `content/site.json`: home, About, authorship and project listing.
+- `dist/about.css`: the About link and the authorship page layout.
 - `content/kinetica.json`: Kinetica copy, public source link, credits and media records.
 - `scripts/render.mjs`: shared templates.
 - `dist/styles.css`: existing visual system.
@@ -53,6 +54,10 @@ All three clips are proportionally reduced from 3840 × 2160 at 60fps to 1920 ×
 
 `dist/home-preview.mjs` shares one lightweight controller across the homepage preview (`data-home-preview`) and two case-study frames (`data-local-preview`). It assigns each video URL only when playback is requested, with `preload="none"`, muted inline looping and a 50% visibility threshold measured on the media frame, excluding its caption. Offscreen or background pages pause; each manual pause persists across returns. Reduced motion starts with the poster and requires explicit play. A blocked automatic attempt stays on the poster without repeated automatic retries. Keep the always-visible circular 44 × 44 minimum control separate from the homepage project link, with actual playback events driving its distinct Play/Pause name and icon, visible keyboard focus and no volume/fullscreen/progress controls. Case-study frames have no enclosing link; only their real button controls playback. Pausing a started preview retains its frame; media failures retain the poster. Keep the full-size poster fallback and reserved 16:9 space when JavaScript or playback is unavailable. Preserve the complete Showcase's existing YouTube module, privacy-enhanced domain and click-to-load behavior.
 
+## About and authorship
+
+Maintain the standing AI use and authorship statement in `content/site.json` under `authorship`. The homepage About section uses `linkLabel` to open `/about/authorship/`. The page uses `title`, `summary` and a `body` array of sections with a `heading` and plain-text `paragraphs`. The renderer reserves `/notes/confluence-ai-assisted-development/` for a static redirect with a fallback link. Check both paths in local and Pages builds. Keep project-specific contributions and AI disclosures in the relevant notes.
+
 ## Development Notes
 
 `content/notes.json` is an array of published notes. The renderer produces `/notes/` and `/notes/<slug>/`, sorted by publication date (newest first), and adds the latest three to the homepage between Selected Work and About. An empty array shows an empty state; one note is sufficient. Existing project case studies remain the primary portfolio content.
@@ -80,6 +85,8 @@ Preserve the visual design. Notes describe ongoing work or supplied retrospectiv
 ## Visual interaction grammar
 
 Use the shared action helper for text links and primary buttons. Label navigation and downloads in words, including “Back to top” and “Download technical breakdown (PDF)”. PDF links retain the download attribute. The footer GitHub badge includes the site's inline mark and a visible text label. Text links change color on hover and keyboard focus. Preserve the keyboard focus outline. Keep the centered play icon on YouTube posters and the separate play/pause controls on local clips.
+
+The main navigation uses `aria-current` for its blue underline. The homepage tracks the visible section in `dist/home-motion.mjs` even with reduced motion. Other pages mark their parent section. The shared 404 page leaves all four links unmarked. Test missing paths with a server that returns `dist/404.html` and HTTP 404, since Python's default file server supplies its own error page.
 
 The arrowless homepage Development Notes heading opens `/notes/`, while the Notes navigation item targets `/#notes`; do not add a duplicate View all notes button. Note pages align with the main content container. Keep completed work dominant and Notes editorial; do not turn whole rows into competing boxed CTAs. The homepage Notes heading/content boundary and Notes/About boundary use the existing thin divider color. Redistribute spacing around the bottom divider without widening the overall gap. Preserve this grammar when extending templates or content.
 

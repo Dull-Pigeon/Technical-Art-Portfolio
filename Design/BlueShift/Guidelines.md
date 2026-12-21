@@ -24,9 +24,9 @@ Blue Shift gives technical work two reading distances. Across a page, a condense
 
 **Application-specific.** The [Portfolio redesign](https://github.com/Dull-Pigeon/Technical-Art-Portfolio/commit/d8f70b055c03941875faa5ce62b90ca8d7d8a460) established the current web composition. A [later comparison revision](https://github.com/Dull-Pigeon/Technical-Art-Portfolio/commit/bec75fbe681dc8010499791c6b3786f0df8aeb3d) tightened the presentation of paired evidence. Use the current rendering when a historical example differs.
 
-The [renderer](../../scripts/render.mjs) loads [base CSS](../../dist/styles.css) first. It supplies the reset, body metrics, links, figures, controls and older root defaults. [Blue Shift CSS](../../dist/home.css) defines the shared palette and type on `.portfolio-home`, `.kinetica-case` and `.portfolio-journal`. These body values supersede inherited root values. [Case](../../dist/kinetica.css) and [Notes](../../dist/notes.css) styles follow on their respective pages. Check selector specificity, inherited properties, the active media query and the nearest painted background.
+The [renderer](../../scripts/render.mjs) loads [base CSS](../../dist/styles.css) first. It supplies the reset, body metrics, links, figures, controls and older root defaults. [Blue Shift CSS](../../dist/home.css) defines the shared palette and type on `.portfolio-home`, `.kinetica-case`, `.portfolio-journal` and `.portfolio-error`. These body values supersede inherited root values. [Case](../../dist/kinetica.css), [Notes](../../dist/notes.css) and [About](../../dist/about.css) styles follow where needed. Check selector specificity, inherited properties, the active media query and the nearest painted background.
 
-For example, the base maximum is 1280px and the base Accent is `#156280`. The three themed views use 1520px and `#226BB8`. The [404 page](../../dist/404.html) uses the base palette with the shared Inter body stack. The footer reassigns two variables locally. Some older maintenance text describes a footer list of focus areas. The themed footer renders a single descriptor instead.
+The shared frame uses a 1520px maximum and Accent `#226BB8`. The [404 page](../../dist/404.html) pairs Anton numerals with an offset Source Serif 4 italic message and a secondary return link on Paper. It uses the shared signature, navigation and footer. The footer reassigns two color variables locally and shows a single descriptor on wider screens.
 
 ## Color system
 
@@ -55,7 +55,9 @@ Calculated from opaque sRGB colors using relative luminance and the ratio of lig
 | Line | 1.63:1 | 1.50:1 | 8.42:1 | On light surfaces, keep it supplementary to grouping and labels. |
 | Paper | — | 1.08:1 | 13.69:1 | Inverse reading text. |
 
-**Application-specific findings.** At the default 16px root size, the Confluence progress line (15.2px), Kinetica material names (12px) and Notes archive return link (16px, weight 600) use Accent on Panel. All fall short of the ordinary-text target. The same risk applies to small hover text over Panel. For new work, put small Accent text on Paper or use Ink or Muted on Panel. Check overlaid text against the changing image behind it.
+**Portfolio only.** Accent on Panel measures 4.46:1, below the ordinary-text target. Use Accent Strong (`--accent-strong`, `#2166AF`, 4.80:1 on Panel) for the Confluence progress line, Kinetica material names, the Notes archive return link and hover or keyboard focus in the Kinetica contents bar while it sits on Panel. This local value lives in `applicationSpecific.portfolio.color.accentStrong`. Keep the seven primitives unchanged.
+
+Keep Accent on Paper and on large Panel headings such as About. The authorship link on Panel uses underlined Muted text (6.16:1) and changes to Ink on hover or keyboard focus. Check overlaid text against the changing image behind it.
 
 The Portfolio primary action uses Ink on `#C5E5F6` (11.70:1). The footer uses `#B7E4FA` for links (11.39:1 on Ink), `#C5D5E5` for secondary text (10.31:1) and `#A7BBCD` for the central descriptor (7.82:1). Selection uses Ink on `#C4E5F1` (11.63:1). These are local treatments. The footer link and secondary values override `--accent` and `--muted` within the footer.
 
@@ -133,7 +135,7 @@ The homepage introduction uses a 35ch measure on wide screens. About uses up to 
 **Application-specific web behavior** follows the [interaction grammar](../../README.md#visual-interaction-grammar).
 
 - **Actions.** Reserve a filled button for Explore case study or a primary PDF download. Use a 600-weight label at 0.875rem, 13px vertical and 20px horizontal padding, and a square profile. The light fill becomes white on hover and Panel while pressed. Preserve the PDF download attribute. Place the source or related case link beside or after the action as text.
-- **Links and navigation.** Secondary action links use 1rem at 600. On light fields they change from Accent to `#0C4862` on hover or keyboard focus. Linked titles keep their own typography. The four header destinations use color feedback without underlines or filled tabs, with 44px minimum width and height per link. The top Notes link leads to the homepage list. Its heading opens the archive. Do not repeat that destination as a second button.
+- **Links and navigation.** Secondary action links use 1rem at 600. Blue links on light fields change to `#0C4862` on hover or keyboard focus. Linked titles keep their own typography. Each of the four header links keeps a 44px minimum width and height. The current item uses Accent and a 1px underline with a 0.35em offset. Hover or focus turns other items blue and darkens the current item without moving the text. Keyboard focus retains its outline. The top Notes link leads to the homepage list. Its heading opens the archive.
 - **Focus and selection.** Links and summaries normally have a 3px solid focus outline with 6px offset. Use the local inset or contrasting outline on media and dark fields. The 2px image highlight accompanies keyboard focus. Keep focus visible even where hover only changes text color. Text selection, the active page and a selected object in an editor are separate states.
 - **Surfaces and rules.** Use a continuous section field for a change of subject and a 1px rule for adjacent entries. The sticky Kinetica contents bar follows the Paper or Panel underneath when enhanced. The footer places Contact opposite a GitHub mark and label in a 1px Panel outline with an 8px radius. Below its rule, the signature and Back to top flank an independently centered descriptor, hidden at 560px and below. The badge radius belongs to this component.
 - **Technical disclosures.** Use a descriptive native summary, a plus or minus marker and a focusable, named scrolling region for wide evidence. Enter and Space operate the summary. Keep the result and its interpretation accessible outside optional implementation detail.
@@ -143,7 +145,7 @@ The homepage introduction uses a 35ch measure on wide screens. About uses up to 
 
 **Application-specific tool behavior.** Persistent modes and selected items can use a filled surface, edge and icon. Compact controls and tabular values leave space for the working view. Keep controls grouped by task and retain feedback for keyboard operation. A tool's selection fill is too strong for the Portfolio's ordinary navigation.
 
-**Application-specific accessibility finding.** The header marks Work or Notes in Accent using an active class. The template does not emit `aria-current`. **Proposed** for future navigation work — expose the current location programmatically and add a visible cue beyond hue when the state is needed to understand the page.
+**Portfolio navigation.** The header styles the same `aria-current` attribute that announces the selection. The homepage uses `location` for the current section, starting with Work at the top. Child pages use `true` for their parent section. Kinetica belongs to Work, the archive and articles belong to Notes, and the authorship statement belongs to About. The 404 page has no current item.
 
 ## Images and technical presentation
 

@@ -55,6 +55,7 @@ figcaption { border-top: 1px solid var(--line); }
 @media (min-width: 651px) {
   .case-contents.can-stick { position: sticky; top: 0; }
   .case-contents.over-comparisons { --surface: var(--panel); }
+  .case-contents.over-comparisons a:is(:hover, :focus-visible) { color: var(--accent-strong); }
 }
 .case-contents a { display: inline-flex; min-height: 44px; align-items: center; }
 .case-contents a:focus-visible { outline-offset: 0; }
@@ -96,7 +97,7 @@ figcaption { border-top: 1px solid var(--line); }
 .comparison-text h3 em { display: block; }
 .material-key { margin: 22px 0 0; }
 .material-key div { border-top: 1px solid var(--line); padding: 10px 0; }
-.material-key dt { color: var(--accent); }
+.material-key dt { color: var(--accent-strong); }
 .material-key dd, .comparison-text p { margin-top: 4px; line-height: 1.5; font-size: 1rem; }
 .material-key strong { display: block; font-weight: 600; }
 .comparison-weapons { grid-template-columns: minmax(0, 2.6fr) minmax(0,1fr); padding-top: clamp(24px, 3vw, 46px); border-top: 1px solid var(--line); }

@@ -12,6 +12,10 @@ const commonStyles = stylesheet('styles.css');
 const homeStyles = stylesheet('home.css');
 const caseStyles = stylesheet('kinetica.css');
 const notesStyles = stylesheet('notes.css');
+const aboutStyles = stylesheet('about.css');
+const authorship = site.authorship;
+const authorshipUrl = '/about/authorship/';
+const legacySlug = 'confluence-ai-assisted-development';
 const basePath = (process.env.SITE_BASE_PATH || '').replace(/\/$/, '');
 if (basePath && !/^\/[A-Za-z0-9_/-]+$/.test(basePath)) throw new Error('Invalid SITE_BASE_PATH');
 const e = x => String(x).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -49,10 +53,17 @@ const media = (key,compact=false) => {
 };
 
 // Validate structured notes before writing any generated pages.
-const slugs = new Set();
+const slugs = new Set([legacySlug]);
 const requiredText = (value, field) => {
- if (typeof value !== 'string' || !value.trim()) throw new Error(`Missing note ${field}`);
+ if (typeof value !== 'string' || !value.trim()) throw new Error(`Missing ${field}`);
 };
+for (const field of ['linkLabel','title','summary']) requiredText(authorship[field], 'authorship '+field);
+if (!Array.isArray(authorship.body) || !authorship.body.length) throw new Error('Missing authorship sections');
+for (const section of authorship.body) {
+ requiredText(section.heading, 'authorship heading');
+ if (!Array.isArray(section.paragraphs) || !section.paragraphs.length) throw new Error('Missing authorship paragraphs');
+ section.paragraphs.forEach(p => requiredText(p, 'authorship paragraph'));
+}
 const noteUrl = value => {
  requiredText(value, 'URL');
  if (!/^\/(?!\/)/.test(value) && !/^https:\/\//.test(value)) throw new Error('Note URLs must be site-relative or HTTPS');
@@ -155,10 +166,16 @@ const upcomingProjects = site.projects.filter(item => !item.published).map(item 
  return `<article class="future${image?' future-preview':''}">${image}<h3 class="environment-title">${title}</h3><div class="secondary-project-info"><span class="project-progress">${item.previewLabel?e(item.previewLabel)+' / ':''}${e(item.status)}</span>${projectDescription(item)}</div></article>`;
 }).join('');
 
-const footer=(design='')=>{
- return `<footer id="contact"${design==='kinetica-case'?' class="case-footer"':''}><div>${design?'<h2>Contact</h2>':'<span class="micro">CONTACT / ELSEWHERE</span><h2>Lin Wenqi.</h2><p>Dull Pigeon is the public creator identity used for project repositories and video.</p>'}</div><div class="footer-links">${action(site.github,design?'GitHub':'Dull Pigeon on GitHub','text-link github-badge',githubMark)}${site.email?action('mailto:'+site.email,site.email):''}${site.resume?action(site.resume,'Résumé'):''}</div><div class="colophon"><span>${e(site.name)}${design?'':' · Technical Art'}</span>${design?'<span class="footer-studies">TECHNICAL ART &amp; ENVIRONMENT STUDIES</span>':`<span class="focus-areas">${site.focusAreas.map(e).join(' / ')}</span>`}${action('#top','Back to top')}</div></footer>`;
+const footer=design=>{
+ return `<footer id="contact"${design==='kinetica-case'?' class="case-footer"':''}><div><h2>Contact</h2></div><div class="footer-links">${action(site.github,'GitHub','text-link github-badge',githubMark)}${site.email?action('mailto:'+site.email,site.email):''}${site.resume?action(site.resume,'Résumé'):''}</div><div class="colophon"><span>${e(site.name)}</span><span class="footer-studies">TECHNICAL ART &amp; ENVIRONMENT STUDIES</span>${action('#top','Back to top')}</div></footer>`;
 };
-const shell=(title,description,body,active='work',design='')=>`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${e(title)} — ${e(site.name)}</title><meta name="description" content="${e(description)}"><meta name="color-scheme" content="light"><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23156280'/%3E%3Cpath d='M8 8v16M9 16l14-8M9 16l14 8' stroke='%23f7f9fb' stroke-width='3'/%3E%3C/svg%3E">${commonStyles}${design?homeStyles:''}${design==='kinetica-case'?caseStyles:''}${design==='portfolio-journal'?notesStyles:''}<script type="module" src="/external-video.mjs"></script></head><body id="top"${design?` class="${design}"`:''}><a class="skip" href="#main">Skip to content</a><header><a class="brand" href="/">${e(site.name)+(design?'':'<span>Technical Art</span>')}</a><nav aria-label="Main navigation">${a('/#work','Work',active==='work'?'active':'')}${a('/#notes','Notes',active==='notes'?'active':'')}${a('/#about','About')}${a('#contact','Contact')}</nav></header><main id="main">${body}</main>${footer(design)}</body></html>`.replace(/(href|src|poster|data-src)="\/(?!\/)/g, `$1="${basePath}/`);
+const navigation = (active,home) => ['Work','Notes','About','Contact'].map(label => {
+ const id = label.toLowerCase();
+ const href = id === 'contact' ? '#contact' : '/#'+id;
+ const current = active === id ? ` aria-current="${home?'location':'true'}"` : '';
+ return `<a href="${href}"${current}>${label}</a>`;
+}).join('');
+const shell=(title,description,body,active,design)=>`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${e(title)} — ${e(site.name)}</title><meta name="description" content="${e(description)}"><meta name="color-scheme" content="light"><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23156280'/%3E%3Cpath d='M8 8v16M9 16l14-8M9 16l14 8' stroke='%23f7f9fb' stroke-width='3'/%3E%3C/svg%3E">${commonStyles}${homeStyles}${design==='kinetica-case'?caseStyles:''}${design==='portfolio-journal'?notesStyles:''}${design==='portfolio-home'||active==='about'?aboutStyles:''}<script type="module" src="/external-video.mjs"></script></head><body id="top" class="${design}"><a class="skip" href="#main">Skip to content</a><header><a class="brand" href="/">${e(site.name)}</a><nav aria-label="Main navigation">${navigation(active,design==='portfolio-home')}</nav></header><main id="main">${body}</main>${footer(design)}</body></html>`.replace(/(href|src|poster|data-src)="\/(?!\/)/g, `$1="${basePath}/`);
 const home = `
 <section class="home-introduction" aria-labelledby="intro-heading">
  <h1 class="masthead" id="intro-heading"><strong>${e(site.headline[0])}</strong> <em>${e(site.headline[1])}</em></h1>
@@ -176,8 +193,9 @@ const home = `
  ${upcomingProjects}
 </section>
 ${homeNotes}
-<section id="about" class="home-about">
- <h2>About</h2><p>${e(site.about)}</p>
+<section id="about" class="home-about" aria-labelledby="about-heading">
+ <h2 id="about-heading">About</h2>
+ <div><p>${e(site.about)}</p>${action(authorshipUrl,authorship.linkLabel)}</div>
 </section>`;
 const homeScripts = '<script type="module" src="/home-motion.mjs"></script>' +
  (featuredProject.preview?.video?'<script type="module" src="/home-preview.mjs"></script>':'');
@@ -237,7 +255,11 @@ const study = `
 </div>`;
 mkdirSync(new URL('projects/kinetica/',root),{recursive:true});
 writeFileSync(new URL('projects/kinetica/index.html',root),shell('Project Kinetica',project.summary,study+'<script type="module" src="/home-preview.mjs"></script><script type="module" src="/case-contents.mjs"></script>','work','kinetica-case'));
-writeFileSync(new URL('404.html',root),shell('Page not found','Page not found',`<section class="home-hero"><span class="micro">404</span><h1>Page not found.</h1>${back('/','Portfolio')}</section>`));
+const missingPage = `<div class="error-message">
+ <h1><span>404</span> <em>Page not found.</em></h1>
+ ${back('/','Portfolio')}
+</div>`;
+writeFileSync(new URL('404.html',root),shell('404 — Page not found','The requested page could not be found. Return to the portfolio.',missingPage,null,'portfolio-error'));
 mkdirSync(new URL('notes/',root),{recursive:true});
 const monthName = new Intl.DateTimeFormat('en', {month:'long', year:'numeric', timeZone:'UTC'});
 const archiveMonths = new Map();
@@ -264,6 +286,25 @@ ${block.paragraphs.map(p=>`<p>${e(p)}</p>`).join('')}
 ${block.media?.length?`<div class="note-section-media">${block.media.map(noteSectionMedia).join('')}</div>`:''}
 ${block.links?.length?`<div class="note-links">${block.links.map(link=>action(noteUrl(link.url),link.label,link.primary?'button':'text-link')).join('')}</div>`:''}
 </section>`;
+const authorshipPage = `<article class="authorship note-page" aria-labelledby="authorship-title">
+ ${back('/#about','About')}
+ <div class="note-heading"><h1 id="authorship-title">${e(authorship.title)}</h1><p class="note-summary">${e(authorship.summary)}</p></div>
+ <div class="note-body">${authorship.body.map(articleSection).join('')}</div>
+</article>`;
+const authorshipDir = new URL(authorshipUrl.slice(1),root);
+mkdirSync(authorshipDir,{recursive:true});
+writeFileSync(new URL('index.html',authorshipDir),shell(authorship.title,authorship.summary,authorshipPage,'about','portfolio-journal'));
+
+// Keep published bookmarks working without duplicating the statement or requiring JavaScript.
+const legacyDir = new URL('notes/'+legacySlug+'/',root);
+const destination = basePath + authorshipUrl;
+mkdirSync(legacyDir,{recursive:true});
+writeFileSync(new URL('index.html',legacyDir),`<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${e(authorship.title)} — ${e(site.name)}</title><meta name="description" content="${e(authorship.summary)}">
+<link rel="canonical" href="${destination}"><meta http-equiv="refresh" content="0;url=${destination}">
+</head><body><main><h1>${e(authorship.title)}</h1>${action(destination,authorship.linkLabel)}</main></body></html>`);
+
 const adjacentNote = (note,direction) => note ? `<div class="neighbor neighbor-${direction}"><span>${direction === 'previous' ? 'Previous note' : 'Next note'} · ${noteDate(note)}</span>${action('/notes/'+note.slug+'/',note.title,'heading-link')}</div>` : '';
 for (const [index,note] of notes.entries()) {
  const contents = note.body.flatMap((block,i)=>block.heading?[a('#section-'+(i+1),e(block.heading))]:[]);
@@ -284,4 +325,4 @@ ${note.tags?.length?`<div class="tags" aria-label="Technical tags">${note.tags.m
  mkdirSync(new URL('notes/'+note.slug+'/',root),{recursive:true});
  writeFileSync(new URL('notes/'+note.slug+'/index.html',root),shell(note.title,note.summary,body,'notes','portfolio-journal'));
 }
-console.log(`Rendered home, Kinetica, 404, notes index and ${notes.length} note pages.`);
+console.log(`Rendered home, authorship, legacy redirect, Kinetica, 404, notes index and ${notes.length} note pages.`);

@@ -1,0 +1,25 @@
+/* Keep the secondary link legible on About’s mist-blue field. */
+.home-about .text-link {
+  margin-top: 16px;
+  color: var(--muted);
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
+.home-about .text-link:is(:hover, :focus-visible) { color: var(--ink); }
+
+.authorship .note-summary { max-width: 72ch; }
+.authorship .note-body section {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  column-gap: clamp(22px, 4vw, 68px);
+  align-items: baseline;
+  margin: 0;
+  padding-block: clamp(24px, 3vw, 46px);
+  border-top: 1px solid var(--line);
+}
+.authorship .note-body h2 { margin: 0; }
+.authorship .note-body p { grid-column: 2; max-width: 72ch; }
+@media (max-width: 850px) {
+  .authorship .note-body section { display: block; }
+  .authorship .note-body h2 { margin-bottom: 16px; }
+}

@@ -938,44 +938,6 @@
     "media": []
   },
   {
-    "slug": "confluence-ai-assisted-development",
-    "date": "2026-12-19",
-    "project": "Project Confluence",
-    "title": "Project Confluence — AI-Assisted Development and Authorship",
-    "summary": "I direct the design of Project Confluence and use AI for a substantial share of its technical implementation. This note explains how I divide the work and what I claim as my own.",
-    "tags": [
-      "Technical Art",
-      "AI-Assisted Development",
-      "Creative Direction"
-    ],
-    "body": [
-      {
-        "heading": "Why I changed my workflow",
-        "paragraphs": [
-          "Early in Project Confluence, I used AI mainly to discuss design problems and work through unfamiliar techniques. I now use it throughout production, from planning a tool to debugging its implementation in Unreal Engine.",
-          "The scale of the project drove that change. A single decision about how a balcony meets a facade can affect dozens of variations across a district. I want to test those decisions in context, see how they look from the street and revise them while the design is still open. Delegating more of the implementation gives me time to do that."
-        ]
-      },
-      {
-        "heading": "How I divide the work",
-        "paragraphs": [
-          "I define the world, design the buildings and decide how the systems behind them should behave. I set the visual direction, make key technical decisions and review the results in Unreal Engine.",
-          "I use ChatGPT to explore alternatives and plan technical work. Codex can take the lead on Blueprint implementation, Blender tools, asset processing, debugging and automated checks. I also use AI for procedural modeling, material development and documentation. ChatGPT helped draft this note from my own account of the process.",
-          "For example, I specified which balcony edges needed railings and how the handrails should terminate against the walls. Codex implemented those rules in Blueprints. When I found gaps at the ends of the handrails, I reproduced the problem in Unreal and used those cases to check the revisions."
-        ]
-      },
-      {
-        "heading": "Authorship and technical understanding",
-        "paragraphs": [
-          "I consider the city and its architectural direction my own work. AI tools also suggest design details and technical approaches that I sometimes adopt. Choosing to keep a suggestion makes me responsible for the decision. It does not make me the originator of the idea.",
-          "The main trade-off is that the project can advance faster than my understanding of its underlying code. I can define how a system should behave, identify a failure and verify a correction while still relying on Codex to trace the cause. That distinction matters when assessing my technical skills.",
-          "In these notes, I aim to distinguish what I designed, what I implemented myself, what AI contributed and what I personally tested. I make the final decision about what belongs in the scene."
-        ]
-      }
-    ],
-    "media": []
-  },
-  {
     "slug": "confluence-a-building-in-two-metre-bays",
     "date": "2026-12-19",
     "project": "Project Confluence",
@@ -1017,6 +979,12 @@
           "The floor and ceiling can project independently. Extending the canopy changes the shade, but only the lower slab determines which edges need railings. A projecting floor gets side rails that meet the front rail at shared posts. Here, a single rail spans each recess.",
           "When I checked the handrails in Unreal, I found small gaps at the walls. The posts need clearance for their base plates, but the rail needs to reach the concrete. Codex separated the two end conditions in the Blueprint. On a 4 m recessed balcony, the end posts sit 15 cm in from each end. The generator divides the 3.7 m between their centres into four intervals of 92.5 cm and spaces eight pickets within each one."
         ],
+        "links": [
+          {
+            "label": "Railing layout rules · GitHub",
+            "url": "https://github.com/Dull-Pigeon/Project-Confluence-Public/blob/main/Documentation/Railing-Generator.md#choosing-the-segments"
+          }
+        ],
         "media": [
           {
             "src": "/assets/notes/confluence-a-building-in-two-metre-bays/handrail-ends.webp",
@@ -1033,6 +1001,12 @@
           "T1 now plans all four sides of a rectangular floor before placing the first wall. A corner belongs to the end of one facade and reserves the start of the next. The window bay in the fourth flat takes one bay in each direction. Its solid return forms one side of the window opening, keeping the frame and glass at their original size.",
           "A larger corner exposed a problem that was hard to see from the street. In a separate test, a corner ran 6 m along the front and 4 m down the side. The side row correctly started 4 m in, but the slab filled the entire 6 × 4 m rectangle. Looking straight down, I could see the corners stepping into the space reserved for the interior.",
           "The floor strip in that test was 2 m deep. Where both legs extend beyond that depth, two pieces now form an L. One covers 6 × 2 m and the other fills the remaining 2 × 2 m of the return. The 16 m² corner now meets both straight runs with a continuous inner edge."
+        ],
+        "links": [
+          {
+            "label": "How T1 closes the corners · GitHub",
+            "url": "https://github.com/Dull-Pigeon/Project-Confluence-Public/blob/main/Documentation/Space-driven-Building-System.md#closing-four-facades"
+          }
         ],
         "media": [
           {
@@ -1097,6 +1071,12 @@
           "In the browser I bind the configurator to a selected Unreal building and edit a local draft. Early tests exposed a problem with direct property writes. Adding a third storey worked. After deleting it, Unreal still reported three.",
           "When I choose Apply, a dedicated Python adapter in the Unreal Editor checks that the selected building and its configuration still match the starting point of my draft. It replaces the whole floor array in one undoable transaction. The existing T1 Blueprints rebuild the geometry and the browser reads the result back. I can undo a sketch in the browser or undo an applied change in Unreal. Saving the level is a separate decision.",
           "To check what survived a rebuild, Codex compared the mesh instances in a separate two-storey Unreal test. Clearing one 4 m balcony removed 54 instances, down to the individual pickets. All 588 remaining instances kept their positions, rotations and scales. A street view could tell me the balcony was gone. Comparing the transforms also told me that nothing upstairs had shifted."
+        ],
+        "links": [
+          {
+            "label": "Applying a draft to Unreal · GitHub",
+            "url": "https://github.com/Dull-Pigeon/Project-Confluence-Public/blob/main/Documentation/Building-Configurator.md#from-draft-to-unreal"
+          }
         ],
         "media": [
           {
