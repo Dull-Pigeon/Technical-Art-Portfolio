@@ -6,7 +6,7 @@ Edit the JSON sources and shared templates, then regenerate HTML. Never clear `D
 
 ## Repository naming
 
-- Use initial capitals at every directory level. Keep `Content`, `Design`, `Dist`, `Documentation` and `Scripts`, including established names such as `BlueShift`. Examples include `Dist/About/Authorship`, `Dist/Assets/Fonts` and `Dist/Projects/Kinetica`.
+- Use initial capitals at every directory level. Keep `Content`, `Design`, `Dist`, `Documentation` and `Scripts`, including the `Design/BlueShift` migration notice. Examples include `Dist/About/Authorship`, `Dist/Assets/Fonts` and `Dist/Projects/Kinetica`.
 - Capitalize each hyphen-separated word in note folders, preserving `AI`. Match the folder names under `Dist/Notes` and `Dist/Assets/Notes`. Keep public URL directories and slugs lowercase. Use exact repository casing in file references and Markdown links.
 - Keep `README.md` and `AGENTS.md` as the only Markdown files at the repository root. Put supporting documents in `Documentation`, including [media provenance](Documentation/MEDIA_PROVENANCE.md). Use uppercase Markdown stems with underscores and a lowercase `.md` extension.
 - Use lowercase filenames with hyphens for web files and media, and underscores for Python scripts. Preserve license filenames, `.github/workflows` and `.openai`. Keep temporary captures and verification files in ignored `qa/`.
@@ -25,7 +25,7 @@ Publish site content and documentation in English, including captions, alt text,
 
 ## Design and media
 
-Follow [Blue Shift](Design/BlueShift/README.md) and the [visual interaction grammar](README.md#visual-interaction-grammar). Reuse shared helpers. Scope intro and preview styles to homepage classes. Preserve the approved fonts, licenses, palette, contrast and reduced-motion behavior. Avoid new decorative animation or dependencies.
+Use the independent [Blue Shift guidelines](https://github.com/Dull-Pigeon/Blue-Shift/blob/main/GUIDELINES.md) and [tokens](https://github.com/Dull-Pigeon/Blue-Shift/blob/main/tokens.json) as design references. Keep the implementation and font files local. Follow the [visual interaction grammar](README.md#visual-interaction-grammar). Reuse shared helpers. Scope intro and preview styles to homepage classes. Preserve the approved fonts, licenses, palette, contrast and reduced-motion behavior. Avoid new decorative animation or dependencies.
 
 Keep Selected Work above the text-only Notes list. Preserve thin dividers below the Notes heading and before About, natural title wrapping and balanced spacing. Avoid thumbnails, duplicate archive links and competing buttons. Keep the footer GitHub mark and label together.
 

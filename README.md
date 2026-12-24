@@ -1,6 +1,6 @@
 # Technical Art Portfolio
 
-[View the portfolio](https://dull-pigeon.github.io/Technical-Art-Portfolio/) · [Blue Shift design system](Design/BlueShift/README.md) · [Media provenance](Documentation/MEDIA_PROVENANCE.md) · [Maintenance rules](AGENTS.md)
+[View the portfolio](https://dull-pigeon.github.io/Technical-Art-Portfolio/) · [Blue Shift design system](https://github.com/Dull-Pigeon/Blue-Shift) · [Media provenance](Documentation/MEDIA_PROVENANCE.md) · [Maintenance rules](AGENTS.md)
 
 Node.js renders the homepage, Project Kinetica case study, Development Notes, authorship statement and 404 page from JSON and shared templates. The site needs no framework, package installation or backend.
 
@@ -29,7 +29,7 @@ On case-insensitive filesystems, serve the working files directly with `python3 
 | Add or revise a Development Note | [Content/notes.json](Content/notes.json) |
 | Change shared markup, page generation or content validation | [Scripts/render.mjs](Scripts/render.mjs) |
 | Review Kinetica assets or the final PDF | [Media](Dist/Assets/Kinetica/) and [Technical Breakdown](Dist/Downloads/project-kinetica-breakdown.pdf) |
-| Adjust the visual system | [Base styles](Dist/styles.css), [Blue Shift](Dist/home.css), [Kinetica](Dist/kinetica.css), [Notes](Dist/notes.css) and [About](Dist/about.css) |
+| Adjust the Portfolio styles | [Base styles](Dist/styles.css), [shared Blue Shift styles](Dist/home.css), [Kinetica](Dist/kinetica.css), [Notes](Dist/notes.css) and [About](Dist/about.css) |
 | Update the complete Showcase URL | [Dist/video-config.json](Dist/video-config.json) |
 
 Use repository casing in file paths and Markdown links. The exporter lowercases directory segments and preserves filenames. For example, `Dist/Assets/Fonts/anton-OFL.txt` becomes `/assets/fonts/anton-OFL.txt`. Use public paths in JSON and CSS. The renderer adds the Pages base path to site-relative HTML links.
@@ -40,7 +40,7 @@ Kinetica is the featured completed study, selected by slug and `published: true`
 
 - A `preview` needs `src`, meaningful `alt` and the actual positive integer `width` and `height`. Use complete 16:9 sources and frames without cropping, stretching or letterboxing. Only Kinetica may set `preview.video`. Its 1920 × 1080 `preview.src` remains the poster.
 - An unpublished project with a preview requires a site-relative `noteUrl`. Optional `previewLabel` identifies the stage. The renderer verifies that the destination exists. [Select the latest Confluence note](#development-notes) when editing the data.
-- Keep the [Blue Shift project layouts](Design/BlueShift/GUIDELINES.md#layout-and-spacing). At 650px and below, both covers stack above the text and fill its width.
+- Keep the [Blue Shift project layouts](https://github.com/Dull-Pigeon/Blue-Shift/blob/main/GUIDELINES.md#layout-and-spacing). At 650px and below, both covers stack above the text and fill its width.
 
 Keep `focusAreas` as a nonempty array of nonempty strings for renderer validation. The introduction displays `intro`. The footer uses a separate descriptor, hidden at 560px and below.
 
