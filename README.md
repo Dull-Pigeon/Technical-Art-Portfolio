@@ -37,7 +37,7 @@ Use repository casing in file paths and Markdown links. The exporter lowercases 
 
 ## Homepage previews
 
-Kinetica remains the featured completed study. Confluence has a case study at `/projects/confluence/`. Both projects use `published: true` for page availability. Confluence remains “In development”. Its homepage cover, title and text link lead to the case study. Keep the district blockout and historical note images intact.
+Kinetica remains the featured completed study. Confluence has a case study at `/projects/confluence/`. Both projects use `published: true` for page availability. Confluence remains “In development”. Each cover, title and shared “Explore case study” button opens its project. Keep the district blockout and historical note images intact.
 
 - A `preview` needs `src`, meaningful `alt` and the actual positive integer `width` and `height`. Use complete 16:9 sources and frames without cropping, stretching or letterboxing. Only Kinetica may set `preview.video`. Its 1920 × 1080 `preview.src` remains the poster.
 - An unpublished project with a preview requires a site-relative `noteUrl`. Optional `previewLabel` identifies the stage. The renderer verifies that the destination exists. [Select the latest Confluence note](#development-notes) when editing the data.
@@ -84,6 +84,8 @@ Store supplied note images in `Dist/Assets/Notes/<Title-Case-Slug>/` and referen
 Keep the Floor 03 before and after views at the same scale and crop. The pair shares one caption and a thin divider, stacking below desktop widths.
 
 ## Visual interaction grammar
+
+Follow the [Blue Shift interaction rules](https://github.com/Dull-Pigeon/Blue-Shift/blob/main/GUIDELINES.md#components-and-interaction). Use Inter for technical labels and numbered steps. Separate peer entries with a single thin rule. Let changes of background mark chapters, preserving the two homepage Notes rules and the frames and seams around evidence.
 
 Use `action` for links and `back` for parent navigation. Keep source links, returns and Notes navigation secondary. Reserve filled buttons for “Explore case study” and primary PDF downloads. In note links, put the primary PDF first with `primary: true` and the related case study second. Retain the native `download` attribute.
 

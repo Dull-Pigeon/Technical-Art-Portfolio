@@ -78,7 +78,6 @@
 .cf .media img { aspect-ratio: auto; }
 .cf figcaption { border-top: 1px solid var(--line); padding: 10px 14px; font-size: .875rem; line-height: 1.5; }
 .cf-band { padding-block: var(--chapter); }
-.cf-band + .cf-band:last-child { border-top: 1px solid var(--line); }
 .cf-mist, .cf-showcase {
   background: var(--spread);
   box-shadow: 0 0 0 100vmax var(--spread);
@@ -154,11 +153,11 @@
 }
 @media (max-width: 850px) {
   .cf-compare { grid-template-columns: minmax(0,1fr); }
-}
-@media (max-width: 650px) {
   .cf-variant-result { grid-template-columns: minmax(0,1fr); background: var(--paper); }
   .cf-variant-result img:first-child { max-width: 320px; justify-self: center; }
   .cf-variant-result img + img { box-shadow: 0 -1px var(--line); }
+}
+@media (max-width: 650px) {
   .cf { font-size: 1rem; }
   .cf-title { row-gap: 8px; }
   .cf-title > span { grid-column: 1 / -1; font-size: min(10.8vw, 4.2rem); }

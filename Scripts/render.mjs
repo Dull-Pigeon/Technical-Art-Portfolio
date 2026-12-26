@@ -186,6 +186,7 @@ if (!featuredProject) throw new Error('The completed Kinetica study must remain 
 const featuredImage = a('/projects/kinetica/',featuredProject.preview?previewImage(featuredProject.preview,true):media('hero'),'project-image');
 const featuredPreview = featuredProject.preview?.video ? `<div class="project-preview" data-home-preview data-preview-label="Project Kinetica preview">${featuredImage}${previewToggle()}</div>` : featuredImage;
 const projectTitle = (href, name) => action(href, name.replace(/^Project /, ''), 'heading-link');
+const exploreCase = url => action(url, 'Explore case study', 'button');
 const projectDescription = item => `${item.statement ? `<h4 class="project-statement">${e(item.statement)}</h4>` : ''}<p>${e(item.summary)}</p>`;
 const confluenceProject = site.projects.find(item=>item.slug === 'confluence');
 if (!confluenceProject?.published || confluenceProject.status !== 'In development') throw new Error('Keep the Confluence case study available and its project in development');
@@ -198,12 +199,12 @@ const otherProjects = site.projects.filter(item => item !== featuredProject).map
  const url = isConfluence ? confluenceUrl : item.noteUrl;
  const image = item.preview ? a(url,previewImage(item.preview),'project-image secondary-project-image') : '';
  const title = url ? projectTitle(url,item.name) : e(item.name);
- const explore = isConfluence ? action(url,'Explore case study') : '';
+ const explore = isConfluence ? exploreCase(url) : '';
  return `<article class="future${image?' future-preview':''}">${image}<h3 class="environment-title">${title}</h3><div class="secondary-project-info"><span class="project-progress">${item.previewLabel?e(item.previewLabel)+' / ':''}${e(item.status)}</span>${projectDescription(item)}${explore}</div></article>`;
 }).join('');
 
-const footer=design=>{
- return `<footer id="contact"${design==='kinetica-case'?' class="case-footer"':''}><div><h2>Contact</h2></div><div class="footer-links">${action(site.github,'GitHub','text-link github-badge',githubMark)}${site.email?action('mailto:'+site.email,site.email):''}${site.resume?action(site.resume,'Résumé'):''}</div><div class="colophon"><span>${e(site.name)}</span><span class="footer-studies">TECHNICAL ART &amp; ENVIRONMENT STUDIES</span>${action('#top','Back to top')}</div></footer>`;
+const footer=()=>{
+ return `<footer id="contact"><div><h2>Contact</h2></div><div class="footer-links">${action(site.github,'GitHub','text-link github-badge',githubMark)}${site.email?action('mailto:'+site.email,site.email):''}${site.resume?action(site.resume,'Résumé'):''}</div><div class="colophon"><span>${e(site.name)}</span><span class="footer-studies">TECHNICAL ART &amp; ENVIRONMENT STUDIES</span>${action('#top','Back to top')}</div></footer>`;
 };
 const navigation = (active,home) => ['Work','Notes','About','Contact'].map(label => {
  const id = label.toLowerCase();
@@ -221,7 +222,7 @@ const sharing = (title,description,{route,image,date}) => {
 <meta property="og:image" content="${src}"><meta property="og:image:width" content="${image.width}"><meta property="og:image:height" content="${image.height}"><meta property="og:image:alt" content="${e(image.alt)}">
 <meta name="twitter:card" content="summary_large_image">${date?`<meta property="article:published_time" content="${e(date)}">`:''}`;
 };
-const shell=(title,description,body,active,design,share)=>`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${e(title)} — ${e(site.name)}</title><meta name="description" content="${e(description)}">${share?sharing(title,description,share):''}<meta name="color-scheme" content="light"><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23156280'/%3E%3Cpath d='M8 8v16M9 16l14-8M9 16l14 8' stroke='%23f7f9fb' stroke-width='3'/%3E%3C/svg%3E">${commonStyles}${homeStyles}${design==='kinetica-case'?caseStyles:''}${design==='confluence-case'?confluenceStyles:''}${design==='portfolio-journal'?notesStyles:''}${design==='portfolio-home'||active==='about'?aboutStyles:''}<script type="module" src="/external-video.mjs"></script></head><body id="top" class="${design}"><a class="skip" href="#main">Skip to content</a><header><a class="brand" href="/">${e(site.name)}</a><nav aria-label="Main navigation">${navigation(active,design==='portfolio-home')}</nav></header><main id="main">${body}</main>${footer(design)}</body></html>`.replace(/(href|src|poster|data-src)="\/(?!\/)/g, `$1="${basePath}/`);
+const shell=(title,description,body,active,design,share)=>`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${e(title)} — ${e(site.name)}</title><meta name="description" content="${e(description)}">${share?sharing(title,description,share):''}<meta name="color-scheme" content="light"><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23156280'/%3E%3Cpath d='M8 8v16M9 16l14-8M9 16l14 8' stroke='%23f7f9fb' stroke-width='3'/%3E%3C/svg%3E">${commonStyles}${homeStyles}${design==='kinetica-case'?caseStyles:''}${design==='confluence-case'?confluenceStyles:''}${design==='portfolio-journal'?notesStyles:''}${design==='portfolio-home'||active==='about'?aboutStyles:''}<script type="module" src="/external-video.mjs"></script></head><body id="top" class="${design}"><a class="skip" href="#main">Skip to content</a><header><a class="brand" href="/">${e(site.name)}</a><nav aria-label="Main navigation">${navigation(active,design==='portfolio-home')}</nav></header><main id="main">${body}</main>${footer()}</body></html>`.replace(/(href|src|poster|data-src)="\/(?!\/)/g, `$1="${basePath}/`);
 const home = `
 <section class="home-introduction" aria-labelledby="intro-heading">
  <h1 class="masthead" id="intro-heading"><strong>${e(site.headline[0])}</strong> <em>${e(site.headline[1])}</em></h1>
@@ -233,7 +234,7 @@ const home = `
   ${featuredPreview}
   <h3 class="study-title">${projectTitle('/projects/kinetica/',featuredProject.name)}</h3>
   <div class="study-copy">
-   <div><span class="status">${e(featuredProject.status)}</span>${projectDescription(featuredProject)}</div>${action('/projects/kinetica/','Explore case study','button')}
+   <div><span class="status">${e(featuredProject.status)}</span>${projectDescription(featuredProject)}</div>${exploreCase('/projects/kinetica/')}
   </div>
  </article>
  ${otherProjects}
