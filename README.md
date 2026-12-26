@@ -2,7 +2,7 @@
 
 [View the portfolio](https://dull-pigeon.github.io/Technical-Art-Portfolio/) · [Blue Shift design system](https://github.com/Dull-Pigeon/Blue-Shift) · [Media provenance](Documentation/MEDIA_PROVENANCE.md) · [Maintenance rules](AGENTS.md)
 
-Node.js renders the homepage, Project Kinetica case study, Development Notes, authorship statement and 404 page from JSON and shared templates. The site needs no framework, package installation or backend.
+Node.js renders the homepage, Kinetica and Confluence case studies, Development Notes, authorship statement and 404 page from JSON and shared templates. The site needs no framework, package installation or backend.
 
 ## Local development and build
 
@@ -26,23 +26,26 @@ On case-insensitive filesystems, serve the working files directly with `python3 
 | --- | --- |
 | Edit the homepage, project listings, About or authorship | [Content/site.json](Content/site.json) |
 | Update Kinetica copy, credits, source links or media records | [Content/kinetica.json](Content/kinetica.json) |
+| Update Confluence chapters, evidence or T1 poster | [Content/confluence.json](Content/confluence.json), [template](Scripts/confluence.mjs) and [styles](Dist/confluence.css) |
 | Add or revise a Development Note | [Content/notes.json](Content/notes.json) |
 | Change shared markup, page generation or content validation | [Scripts/render.mjs](Scripts/render.mjs) |
 | Review Kinetica assets or the final PDF | [Media](Dist/Assets/Kinetica/) and [Technical Breakdown](Dist/Downloads/project-kinetica-breakdown.pdf) |
 | Adjust the Portfolio styles | [Base styles](Dist/styles.css), [shared Blue Shift styles](Dist/home.css), [Kinetica](Dist/kinetica.css), [Notes](Dist/notes.css) and [About](Dist/about.css) |
-| Update the complete Showcase URL | [Dist/video-config.json](Dist/video-config.json) |
+| Update the external Showcase URLs | [Dist/video-config.json](Dist/video-config.json) |
 
 Use repository casing in file paths and Markdown links. The exporter lowercases directory segments and preserves filenames. For example, `Dist/Assets/Fonts/anton-OFL.txt` becomes `/assets/fonts/anton-OFL.txt`. Use public paths in JSON and CSS. The renderer adds the Pages base path to site-relative HTML links.
 
 ## Homepage previews
 
-Kinetica is the featured completed study, selected by slug and `published: true`. Confluence remains `published: false` with the label “Early blockout / In development”. Its cover and title link to an existing note. Keep its separate `/assets/confluence/homepage-district-massing.webp` cover and historical article images intact.
+Kinetica remains the featured completed study. Confluence has a case study at `/projects/confluence/`. Both projects use `published: true` for page availability. Confluence remains “In development”. Its homepage cover, title and text link lead to the case study. Keep the district blockout and historical note images intact.
 
 - A `preview` needs `src`, meaningful `alt` and the actual positive integer `width` and `height`. Use complete 16:9 sources and frames without cropping, stretching or letterboxing. Only Kinetica may set `preview.video`. Its 1920 × 1080 `preview.src` remains the poster.
 - An unpublished project with a preview requires a site-relative `noteUrl`. Optional `previewLabel` identifies the stage. The renderer verifies that the destination exists. [Select the latest Confluence note](#development-notes) when editing the data.
 - Keep the [Blue Shift project layouts](https://github.com/Dull-Pigeon/Blue-Shift/blob/main/GUIDELINES.md#layout-and-spacing). At 650px and below, both covers stack above the text and fill its width.
 
 Keep `focusAreas` as a nonempty array of nonempty strings for renderer validation. The introduction displays `intro`. The footer uses a separate descriptor, hidden at 560px and below.
+
+The Confluence cover and case opening share the B01 sunset render. Export each responsive width in `media.overview.widths` directly from the full frame, using the filename pattern `b01-street-<width>.webp`. Check the railings at actual display sizes.
 
 ## About and authorship
 
@@ -54,14 +57,14 @@ The renderer reserves `/notes/confluence-ai-assisted-development/` for a static 
 
 `Content/notes.json` holds published notes. Sort order is descending `date`, then ascending `slug`. The homepage shows up to three entries. The archive at `/notes/` groups entries by month. Both lists show the date, full title including the project name, and summary. The same order drives Previous/Next links.
 
-**When adding or revising a Confluence note**, set the Confluence project's `noteUrl` in `Content/site.json` to `/notes/<slug>/` for the latest published Confluence entry. Check both the homepage cover and title. If removing a note, update incoming links and remove only its generated route. Preserve shared media. Empty and single-note lists work when all project links remain valid.
+**When adding or revising a Confluence note**, set its project's `noteUrl` in `Content/site.json` to `/notes/<slug>/` for the latest published Confluence entry. The renderer checks this order and uses the full note title in the case study. If removing a note, update incoming links and remove only its generated route. Preserve shared media. Empty and single-note lists work when all project links remain valid.
 
 ### Note fields
 
 | Field | Format |
 | --- | --- |
 | `slug` | A unique string of lowercase letters and digits with hyphens between words. Keep published slugs stable. |
-| `date` | Publication date in `YYYY-MM-DD`. Describe project event dates separately. |
+| `date` | Editorial date in `YYYY-MM-DD`. Use the publication date unless the author specifies a development date. |
 | `project`, `title`, `summary` | Nonempty text. Include the project name in the title. |
 | `body` | One or more sections with a nonempty `paragraphs` array of plain text and optional `heading`, `media` and `links`. Text is escaped. |
 | `links` within a section | Ordered records with `label` and `url`. Use site-relative or HTTPS URLs. See [action roles](#visual-interaction-grammar) for `primary`. |
@@ -75,8 +78,10 @@ Store supplied note images in `Dist/Assets/Notes/<Title-Case-Slug>/` and referen
 - Omit `layout` for full width. Use `"portrait"` for a tall diagram.
 - For separate captions, place two adjacent `layout: "paired"` images in the section.
 - For one shared caption, use a group with `layout: "paired"`, a nonempty `caption` and an `images` array of exactly two panels. The panels must have identical dimensions and omit individual captions, layouts and disclosures.
-- A nonempty `disclosure` on a single full-width section image creates a collapsed, keyboard-operable figure. Keep the shared plus/minus marker.
+- A nonempty `disclosure` on a single full-width section image creates a collapsed, keyboard-operable figure. Keep the shared plus/minus marker. For a diagram that should remain visible, use `inspect` instead of `disclosure` with a caption and `readableWidth`. Narrow views show the full figure first and let readers expand it.
 - For wide Blueprint, Shader Graph or interface evidence, use `readableWidth` on a single disclosed note image or a case-study image. The value is a positive integer no greater than the source width. Only that figure gains a named, keyboard-focusable horizontal scroll region. Fit ordinary screenshots, covers, posters, portrait captures and Kinetica's runtime architecture to the page.
+
+Keep the Floor 03 before and after views at the same scale and crop. The pair shares one caption and a thin divider, stacking below desktop widths.
 
 ## Visual interaction grammar
 
@@ -87,6 +92,8 @@ Keep Work, Notes, About and Contact in the header. The Notes link targets `/#not
 ## YouTube Showcase
 
 The [full Kinetica Showcase](https://youtu.be/U2FNPUOYYns?si=NcpO51QfnYB17_hm) uses `showcaseUrl` from `Dist/video-config.json`. The centered play control loads the privacy-enhanced YouTube embed on activation. Preserve the poster fallback.
+
+[Building System T1](https://youtu.be/baJkT14LD4M) uses `confluenceShowcaseUrl` in the same file. Rerender after any URL change. Keep the text-free 16:9 `showcase.poster` in `Content/confluence.json` independent of the platform thumbnail. Verify both players on activation. Keep masters and working footage outside the repository.
 
 ### Local Kinetica clip exceptions
 
@@ -110,6 +117,7 @@ Run these checks from the repository root with `SITE_BASE_PATH` unset. Stage int
 
 ```sh
 node --check Scripts/render.mjs
+node --check Scripts/confluence.mjs
 node --check Dist/home-motion.mjs
 node --check Dist/home-preview.mjs
 node --check Dist/external-video.mjs
@@ -122,9 +130,9 @@ git diff --check
 git diff --cached --check
 ```
 
-The link check covers internal files, anchors, CSS URLs, posters, lazy media and the legacy redirect. The Pages check renders and exports `/Technical-Art-Portfolio` in a temporary copy, leaving the local build at the root. Check Markdown references and external destinations separately.
+The link check covers internal files, anchors, CSS URLs, responsive sources, posters, lazy media and the legacy redirect. Check canonical and Open Graph URLs against the production Pages base. The Pages check renders and exports `/Technical-Art-Portfolio` in a temporary copy, leaving the local build at the root. Check Markdown references and external destinations separately.
 
-- Inspect the homepage, Kinetica, Notes archive, articles, authorship and 404 at desktop and mobile widths. Check images, caption frames, overflow, navigation, focus, Back to top and the old authorship URL. Python's default server can show `/404.html` directly. Test missing routes on a server that returns the custom page with HTTP 404.
+- Inspect the homepage, both case studies, Notes archive, articles, authorship and 404 at desktop and mobile widths. Check images, caption frames, overflow, navigation, focus, Back to top and the old authorship URL. Python's default server can show `/404.html` directly. Test missing routes on a server that returns the custom page with HTTP 404.
 - Verify autoplay, offscreen and hidden-tab pauses, persistent manual pause per clip, explicit play under reduced motion and poster fallback without JavaScript or on failure. Blocked autoplay must not retry automatically. Check keyboard operation and the separate homepage project link.
 
 ## Deployment

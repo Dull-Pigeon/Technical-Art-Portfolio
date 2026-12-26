@@ -37,7 +37,7 @@
 .case-opening figure, .comparison-spread figure { margin: 0; min-width: 0; }
 .case-opening figure { border-color: #475d73; }
 .case-opening figcaption { background: var(--ink); color: var(--panel); border-color: #475d73; }
-figcaption { border-top: 1px solid var(--line); }
+figcaption { border-top: 1px solid var(--line); padding: 10px 14px; font-size: .875rem; line-height: 1.5; }
 .external-video.is-ready:focus-visible { outline: 3px solid var(--sky); outline-offset: -4px; }
 .case-contents {
   --surface: var(--paper);

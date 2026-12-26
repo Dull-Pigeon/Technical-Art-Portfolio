@@ -1,0 +1,241 @@
+{
+  "title": "Project Confluence — Designing a City That Adapts",
+  "principle": "Adaptation over Replacement",
+  "summary": "How a steep coastal district shaped Building System T1, an Unreal Engine workflow for designing a building one space at a time.",
+  "opening": {
+    "lead": "What happens to a block of flats when the street reaches its second floor?",
+    "text": "In Project Confluence, rising seas push a coastal city uphill. I want people to recognise the building they grew up in, even after a new street brings customers to an upstairs shop.",
+    "role": "I direct the environment art, design the architecture and define the tools. This first study covers Building System T1 and a six-storey demonstration building. The city, its shops and the lives of their occupants are still taking shape."
+  },
+  "showcase": {
+    "title": "Building System T1",
+    "text": "Follow two windows on the third floor of Building 01. I use the plan to make a single recessed balcony, adjust the depth in the 3D preview and check the rebuilt facade in Unreal Engine.",
+    "poster": {
+      "src": "/assets/confluence/balcony-showcase.webp",
+      "width": 1920,
+      "height": 1080,
+      "alt": "Unreal view of a recessed balcony with two full-height openings and a green railing in low sunlight."
+    },
+    "caption": "A two-bay balcony in the six-storey demonstration building.",
+    "playCaption": "Building System T1 · A two-bay edit from plan to Unreal Engine · 1 min 40 sec"
+  },
+  "district": {
+    "principle": "World → System → Implementation",
+    "title": "A Changing Coast",
+    "paragraphs": [
+      "The city began around sheltered bays. As the water rose, the harbour districts became harder to maintain. I imagined the families who moved uphill finding that the steep slopes were already occupied. The few level streets would have to carry more homes, more shops and more people on foot.",
+      "In my Unreal blockout, a provisional tram alignment follows the coast at 30 m. The mixed-use street sits at 50 m and the next residential terrace at 70 m. Those figures are scene elevations. A short walk on the plan can conceal a twenty-metre climb.",
+      "In this hot, humid climate, a shaded shortcut is worth taking. A deep balcony keeps a room out of the afternoon sun. A continuous arcade lets someone walk past three shops in a downpour without opening an umbrella. Both take space away from the interior.",
+      "I placed Building 01 beside V2, a proposed connection between the upper terraces. A lift and footbridge could turn the second floor into another street entrance. I want to keep the familiar outline of the block and let the new approach change how people use it."
+    ],
+    "link": {
+      "label": "District plan and retrofit proposal · GitHub",
+      "url": "https://github.com/Dull-Pigeon/Project-Confluence-Public/blob/main/Documentation/World-and-Design.md#first-retrofit-building-study"
+    }
+  },
+  "system": {
+    "title": "Spatial Units",
+    "paragraphs": [
+      "I start with a 2 m bay. One Spatial Unit can occupy a single bay or span several. Two windows can occupy two separate entries. One balcony spanning the same width needs a single entry because its sides belong at the ends of the full 4 m run.",
+      "I choose the rear wall inset and the projections of the floor and ceiling independently. Extending the ceiling casts more shade. Extending the floor changes the exposed edges, so the railing generator has to find new endpoints and space the posts again.",
+      "For an arcade, equal setbacks leave a shared edge open. A change in depth needs a short side wall to close the step. The columns belong to a separate array, so moving a doorway can leave the rhythm of the street intact."
+    ],
+    "steps": [
+      {
+        "title": "Facade",
+        "image": "facade",
+        "text": "I choose the order and span of the units. T1 advances along the facade by each span. Clearing a balcony leaves empty bays in place."
+      },
+      {
+        "title": "Floor",
+        "image": "perimeter",
+        "text": "A corner claims the end of one face and the start of the next. T1 checks all four sides and fits the slabs, including the one that shelters the arcade."
+      },
+      {
+        "title": "Building",
+        "image": "building",
+        "text": "I set a footprint and offset for each storey. T1 stacks them at 3.4 m intervals. Instanced Static Mesh components group repeated parts across floors."
+      }
+    ],
+    "link": {
+      "label": "How T1 assembles a floor · GitHub",
+      "url": "https://github.com/Dull-Pigeon/Project-Confluence-Public/blob/main/Documentation/Space-driven-Building-System.md#closing-four-facades"
+    }
+  },
+  "editor": {
+    "title": "Building Configurator",
+    "paragraphs": [
+      "In Unreal’s Details panel, a balcony and a window can each occupy one entry. On the building, one can take up twice the frontage. I designed the Building Configurator around the plan so I could see what sits above each doorway.",
+      "In the film I bind the selected building and choose Floor 03. Counting from the start of facade A, I paint over bays 5 and 6 in one stroke. Two 2 m window walls become a single 4 m balcony. The inspector calls it SU 04 because an earlier balcony already occupies two bays.",
+      "The plan and 3D preview share a local draft. I can check the width on the drawing and look across the elevation to see whether the new opening lines up with the one above. The Unreal building stays untouched while I work."
+    ],
+    "insetTitle": "Move the wall, keep the edge",
+    "insetText": "I first tried a 60 cm inset. At 150 cm the rear wall moves 90 cm farther inside. The frontage stays 4 m wide, and neither slab projects beyond the facade. Inset measures from that line to the rear wall. A projecting floor can add depth, and the railing takes some of it back.",
+    "apply": "Apply checks that the same building is selected and that nobody has changed it since I loaded the draft. The editor replaces the floor array in one undoable transaction, rebuilds the geometry and reads the result back. Saving the level is a separate decision.",
+    "link": {
+      "label": "Draft, Apply and readback · GitHub",
+      "url": "https://github.com/Dull-Pigeon/Project-Confluence-Public/blob/main/Documentation/Building-Configurator.md#from-draft-to-unreal"
+    },
+    "comparison": "Floor 03 before and after Apply. Two windows become one recessed balcony.",
+    "validationTitle": "What stayed put?",
+    "validation": "After Apply, the configurator reported Synced. A matching silhouette could still hide a shifted window. Codex compared mesh identities and transforms across the six-storey test building. The edit removed 10 placements and added 54. The other 1,631 matched exactly. The configuration read back from Unreal matched the draft, and reopening the saved test level reproduced the geometry."
+  },
+  "kit": {
+    "title": "A window outside the presets",
+    "paragraphs": [
+      "I used Wall Kit in Blender to make a smaller window. The wall, frame and glass share a corner origin. After import and registration in a separate Unreal project, the set appeared in Variants.",
+      "I applied it on Floor 02 and checked the readback. Reusing it on Floor 03 gave each component a second instance. The configurator can reuse registered sets. Generation and import are still separate steps."
+    ],
+    "link": {
+      "label": "Wall Kit asset standard · GitHub",
+      "url": "https://github.com/Dull-Pigeon/Project-Confluence-Public/blob/main/Tools/Blender/WallKit/README.md#fixed-asset-standard"
+    },
+    "comparison": "Floor 02 · A 130 × 140 cm opening with a 90 cm sill, below the standard window."
+  },
+  "next": {
+    "title": "Reflection",
+    "paragraphs": [
+      "T1 lets me revise the depth of a single space and check the effect across a whole building. Its rectangular perimeter and fixed storey height still favour a regular block. A valid layout tells me little about how a shop entrance will feel on a crowded street.",
+      "For the second district blockout I’ll vary the terrain and density, then check what pedestrians can see between elevations. On the 50 m terrace I want to walk from the tram approach to the arcade, locate the V2 landing and decide how much of Building 01 needs to change. Repainting, drainage marks and worn thresholds can help distinguish the additions from the older fabric."
+    ]
+  },
+  "authorship": {
+    "title": "Contribution",
+    "paragraphs": [
+      "I develop the world, design the architecture and make the key technical and visual decisions. I defined the Spatial Unit model, the editor workflow and my acceptance criteria. I test changes in Unreal and trace problems back to the requirements. When I found gaps at the ends of handrails, I specified separate clearances for the rails and posts and checked the revised joints.",
+      "I use ChatGPT for design discussion and technical planning. Codex led much of the Blueprint work, scripting, tool implementation, procedural asset production and automated testing. It also helped prepare the captures, assembly visualisations, film and written material. I review the results and decide what to keep. My familiarity with the underlying code varies by system."
+    ]
+  },
+  "media": {
+    "sunset": {
+      "src": "/assets/confluence/b01-at-sunset.webp",
+      "width": 2240,
+      "height": 1260,
+      "alt": "Looking up at the Building 01 study at sunset. A deep rectangular shadow falls across the balcony doors behind a slender green railing.",
+      "caption": "The slab shades the balcony doors while the handrail catches the sun."
+    },
+    "district": {
+      "src": "/assets/confluence/homepage-district-massing.webp",
+      "width": 1920,
+      "height": 1080,
+      "alt": "Coastal district blockout with a curving rail corridor below the middle terrace and building masses climbing the hillside.",
+      "caption": "The tram corridor below Building 01 and the terraces above it."
+    },
+    "arcade": {
+      "src": "/assets/confluence/arcade.webp",
+      "width": 1440,
+      "height": 810,
+      "alt": "A view along the arcade at sunset with a recessed wall on the left and long shadows from square columns on the right.",
+      "caption": "Winter sunlight between the columns of Building 01."
+    },
+    "parts": {
+      "src": "/assets/confluence/balcony-parts.webp",
+      "width": 1440,
+      "height": 810,
+      "alt": "Exploded balcony showing the upper and lower slabs, side walls, rear wall, two frames, glazing and railing.",
+      "caption": "The wall, frames and glass move together. The railing stays at the slab edge."
+    },
+    "facade": {
+      "src": "/assets/confluence/facade.webp",
+      "width": 1280,
+      "height": 720,
+      "alt": "The complete 24 m ground-floor facade with all twelve bays in place."
+    },
+    "perimeter": {
+      "src": "/assets/confluence/perimeter.webp",
+      "width": 1280,
+      "height": 720,
+      "alt": "All four sides of the ground floor, with the slab covering the arcade and meeting five columns."
+    },
+    "building": {
+      "src": "/assets/confluence/white.webp",
+      "width": 1600,
+      "height": 900,
+      "alt": "White model of the assembled six-storey shell with a row of columns beneath the upper floors."
+    },
+    "draft": {
+      "src": "/assets/confluence/balcony-draft.webp",
+      "width": 1920,
+      "height": 1080,
+      "readableWidth": 1400,
+      "inspect": "Inspect the plan and balcony settings",
+      "alt": "Floor 03, Facade A, SU 04 in Split view. Blue hatching spans two plan bays and the selected balcony appears in blue on the elevation.",
+      "caption": "Floor 03 · Facade A · SU 04. Two bays, 150 cm inset, both slabs flush."
+    },
+    "before": {
+      "src": "/assets/confluence/two-windows.webp",
+      "width": 1280,
+      "height": 520,
+      "alt": "Before Apply, four consecutive windows sit flush with the facade below a balcony."
+    },
+    "after": {
+      "src": "/assets/confluence/one-balcony.webp",
+      "width": 1280,
+      "height": 520,
+      "alt": "After Apply, a shaded balcony with a green railing replaces the middle pair of windows."
+    },
+    "variant": {
+      "src": "/assets/confluence/variant-panel.webp",
+      "width": 320,
+      "height": 375,
+      "alt": "The Variants list highlights the registered 130 × 140 cm window with a 90 cm sill."
+    },
+    "window": {
+      "src": "/assets/confluence/window-front.webp",
+      "width": 1600,
+      "height": 1000,
+      "alt": "Straight-on view of two floors in Unreal. The smaller opening on the lower floor sits between two recessed balconies."
+    },
+    "overview": {
+      "widths": [
+        480,
+        896,
+        1056
+      ],
+      "src": "/assets/confluence/b01-street.webp",
+      "width": 1920,
+      "height": 1080,
+      "alt": "Sunset on the six-storey Building 01 study in Unreal. Five columns stand clear of the recessed shopfronts, with rows of balconies above and the sea beyond."
+    },
+    "t0": {
+      "src": "/assets/notes/confluence-parametric-roof-and-building-controls/building-shell-with-roof.webp",
+      "width": 1920,
+      "height": 1080,
+      "alt": "Early T0 shell with repeated openings on two faces and a roof slab, seen from above in the district blockout.",
+      "caption": "The four facade grids and roof of the T0 shell."
+    },
+    "frontage": {
+      "src": "/assets/confluence/b01-elevation.webp",
+      "width": 1600,
+      "height": 900,
+      "alt": "All six floors of Building 01 from the opposite corner, with a narrow side elevation and five columns along the street.",
+      "caption": "Five residential floors project over the ground-floor arcade."
+    }
+  },
+  "subtitle": "From coastal worldbuilding to a space-driven building system.",
+  "transition": {
+    "title": "From Facades to Spaces",
+    "paragraphs": [
+      "My first building system, T0, gave me a quick way to test the proportions of a block. I could vary the number of rows and columns, arrange openings on four faces and see how the roof closed the silhouette against the hillside.",
+      "Then I tried moving a wall inward. Upstairs, a resident needs a private balcony with a sheltered edge. Downstairs, the same move could give a pedestrian a dry route through a row of shops. In elevation both looked like a dark rectangle. In plan the difference was a wall across the path.",
+      "The facade grid told me where to put the next window. I still had to decide which space owned the return wall, how far the floor reached and where a railing should stop. I moved those decisions into the definition of a space."
+    ],
+    "tradeoff": "That choice made T1 more demanding to build. Each unit needs information about its neighbours. A change at a corner can invalidate the next face. In return I can test a deeper balcony or a longer arcade without rebuilding each junction by hand.",
+    "link": {
+      "url": "https://github.com/Dull-Pigeon/Project-Confluence-Public/blob/main/Documentation/Modular-Building-System.md#building-assembly",
+      "label": "The original T0 assembly · GitHub"
+    }
+  },
+  "building": {
+    "title": "Building 01",
+    "paragraphs": [
+      "From the street corner I read five residential floors as a single volume. At walking height, I count the columns instead. Each opening between them frames a different stretch of coast. Looking along the windows, I can follow an uninterrupted line of shelter.",
+      "I planned three shops on the ground floor, with a wider frontage in the middle. I’m checking where someone could pause at an entrance while another person walks past under cover."
+    ],
+    "lightTitle": "Where the shadow falls",
+    "light": [
+      "At a low winter sun angle, light reaches under the arcade and draws the column spacing across the ground. Above, a narrow band of light catches the slab edge. I use that line to judge the concrete against the warmer plaster and to see how much of the rear wall the balcony shades.",
+      "In the afternoon, the glazing sits in shadow while sunlight catches the rail. For the proposed Niijima Bookshop and Leblanc café upstairs, I’m considering joining adjacent balconies and designing a window wall that crosses a 2 m boundary. That would let me place a shop window where the current system puts a joint."
+    ]
+  }
+}

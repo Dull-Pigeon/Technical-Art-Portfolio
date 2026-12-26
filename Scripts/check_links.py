@@ -39,6 +39,8 @@ class Page(HTMLParser):
             self.ids.add(a['id'])
         for key in ('href', 'src', 'poster', 'data-src'):
             if a.get(key): self.links.append(a[key])
+        if a.get('srcset'):
+            self.links.extend(entry.split()[0] for entry in a['srcset'].split(','))
         if a.get('http-equiv') == 'refresh':
             self.links.append(a['content'].split('url=', 1)[1])
 

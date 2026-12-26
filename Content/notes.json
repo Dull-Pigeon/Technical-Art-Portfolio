@@ -1115,5 +1115,164 @@
       "alt": "A six-storey concrete shell seen from the front and right, with two adjacent stacks of recessed balconies near the corner.",
       "caption": "Building 01 assembly study in Unreal Engine 5.9. Five residential floors repeat above a test layout for the shopfronts. The window surfaces still use placeholder materials."
     }
+  },
+  {
+    "slug": "confluence-five-columns-three-shops-one-arcade",
+    "date": "2026-12-26",
+    "project": "Project Confluence",
+    "title": "Project Confluence — Five Columns, Three Shops, One Arcade",
+    "summary": "I tried to divide a 24 m frontage three ways. The shop boundaries landed close enough to the columns to look aligned, until I measured from the face of the first post.",
+    "tags": [
+      "Spatial Design",
+      "Procedural Architecture",
+      "Unreal Engine 5"
+    ],
+    "hero": {
+      "src": "/assets/notes/confluence-five-columns-three-shops-one-arcade/arcade-sunset.webp",
+      "width": 1920,
+      "height": 1080,
+      "alt": "Sunset along the covered walk of Building 01, with recessed windows on the left and a line of square columns facing the sea.",
+      "caption": "The shopfronts step back from the street. The arcade runs the full 24 m."
+    },
+    "body": [
+      {
+        "heading": "The Ground Floor",
+        "paragraphs": [
+          "Last week I worked out how to turn a row of two-metre bays around a corner. This week I went back to the first drawing of Building 01 and tried to place the entrance to the middle shop. I could count twelve bays, four spans, five columns and three shops across the same 24 metres. Which line should I snap the door to?",
+          "In the original building, I imagined a larger shop between two smaller ones, with flats above. On a hot afternoon the shadow of the upper floors would make this side of the street a good place to walk. In heavy rain, someone stopping to open a door would want to stay under cover. So would the person trying to get past them.",
+          "I wanted to be able to move that doorway to either side of a column, change the display window beside it and still walk the length of the building without stepping out into the rain."
+        ],
+        "links": [
+          {
+            "label": "Earlier study · A Building in Two-Metre Bays",
+            "url": "/notes/confluence-a-building-in-two-metre-bays/"
+          }
+        ]
+      },
+      {
+        "heading": "Three Different Grids",
+        "paragraphs": [
+          "I drew the three divisions above one another, measuring from the left edge of facade A. The first is the grid I paint on. Twelve 2 m bays give me twelve possible one-bay Spatial Units. A single stroke can group several bays into one longer unit.",
+          "The second is the structural rhythm I had in mind when I sketched the arcade. Four nominal spans of 6 m put a column at each end and three in between. In my earlier blockout I described these as 6 m apart. That was the design grid. Once I gave each column a 40 × 40 cm footprint, I had to decide which part of the column belonged on the line.",
+          "I kept the outside faces of the end columns flush with the building. Their centres sit at 0.20 and 23.80 m. Dividing the 23.60 m between them by four gives a centre spacing of 5.90 m and a clear gap of 5.50 m. Measured from the left, the five centres are at 0.20, 6.10, 12.00, 17.90 and 23.80 m. Only the middle column lands exactly on its nominal grid line.",
+          "The third division belongs to the shops. Their nominal boundaries are at 0, 6, 18 and 24 m. The middle shop takes two structural spans. Forcing a shop boundary at every column would split its window display in half.",
+          "In the four-storey test, I described the shopfronts with five Arcade entries. The outer shops each took three bays. In the middle I used one solid bay, four window bays and another solid bay. The six-storey film example groups those same twelve positions into seven entries for a different set of openings. The columns keep their spacing in both."
+        ],
+        "media": [
+          {
+            "src": "/assets/notes/confluence-five-columns-three-shops-one-arcade/three-grids.svg",
+            "width": 1080,
+            "height": 664,
+            "alt": "Aligned plan strips for twelve 2 m bays, four nominal 6 m spans and three shopfronts of 6, 12 and 6 m. Five square posts have centres at 0.20, 6.10, 12.00, 17.90 and 23.80 m.",
+            "caption": "Grey guides mark the nominal spans. Blue squares show the column footprints.",
+            "inspect": "Inspect the three grids at full size",
+            "readableWidth": 1080
+          }
+        ],
+        "links": [
+          {
+            "label": "How a brush stroke sets the span · GitHub",
+            "url": "https://github.com/Dull-Pigeon/Project-Confluence-Public/blob/main/Documentation/Building-Configurator.md#edit-a-frontage-in-place"
+          }
+        ]
+      },
+      {
+        "heading": "An Arcade Is More Than a Balcony",
+        "paragraphs": [
+          "I already had a way to pull a wall back. A balcony does exactly that. I drew two neighbouring balconies in plan and tried to trace a path across them. The first thing I hit was the side wall between the flats.",
+          "That wall gives a resident some privacy. The railing defines the exposed edge of the slab. On the ground floor, those same parts would cut the public walk into pens. I gave Arcade its own rules. Two neighbours at the same inset leave their shared edge open. Where one wall steps back farther, a short return closes the difference in depth. It stops at the other wall.",
+          "The section gave me another reason to separate the two types. I aligned the backs of the 10 m ground floor and the 12 m floor above it. That gave me 2 m of cover. Recessing the shopfronts another metre brought the total to 3 m. At a column, its thickness leaves 2.60 m between the inside face and the shopfront.",
+          "I stopped the ground-floor slab at the shop wall and reserved 10 cm for the street finish. The same paving can run from the street to each entrance. Above it, the slab needs to cover the full strip, including the space between the columns and the glass."
+        ],
+        "media": [
+          {
+            "layout": "paired",
+            "images": [
+              {
+                "src": "/assets/notes/confluence-five-columns-three-shops-one-arcade/balcony-plan.svg",
+                "width": 570,
+                "height": 440,
+                "alt": "Overhead diagram of two separate recessed balconies. A central partition divides the floor and both fronts have rails."
+              },
+              {
+                "src": "/assets/notes/confluence-five-columns-three-shops-one-arcade/arcade-plan.svg",
+                "width": 570,
+                "height": 440,
+                "alt": "At the same scale and inset, the arcade has no dividing wall across the walk. A horizontal arrow crosses the shared boundary."
+              }
+            ],
+            "caption": "Same 1 m inset. The blue lines trace two separate railings on the balconies and a continuous path through the arcade."
+          },
+          {
+            "src": "/assets/notes/confluence-five-columns-three-shops-one-arcade/street-section.svg",
+            "width": 792,
+            "height": 512,
+            "alt": "Section through a 40 cm column under the overhang, with a 2.60 m gap to the shop wall and 3.30 m from future paving to the soffit.",
+            "caption": "Section through a column. The blue strip marks the paving depth."
+          }
+        ]
+      },
+      {
+        "heading": "Editing Without Breaking the Building",
+        "paragraphs": [
+          "I wanted to be able to erase the entire colonnade in one gesture and leave the shops alone. The first version of the eraser could select the bay underneath a column instead. The eraser looked for a Spatial Unit even when I clicked the square marking a column.",
+          "The fix starts with the first contact. Press on a column square and the stroke stays on the column layer. The preview crosses out every post in that array. Start on a bay between the squares and the stroke stays on the units, even if the pointer later crosses a post.",
+          "Codex tested the change in an isolated four-storey copy of Building 01. After Apply, the Unreal instance count fell from 1,018 to 1,013. Five fewer instances sounded right, but I also wanted to know whether a window had moved. Comparing mesh identities, world transforms and the number of copies at each position accounted for every remaining instance. Undo and Redo reproduced both states.",
+          "That gave me a way to test the separation I had drawn on paper. I could take away the columns and still recognise the same three shopfronts."
+        ],
+        "media": [
+          {
+            "src": "/assets/notes/confluence-five-columns-three-shops-one-arcade/erase-preview.webp",
+            "width": 1600,
+            "height": 960,
+            "alt": "The four-storey configurator shows five orange crosses in front of the purple arcade row on Floor 01. Erase targets Column Array 1.",
+            "caption": "Five crosses mark the posts selected for removal.",
+            "disclosure": "Inspect the column erase preview",
+            "readableWidth": 1350
+          },
+          {
+            "layout": "paired",
+            "images": [
+              {
+                "src": "/assets/notes/confluence-five-columns-three-shops-one-arcade/columns-before.svg",
+                "width": 960,
+                "height": 640,
+                "alt": "Four-storey elevation with five blue columns in front of the recessed shopfronts."
+              },
+              {
+                "src": "/assets/notes/confluence-five-columns-three-shops-one-arcade/columns-after.svg",
+                "width": 960,
+                "height": 640,
+                "alt": "The same front elevation after removing the array. The five columns are gone and the openings stay in place."
+              }
+            ],
+            "caption": "Front elevations from the Unreal readback. The five columns disappear and the shopfronts stay in place."
+          }
+        ]
+      },
+      {
+        "heading": "Back to the Street",
+        "paragraphs": [
+          "Back under the six-storey building, the most useful line is the one I can see along the shop windows. It runs past all three frontages. On the other side, five columns interrupt the view of the coast at regular intervals. Low sunlight reaches across the paving line between them.",
+          "I defined the layout, the editing behaviour and the checks I wanted. Codex implemented the Blueprint and editor changes, ran the comparisons and helped prepare these diagrams and this article. My next test is at walking height on the 50 m terrace. If two people stop outside the middle shop, can a third pass under cover without walking around a column?"
+        ],
+        "media": [
+          {
+            "src": "/assets/notes/confluence-five-columns-three-shops-one-arcade/under-the-arcade.webp",
+            "width": 1600,
+            "height": 900,
+            "alt": "Low sunlight throws long shadows across a temporary grid surface between the recessed openings and a row of square columns.",
+            "caption": "The view along the shop windows at walking height."
+          }
+        ],
+        "links": [
+          {
+            "label": "Project Confluence · Designing a City That Adapts",
+            "url": "/projects/confluence/#building-01"
+          }
+        ]
+      }
+    ],
+    "media": []
   }
 ]

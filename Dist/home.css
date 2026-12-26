@@ -18,7 +18,7 @@
   font-style: italic;
   font-display: swap;
 }
-.portfolio-home, .kinetica-case, .portfolio-journal, .portfolio-error {
+.portfolio-home, .kinetica-case, .confluence-case, .portfolio-journal, .portfolio-error {
   --paper: #edf2f5;
   --panel: #e0eaf2;
   --ink: #11253f;
@@ -183,6 +183,8 @@ header nav a[aria-current]:is(:hover, :focus-visible) { color: #0c4862; }
 }
 .future .secondary-project-info p { max-width: 42ch; font-size: 1.05rem; line-height: 1.6; text-wrap: pretty; }
 .project-progress { margin: 0 0 8px; color: var(--accent-strong); font-size: .95rem; }
+.secondary-project-info .text-link { margin-top: 16px; color: var(--accent-strong); }
+.secondary-project-info .text-link:is(:hover, :focus-visible) { color: #0c4862; }
 
 .home-notes { padding: clamp(40px, 5vw, 80px) 0 clamp(28px, 3vw, 48px); border-bottom: 1px solid var(--line); }
 .home-notes .section-heading { margin-bottom: 20px; }

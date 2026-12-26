@@ -33,3 +33,33 @@ The [Window Kit figures](../Dist/Assets/Notes/Confluence-Window-Kit-Facade-Assem
 | `3-2.png` | Eight-column, three-floor configuration / `facade-eight-columns-three-floors.webp` | Viewport `(180, 336, 2932, 2056)`; parameters `(3078, 1238, 3654, 1510)` | 576 × 648 |
 
 The Hero is high-quality WebP (quality 92). The tool panel and both configurations are lossless WebP. Both viewport crops have a true 8:5 ratio and reduce proportionally to 576 × 360. Each parameter crop is exactly 576 × 272 and retains only four rows of parameter names and values, without the Default header, reset controls or surrounding panel. It sits at `(0, 376)` below a 16-pixel neutral separator. Both composites therefore have the same actual parameter-to-result height ratio, 272:360, with no padding around either region. The parameter pixels are unchanged. The cameras use different scales, so the pair illustrates two configurations without controlling for scale.
+
+## Project Confluence / Building System T1
+
+The [case study stills](../Dist/Assets/Confluence/) use supplied Unreal Engine renders, assembly visualisations and interface captures. The site reuses the earlier district blockout. New exports preserve the source framing and colours, except for the indicated interface crop. WebP files omit embedded metadata.
+
+| Export | Evidence and preparation |
+| --- | --- |
+| `b01-at-sunset.webp`, `arcade.webp` | T1 sunset sequence. Proportional exports of 3840 × 2160 Unreal renders at 2240 × 1260 and 1440 × 810. |
+| `b01-street.webp` | Building 01 sunset study, Unreal render from the closing shot. The unobstructed view is used for the homepage and case opening. The 1920 × 1080 export and 480, 896 and 1056 px variants use the same 3840 × 2160 frame with Lanczos2 downsampling. |
+| `balcony-showcase.webp` | The [T1 film](https://youtu.be/baJkT14LD4M) uses a separate web poster from the frontal Unreal sunset view, 1920 × 1080. No lettering or platform thumbnail is baked into it. |
+| `b01-elevation.webp` | Full six-storey view from the opposite street corner, reduced from 3840 × 2160 to 1600 × 900. |
+| `balcony-parts.webp` | Unit assembly visualisation, 1440 × 810. The parts are separated for explanation. |
+| `facade.webp`, `perimeter.webp`, `white.webp` | Offline views of the recorded T1 geometry. The 1280 × 720 drawings isolate the full 24 m frontage and the assembled ground floor, including the slab above the arcade. The six-storey view is 1600 × 900. |
+| `balcony-draft.webp` | Configurator Split view reduced from 6144 × 3456 to 1920 × 1080. This is the draft before Apply. |
+| `two-windows.webp`, `one-balcony.webp` | Matched Unreal captures before and after Apply. Both use the full width of the 3840 × 2160 source and rows 300 through 1859, reduced to 1280 × 520. |
+| `variant-panel.webp` | The registered Wall Kit selection and opening dimensions. Lossless crop from (1280, 418) to (1600, 793), right and bottom excluded. |
+| `window-front.webp` | Frontal Unreal view of the 130 × 140 cm opening with a 90 cm sill on Floor 02 and the standard opening above it. The camera and sunlight were adjusted in a separate copy of the four-storey test map. The full 3200 × 2000 frame was reduced to 1600 × 1000. |
+
+The plan drawing in [the case template](../Scripts/confluence.mjs) uses the recorded Floor 03 facade coordinates. The front is at Y = 600 cm, the two rear wall positions are at Y = 540 and 450 cm, and the span runs from X = −400 to 0 cm. The illustration compares two balcony drafts. The Unreal pair compares the original windows with the applied 150 cm recess.
+
+The six-storey film study combined bays 5 and 6 on Floor 03, facade A, into SU 04. The test compared mesh and transform records. Of 1,641 original placements, 1,631 matched after the edit. Ten were removed and 54 added for a total of 1,685. The separate four-storey Wall Kit test checked registration and reuse.
+
+## Project Confluence / Five Columns, Three Shops, One Arcade
+
+The [arcade study](../Dist/Assets/Notes/Confluence-Five-Columns-Three-Shops-One-Arcade/) carries the development date 2026-12-26 (UTC+8). Its drawings distinguish plan dimensions, test records and design intent.
+
+- `arcade-sunset.webp` shows the covered walk at sunset, downsampled from a 3840 × 2160 Unreal render to 1920 × 1080. `under-the-arcade.webp` uses a six-storey Unreal material study, reduced from 1920 × 1080 to 1600 × 900.
+- `three-grids.svg` uses 40 drawing units per metre for the 24 m frontage, 3 m walk and 0.40 m square columns. The 6 / 12 / 6 m shop widths are nominal. In the four-storey layout the five Arcade records span 3 / 1 / 4 / 1 / 3 bays. The six-storey film sample uses 1 / 1 / 2 / 1 / 5 / 1 / 1 bays. Both layouts retain twelve 2 m positions and the same column array.
+- `balcony-plan.svg` and `arcade-plan.svg` are matched explanatory plans of two neighbouring units at a common 1 m inset. `street-section.svg` uses the recorded B01 setback and pavement reserve. The ground floor stops at the shopfront. The finished walking level is 10 cm above the local base, with 330 cm to the underside of the upper slab.
+- `erase-preview.webp` is a lossless 1600 × 960 capture of the four-storey configurator view before erasing the array. The two `columns-*.svg` files are simplified front elevations drawn from the four-storey test records. They show the recorded opening and column positions with schematic materials and railings. Comparing the complete mesh and world transform records, including multiplicity, confirmed that only the five posts disappeared (1,018 to 1,013). Undo and Redo reproduced the corresponding states.

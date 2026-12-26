@@ -26,7 +26,7 @@ function activateFrame(frame, id) {
 
   const player = document.createElement('iframe');
   player.src = source.href;
-  player.title = 'Project Kinetica Showcase';
+  player.title = frame.dataset.videoTitle || 'Project Kinetica Showcase';
   player.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
   player.allowFullscreen = true;
   player.referrerPolicy = 'strict-origin-when-cross-origin';
@@ -37,9 +37,11 @@ async function initialize() {
   try {
     const response = await fetch(new URL('./video-config.json', import.meta.url), {cache: 'no-cache'});
     if (!response.ok) return;
-    const id = youtubeId((await response.json()).showcaseUrl);
-    if (!id) return;
+    const config = await response.json();
     document.querySelectorAll('[data-external-video]').forEach(frame => {
+      const id = youtubeId(frame.dataset.externalVideo === 'confluence'
+        ? config.confluenceShowcaseUrl : config.showcaseUrl);
+      if (!id) return;
       const caption = frame.closest('figure')?.querySelector('figcaption');
       if (caption && frame.dataset.playCaption) caption.textContent = frame.dataset.playCaption;
       frame.classList.add('is-ready');

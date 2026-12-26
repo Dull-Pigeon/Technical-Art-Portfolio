@@ -1,9 +1,16 @@
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { confluenceCase } from './confluence.mjs';
+import { youtubeId } from '../Dist/external-video.mjs';
 import { createHash } from 'node:crypto';
 const site = JSON.parse(readFileSync(new URL('../Content/site.json', import.meta.url)));
 const project = JSON.parse(readFileSync(new URL('../Content/kinetica.json', import.meta.url)));
+const confluence = JSON.parse(readFileSync(new URL('../Content/confluence.json', import.meta.url)));
 const notes = JSON.parse(readFileSync(new URL('../Content/notes.json', import.meta.url)));
 const root = new URL('../Dist/', import.meta.url);
+const {showcaseUrl, confluenceShowcaseUrl} = JSON.parse(readFileSync(new URL('video-config.json',root)));
+if (confluenceShowcaseUrl != null && (!youtubeId(confluenceShowcaseUrl) || youtubeId(confluenceShowcaseUrl) === youtubeId(showcaseUrl))) {
+ throw new Error('Use a distinct approved YouTube URL for T1 or leave confluenceShowcaseUrl null');
+}
 // Repository folders use title case. Published slugs and links stay lowercase.
 const noteFolder = slug => slug.split('-').map(word =>
  word === 'ai' ? 'AI' : word[0].toUpperCase()+word.slice(1)
@@ -15,6 +22,7 @@ const stylesheet = name => {
 const commonStyles = stylesheet('styles.css');
 const homeStyles = stylesheet('home.css');
 const caseStyles = stylesheet('kinetica.css');
+const confluenceStyles = stylesheet('confluence.css');
 const notesStyles = stylesheet('notes.css');
 const aboutStyles = stylesheet('about.css');
 const authorship = site.authorship;
@@ -73,13 +81,21 @@ const noteUrl = value => {
  if (!/^\/(?!\/)/.test(value) && !/^https:\/\//.test(value)) throw new Error('Note URLs must be site-relative or HTTPS');
  return value;
 };
+// Exported directly from the UHD render to control aliasing on fine railings.
+const coverSources = image => {
+ if (image.src !== confluence.media.overview.src) return '';
+ const variants = confluence.media.overview.widths.map(width =>
+  `${basePath}${image.src.replace('.webp', '-'+width+'.webp')} ${width}w`);
+ variants.push(`${basePath}${image.src} ${image.width}w`);
+ return ` srcset="${e(variants.join(', '))}" sizes="(max-width: 900px) 91vw, (max-width: 1520px) 68vw, 1040px"`;
+};
 const noteImageContent = (image,eager=false) => {
  noteUrl(image.src);
  requiredText(image.alt, 'image alt text');
  if (!Number.isInteger(image.width) || image.width <= 0 || !Number.isInteger(image.height) || image.height <= 0) throw new Error('Note images require positive integer dimensions');
  if (image.layout !== undefined && !['paired','portrait'].includes(image.layout)) throw new Error('Invalid note image layout');
  if (image.readableWidth !== undefined && (typeof image.disclosure !== 'string' || !image.disclosure.trim() || image.layout !== undefined)) throw new Error('Readable width requires a single disclosed note image');
- return `<img src="${e(image.src)}" alt="${e(image.alt)}" width="${image.width}" height="${image.height}" loading="${eager?'eager':'lazy'}">`;
+ return `<img src="${e(image.src)}"${coverSources(image)} alt="${e(image.alt)}" width="${image.width}" height="${image.height}" loading="${eager?'eager':'lazy'}">`;
 };
 const noteImage = (image,eager=false) => {
  const img = noteImageContent(image,eager);
@@ -97,6 +113,13 @@ const previewImage = (image,eager=false) => {
  return `<figure class="media preview-media">${body}${video}</figure>`;
 };
 const noteSectionMedia = item => {
+ if (item.inspect !== undefined) {
+  requiredText(item.inspect, 'inspection label');
+  if (!item.readableWidth || item.layout || item.images || item.disclosure || !item.caption) throw new Error('Inspection needs a single captioned figure with a readable width');
+  const {readableWidth, inspect, ...plain} = item;
+  const img = noteImageContent(plain);
+  return `<figure class="media note-media note-technical"><details><summary>${e(inspect)} <span class="disclosure-marker" aria-hidden="true"></span></summary>${readableImage(item,img,inspect)}</details>${img}<figcaption>${e(item.caption)}</figcaption></figure>`;
+ }
  if (item.disclosure !== undefined) {
   requiredText(item.disclosure, 'media disclosure label');
   if (item.layout !== undefined || item.images !== undefined) throw new Error('Note disclosures require a single full-width image');
@@ -164,10 +187,19 @@ const featuredImage = a('/projects/kinetica/',featuredProject.preview?previewIma
 const featuredPreview = featuredProject.preview?.video ? `<div class="project-preview" data-home-preview data-preview-label="Project Kinetica preview">${featuredImage}${previewToggle()}</div>` : featuredImage;
 const projectTitle = (href, name) => action(href, name.replace(/^Project /, ''), 'heading-link');
 const projectDescription = item => `${item.statement ? `<h4 class="project-statement">${e(item.statement)}</h4>` : ''}<p>${e(item.summary)}</p>`;
-const upcomingProjects = site.projects.filter(item => !item.published).map(item => {
- const image = item.preview ? a(item.noteUrl,previewImage(item.preview),'project-image secondary-project-image') : '';
- const title = item.noteUrl ? projectTitle(item.noteUrl,item.name) : e(item.name);
- return `<article class="future${image?' future-preview':''}">${image}<h3 class="environment-title">${title}</h3><div class="secondary-project-info"><span class="project-progress">${item.previewLabel?e(item.previewLabel)+' / ':''}${e(item.status)}</span>${projectDescription(item)}</div></article>`;
+const confluenceProject = site.projects.find(item=>item.slug === 'confluence');
+if (!confluenceProject?.published || confluenceProject.status !== 'In development') throw new Error('Keep the Confluence case study available and its project in development');
+const latestConfluence = notes.find(note=>note.project === confluenceProject.name);
+const confluenceUrl = '/projects/confluence/';
+if (latestConfluence && confluenceProject.noteUrl !== '/notes/'+latestConfluence.slug+'/') throw new Error('Update Confluence noteUrl to match the latest Confluence note');
+
+const otherProjects = site.projects.filter(item => item !== featuredProject).map(item => {
+ const isConfluence = item === confluenceProject;
+ const url = isConfluence ? confluenceUrl : item.noteUrl;
+ const image = item.preview ? a(url,previewImage(item.preview),'project-image secondary-project-image') : '';
+ const title = url ? projectTitle(url,item.name) : e(item.name);
+ const explore = isConfluence ? action(url,'Explore case study') : '';
+ return `<article class="future${image?' future-preview':''}">${image}<h3 class="environment-title">${title}</h3><div class="secondary-project-info"><span class="project-progress">${item.previewLabel?e(item.previewLabel)+' / ':''}${e(item.status)}</span>${projectDescription(item)}${explore}</div></article>`;
 }).join('');
 
 const footer=design=>{
@@ -179,7 +211,17 @@ const navigation = (active,home) => ['Work','Notes','About','Contact'].map(label
  const current = active === id ? ` aria-current="${home?'location':'true'}"` : '';
  return `<a href="${href}"${current}>${label}</a>`;
 }).join('');
-const shell=(title,description,body,active,design)=>`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${e(title)} — ${e(site.name)}</title><meta name="description" content="${e(description)}"><meta name="color-scheme" content="light"><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23156280'/%3E%3Cpath d='M8 8v16M9 16l14-8M9 16l14 8' stroke='%23f7f9fb' stroke-width='3'/%3E%3C/svg%3E">${commonStyles}${homeStyles}${design==='kinetica-case'?caseStyles:''}${design==='portfolio-journal'?notesStyles:''}${design==='portfolio-home'||active==='about'?aboutStyles:''}<script type="module" src="/external-video.mjs"></script></head><body id="top" class="${design}"><a class="skip" href="#main">Skip to content</a><header><a class="brand" href="/">${e(site.name)}</a><nav aria-label="Main navigation">${navigation(active,design==='portfolio-home')}</nav></header><main id="main">${body}</main>${footer(design)}</body></html>`.replace(/(href|src|poster|data-src)="\/(?!\/)/g, `$1="${basePath}/`);
+// Social previews need production URLs even in the root-relative preview.
+const sharing = (title,description,{route,image,date}) => {
+ const url = e(new URL(route.slice(1),portfolioUrl).href);
+ const src = e(new URL(image.src.slice(1),portfolioUrl).href);
+ return `<link rel="canonical" href="${url}">
+<meta property="og:type" content="${date?'article':'website'}"><meta property="og:url" content="${url}">
+<meta property="og:title" content="${e(title)}"><meta property="og:description" content="${e(description)}">
+<meta property="og:image" content="${src}"><meta property="og:image:width" content="${image.width}"><meta property="og:image:height" content="${image.height}"><meta property="og:image:alt" content="${e(image.alt)}">
+<meta name="twitter:card" content="summary_large_image">${date?`<meta property="article:published_time" content="${e(date)}">`:''}`;
+};
+const shell=(title,description,body,active,design,share)=>`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${e(title)} — ${e(site.name)}</title><meta name="description" content="${e(description)}">${share?sharing(title,description,share):''}<meta name="color-scheme" content="light"><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23156280'/%3E%3Cpath d='M8 8v16M9 16l14-8M9 16l14 8' stroke='%23f7f9fb' stroke-width='3'/%3E%3C/svg%3E">${commonStyles}${homeStyles}${design==='kinetica-case'?caseStyles:''}${design==='confluence-case'?confluenceStyles:''}${design==='portfolio-journal'?notesStyles:''}${design==='portfolio-home'||active==='about'?aboutStyles:''}<script type="module" src="/external-video.mjs"></script></head><body id="top" class="${design}"><a class="skip" href="#main">Skip to content</a><header><a class="brand" href="/">${e(site.name)}</a><nav aria-label="Main navigation">${navigation(active,design==='portfolio-home')}</nav></header><main id="main">${body}</main>${footer(design)}</body></html>`.replace(/(href|src|poster|data-src)="\/(?!\/)/g, `$1="${basePath}/`);
 const home = `
 <section class="home-introduction" aria-labelledby="intro-heading">
  <h1 class="masthead" id="intro-heading"><strong>${e(site.headline[0])}</strong> <em>${e(site.headline[1])}</em></h1>
@@ -194,7 +236,7 @@ const home = `
    <div><span class="status">${e(featuredProject.status)}</span>${projectDescription(featuredProject)}</div>${action('/projects/kinetica/','Explore case study','button')}
   </div>
  </article>
- ${upcomingProjects}
+ ${otherProjects}
 </section>
 ${homeNotes}
 <section id="about" class="home-about" aria-labelledby="about-heading">
@@ -203,7 +245,7 @@ ${homeNotes}
 </section>`;
 const homeScripts = '<script type="module" src="/home-motion.mjs"></script>' +
  (featuredProject.preview?.video?'<script type="module" src="/home-preview.mjs"></script>':'');
-writeFileSync(new URL('index.html',root),shell('Technical Art Portfolio',site.intro,home+homeScripts,'work','portfolio-home'));
+writeFileSync(new URL('index.html',root),shell('Technical Art Portfolio',site.intro,home+homeScripts,'work','portfolio-home',{route:'/',image:featuredProject.preview || confluence.media.overview}));
 const sections=[['overview','Overview'],['systems','Systems'],['comparisons','Comparisons'],['iterations','Iterations'],['scope','Sources']];
 const study = `
 <section class="case-hero" aria-labelledby="case-title">
@@ -259,6 +301,11 @@ const study = `
 </div>`;
 mkdirSync(new URL('Projects/Kinetica/',root),{recursive:true});
 writeFileSync(new URL('Projects/Kinetica/index.html',root),shell('Project Kinetica',project.summary,study+'<script type="module" src="/home-preview.mjs"></script><script type="module" src="/case-contents.mjs"></script>','work','kinetica-case'));
+const confluenceDir = new URL('Projects/Confluence/',root);
+const architecture = confluenceCase(confluence,confluenceProject,latestConfluence,{e,action,back,noteImageContent,readableImage});
+mkdirSync(confluenceDir,{recursive:true});
+writeFileSync(new URL('index.html',confluenceDir),shell(confluence.title,confluence.summary,architecture,'work','confluence-case',{route:confluenceUrl,image:confluence.media.overview}));
+
 const missingPage = `<div class="error-message">
  <h1><span>404</span> <em>Page not found.</em></h1>
  ${back('/','Portfolio')}
@@ -282,7 +329,7 @@ const notesIndex = `<section class="journal" aria-labelledby="journal-title">
  </div>
  ${archive || '<p>No development notes published yet.</p>'}
 </section>`;
-writeFileSync(new URL('Notes/index.html',root),shell('Development Notes','Development records for technical art and environment projects.',notesIndex,'notes','portfolio-journal'));
+writeFileSync(new URL('Notes/index.html',root),shell('Development Notes','Development records for technical art and environment projects.',notesIndex,'notes','portfolio-journal',{route:'/notes/',image:notes[0]?.hero || confluence.media.overview}));
 
 const articleSection = (block,index) => `<section>
 ${block.heading?`<h2 id="section-${index+1}">${e(block.heading)}</h2>`:''}
@@ -309,12 +356,19 @@ writeFileSync(new URL('index.html',legacyDir),`<!doctype html><html lang="en"><h
 <link rel="canonical" href="${destination}"><meta http-equiv="refresh" content="0;url=${destination}">
 </head><body><main><h1>${e(authorship.title)}</h1>${action(destination,authorship.linkLabel)}</main></body></html>`);
 
+// Keep short items in a list title together without forcing a line break.
+const articleTitle = title => {
+ const [projectName, subject, extra] = title.split(' — ');
+ if (extra !== undefined || !subject?.includes(', ')) return e(title);
+ const phrases = subject.split(/(?<=,) /).map(part=>`<span class="title-phrase">${e(part)}</span>`);
+ return e(projectName)+' — '+phrases.join(' ');
+};
 const adjacentNote = (note,direction) => note ? `<div class="neighbor neighbor-${direction}"><span>${direction === 'previous' ? 'Previous note' : 'Next note'} · ${noteDate(note)}</span>${action('/notes/'+note.slug+'/',note.title,'heading-link')}</div>` : '';
 for (const [index,note] of notes.entries()) {
  const contents = note.body.flatMap((block,i)=>block.heading?[a('#section-'+(i+1),e(block.heading))]:[]);
  const body = `<article class="note-page">
   <div class="article-dateline">${back('/notes/','Development Notes')}${noteDate(note)}</div>
-  <div class="note-heading"><h1>${e(note.title)}</h1><p class="note-summary">${e(note.summary)}</p></div>
+  <div class="note-heading"><h1>${articleTitle(note.title)}</h1><p class="note-summary">${e(note.summary)}</p></div>
 ${note.hero?noteImage(note.hero,true):''}
   <div class="article-reading">
 ${contents.length>1?`<aside><nav aria-label="Article contents"><span>Contents</span>${contents.join('')}</nav></aside>`:''}
@@ -328,6 +382,6 @@ ${note.tags?.length?`<div class="tags" aria-label="Technical tags">${note.tags.m
  </article>`;
  const directory = new URL('Notes/'+noteFolder(note.slug)+'/',root);
  mkdirSync(directory,{recursive:true});
- writeFileSync(new URL('index.html',directory),shell(note.title,note.summary,body,'notes','portfolio-journal'));
+ writeFileSync(new URL('index.html',directory),shell(note.title,note.summary,body,'notes','portfolio-journal',{route:'/notes/'+note.slug+'/',image:note.hero || (note.project === confluenceProject.name ? confluence.media.overview : featuredProject.preview),date:note.date}));
 }
-console.log(`Rendered home, authorship, legacy redirect, Kinetica, 404, notes index and ${notes.length} note pages.`);
+console.log(`Rendered home, authorship, legacy redirect, Kinetica, Confluence, 404, notes index and ${notes.length} note pages.`);

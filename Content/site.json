@@ -68,19 +68,18 @@
     {
       "slug": "confluence",
       "name": "Project Confluence",
-      "category": "Environment study",
-      "engine": "Unreal Engine 5",
+      "category": "Procedural architecture",
+      "engine": "Unreal Engine 5.9",
       "status": "In development",
       "statement": "Life along a changing coast.",
-      "summary": "An ongoing Unreal Engine 5 study of a dense coastal city adapting to a changing climate. A terraced blockout places housing alongside a rail corridor, while modular facade tests explore how its residential buildings fit together.",
-      "published": false,
-      "previewLabel": "Early blockout",
-      "noteUrl": "/notes/confluence-a-building-in-two-metre-bays/",
+      "summary": "How do you make room for a shaded walkway beneath five floors of housing? In Unreal Engine, I’m testing a building system that lets me edit a street frontage one bay at a time.",
+      "published": true,
+      "noteUrl": "/notes/confluence-five-columns-three-shops-one-arcade/",
       "preview": {
-        "src": "/assets/confluence/homepage-district-massing.webp",
+        "src": "/assets/confluence/b01-street.webp",
         "width": 1920,
         "height": 1080,
-        "alt": "Coastal hillside blockout with six-storey Building 01 on the middle terrace, stepped building masses, and a rail corridor curving along the coast below."
+        "alt": "Sunset on the six-storey Building 01 study in Unreal. Five columns stand clear of the recessed shopfronts, with rows of balconies above and the sea beyond."
       }
     }
   ]

@@ -6,7 +6,7 @@ Edit the JSON sources and shared templates, then regenerate HTML. Never clear `D
 
 ## Repository naming
 
-- Use initial capitals at every directory level. Keep `Content`, `Design`, `Dist`, `Documentation` and `Scripts`, including the `Design/BlueShift` migration notice. Examples include `Dist/About/Authorship`, `Dist/Assets/Fonts` and `Dist/Projects/Kinetica`.
+- Use initial capitals at every directory level. Keep `Content`, `Design`, `Dist`, `Documentation` and `Scripts`, including the `Design/BlueShift` migration notice. Examples include `Dist/About/Authorship`, `Dist/Assets/Fonts` and `Dist/Projects/Confluence`.
 - Capitalize each hyphen-separated word in note folders, preserving `AI`. Match the folder names under `Dist/Notes` and `Dist/Assets/Notes`. Keep public URL directories and slugs lowercase. Use exact repository casing in file references and Markdown links.
 - Keep `README.md` and `AGENTS.md` as the only Markdown files at the repository root. Put supporting documents in `Documentation`, including [media provenance](Documentation/MEDIA_PROVENANCE.md). Use uppercase Markdown stems with underscores and a lowercase `.md` extension.
 - Use lowercase filenames with hyphens for web files and media, and underscores for Python scripts. Preserve license filenames, `.github/workflows` and `.openai`. Keep temporary captures and verification files in ignored `qa/`.
@@ -15,10 +15,12 @@ Edit the JSON sources and shared templates, then regenerate HTML. Never clear `D
 
 Publish site content and documentation in English, including captions, alt text, navigation and visible text in new media. Preserve established names, technical identifiers and stable URLs. Keep the author's student identity and approved wording. Never invent contact details, imagery, milestones, results or performance claims.
 
+Keep internal test and revision identifiers out of public copy, captions, alt text, diagrams and documentation. Use descriptive names for each study. Keep captions focused on what the reader can see.
+
 ## Content and authorship
 
 - Tie Kinetica implementation claims to `sourceCommit` in [Content/kinetica.json](Content/kinetica.json). Deployment work alone requires no new source review.
-- Keep Kinetica dominant. Keep Confluence at “Early blockout / In development” with `published: false`. Follow the [homepage preview rules](README.md#homepage-previews). Updating the note link alone does not authorize a new cover, case study or primary action.
+- Keep Kinetica dominant. Confluence has its own case study with `published: true` and status “In development”. Its cover and title open `/projects/confluence/`. Keep the [homepage preview rules](README.md#homepage-previews). Link the latest note from the case study and distinguish planned work, isolated tests and changes in the district.
 - Use [Development Notes](README.md#development-notes) for documented progress, design decisions, technical problems, validation and evidence-based retrospectives. Require supplied progress for Confluence. Preserve prior titles, dates, slugs, bodies, heroes and media when adding notes. Update Confluence's `noteUrl` to its latest published note whenever adding or revising one.
 - Maintain the [standing AI statement](README.md#about-and-authorship) in `Content/site.json` under `authorship`. Keep the About entry and legacy redirect. Scope claims to the relevant project and stage. Preserve each article's disclosures about personal contributions and AI assistance.
 - When adding or revising a technical note, check the project's public GitHub repository. Where public documentation adds technical detail, include a descriptive secondary link in the relevant section. Revisit earlier notes when documentation appears later. Skip unrelated links and never link private implementations or unapproved material.
@@ -33,7 +35,7 @@ Use only supplied evidence. Reserve pairs for direct comparisons. Match framing 
 
 Preserve the reviewed 2400 × 1350 Spline hero crop and all technical connections. Keep the Window Kit disclosure readable. Its run summary points to a different output directory and cannot validate the pictured module.
 
-Keep the complete Showcase on YouTube. Allow only the [three approved Kinetica clips](README.md#local-kinetica-clip-exceptions), each pinned by exact path and SHA-256 with a 6 MB ceiling in the [audit](Scripts/audit_public.py). Replacements require media review and updated hashes. Preserve the posters, shared playback controller and controls. Do not add local videos to notes, extra players, audio or effects.
+Use separate [external Showcase URLs](README.md#youtube-showcase) for Kinetica and Confluence. Keep the T1 poster text-free and use it as the playback entry. Allow only the [three approved Kinetica clips](README.md#local-kinetica-clip-exceptions) as local video, each pinned by exact path and SHA-256 with a 6 MB ceiling in the [audit](Scripts/audit_public.py). Replacements require media review and updated hashes. Preserve the posters, shared playback controller and controls. Do not add local videos to notes, extra players, audio or effects.
 
 ## Screenshot and Media Privacy
 
