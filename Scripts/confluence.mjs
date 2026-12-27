@@ -24,7 +24,7 @@ const insetPlan = `<figure class="media cf-plan">
  <figcaption>Floor 03 · Plan of the two drafts. The dashed line marks the first rear wall position.</figcaption>
 </figure>`;
 
-export function confluenceCase(data, project, latest, {e, action, back, noteImageContent: image, readableImage}) {
+export function confluenceCase(data, project, latest, {e, action, back, navLink, noteImageContent: image, readableImage}) {
  const {opening, showcase, district, transition, system, editor, kit, building, next, authorship, media} = data;
  const prose = block => block.paragraphs.map(p => `<p>${e(p)}</p>`).join('');
  const reference = ({link}) => action(link.url,link.label);
@@ -46,12 +46,12 @@ export function confluenceCase(data, project, latest, {e, action, back, noteImag
  return `<article class="cf" aria-labelledby="cf-title">
   <div class="cf-opening" id="overview">
    <div class="cf-top">${back('/#work','Selected Work')}<span class="status">${e(project.status)} · ${e(project.engine)}</span></div>
-   <h1 class="cf-title" id="cf-title"><span>${e(name)}</span><em> ${e(title)}</em></h1>
+   <h1 class="cf-title" id="cf-title"><span>${e(name.replace(/^Project /, ''))}</span><em> ${e(title)}</em></h1>
    <div class="cf-view">${figure('overview')}
-    <div class="cf-copy"><p class="cf-subtitle">${e(data.subtitle)}</p><p class="cf-lead">${e(opening.lead)}</p><p>${e(opening.text)}</p><p>${e(opening.role)}</p></div>
+    <div class="cf-copy"><p class="cf-lead">${e(opening.lead)}</p><p>${e(opening.text)}</p><p>${e(opening.role)}</p></div>
    </div>
   </div>
-  <nav class="cf-contents" aria-label="Case study sections">${contents.map(([id,label])=>action('#'+id,label,'cf-jump')).join('')}</nav>
+  <nav class="cf-contents" aria-label="Case study sections">${contents.map(([id,label])=>navLink('#'+id,label)).join('')}</nav>
   <section class="cf-band cf-showcase cf-view" id="showcase">
    <div class="cf-copy"><span class="cf-label">Showcase</span><h2>${e(showcase.title)}</h2><p>${e(showcase.text)}</p></div>
    <figure class="media">

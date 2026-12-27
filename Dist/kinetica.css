@@ -55,17 +55,16 @@ figcaption { border-top: 1px solid var(--line); padding: 10px 14px; font-size: .
 @media (min-width: 651px) {
   .case-contents.can-stick { position: sticky; top: 0; }
   .case-contents.over-comparisons { --surface: var(--panel); }
-  .case-contents.over-comparisons a:is(:hover, :focus-visible) { color: var(--accent-strong); }
+  .case-contents.over-comparisons a:is([aria-current], :hover, :focus-visible) { color: var(--accent-strong); }
+  .case-contents.over-comparisons a[aria-current]:is(:hover, :focus-visible) { color: #0c4862; }
 }
-.case-contents a { display: inline-flex; min-height: 44px; align-items: center; }
-.case-contents a:focus-visible { outline-offset: 0; }
 .case-content { font-size: 1.0625rem; }
 .kinetica-case :is(dt, .micro, .pipeline li span) {
   font-weight: 600;
   letter-spacing: 1px;
   font-variant-numeric: tabular-nums;
 }
-.case-content section { margin: 0; padding: clamp(44px, 5.5vw, 84px) 0; scroll-margin-top: 48px; }
+.case-content section { margin: 0; padding: clamp(44px, 5.5vw, 84px) 0; }
 .case-content h2 {
   margin: 0;
   font: 450 clamp(2.2rem, 4.4vw, 4.2rem)/1.05 var(--serif);
@@ -151,7 +150,6 @@ figcaption { border-top: 1px solid var(--line); padding: 10px 14px; font-size: .
   .case-opening .metadata { grid-row: 3; grid-template-columns: 1fr 1fr; gap: 12px 18px; }
   .metadata div { display: block; }
   .case-contents { position: static; flex-wrap: wrap; gap: 0 6px; font-size: .8125rem; }
-  .case-content section { scroll-margin-top: 0; }
   .overview-intro, .chapter-columns, .scope-grid { grid-template-columns: minmax(0,1fr); gap: 20px; }
   .chapter-columns h2 br { display: none; }
   .system-highlights { grid-template-columns: minmax(0,1fr); }

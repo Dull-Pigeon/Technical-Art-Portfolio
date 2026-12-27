@@ -41,7 +41,7 @@ Kinetica remains the featured completed study. Confluence has a case study at `/
 
 - A `preview` needs `src`, meaningful `alt` and the actual positive integer `width` and `height`. Use complete 16:9 sources and frames without cropping, stretching or letterboxing. Only Kinetica may set `preview.video`. Its 1920 × 1080 `preview.src` remains the poster.
 - An unpublished project with a preview requires a site-relative `noteUrl`. Optional `previewLabel` identifies the stage. The renderer verifies that the destination exists. [Select the latest Confluence note](#development-notes) when editing the data.
-- Keep the [Blue Shift project layouts](https://github.com/Dull-Pigeon/Blue-Shift/blob/main/GUIDELINES.md#layout-and-spacing). At 650px and below, both covers stack above the text and fill its width.
+- Keep the [Blue Shift project layouts](https://github.com/Dull-Pigeon/Blue-Shift/blob/main/GUIDELINES.md#layout-and-spacing). Stack the full-width cover above the text through 650px for Kinetica and below 768px for Confluence. The Confluence action uses Ink on its light section. Keep the pale blue action on Kinetica.
 
 Keep `focusAreas` as a nonempty array of nonempty strings for renderer validation. The introduction displays `intro`. The footer uses a separate descriptor, hidden at 560px and below.
 
@@ -89,7 +89,9 @@ Follow the [Blue Shift interaction rules](https://github.com/Dull-Pigeon/Blue-Sh
 
 Use `action` for links and `back` for parent navigation. Keep source links, returns and Notes navigation secondary. Reserve filled buttons for “Explore case study” and primary PDF downloads. In note links, put the primary PDF first with `primary: true` and the related case study second. Retain the native `download` attribute.
 
-Keep Work, Notes, About and Contact in the header. The Notes link targets `/#notes`. The Development Notes heading opens `/notes/`. The homepage tracks the current section with `aria-current="location"`, including under reduced motion. Child pages mark the parent section with `aria-current="true"`. The 404 page has no current item. Preserve the underline, hover feedback and visible keyboard focus.
+Keep Work, Notes, About and Contact in the header. The Notes link targets `/#notes`. The Development Notes heading opens `/notes/`. The homepage tracks the current section with `aria-current="location"`, including under reduced motion. Child pages mark the parent section with `aria-current="true"`. The 404 page has no current item. Use blue and heavier type for the current link without an underline. Preserve hover feedback and visible keyboard focus.
+
+Use `navLink` for header and case navigation so the active weight has room without shifting adjacent links. Both case studies track reading position with `case-contents.mjs` and `aria-current="location"`. Leave the bar unselected before the first chapter and in unlisted chapters. Keep native fragment navigation and allow for the measured sticky bar height.
 
 ## YouTube Showcase
 

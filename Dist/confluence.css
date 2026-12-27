@@ -30,37 +30,31 @@
   gap: 0 12px;
   z-index: 2;
 }
-.cf-jump { min-height: 44px; align-items: center; white-space: nowrap; }
-.cf-jump:focus-visible { outline-offset: 0; }
 @media (min-width: 651px) {
   .cf-contents { position: sticky; top: 0; }
-  /* The document already reserves 32px of scroll padding. */
-  .cf :is([id], summary, a, [tabindex]) { scroll-margin-top: 24px; }
 }
-.cf-opening .cf-subtitle { color: var(--muted); font-size: 1rem; font-weight: 600; line-height: 1.45; }
 
 .cf-title, .cf-view, .cf-heading, .cf-sequence {
   display: grid;
   grid-template-columns: repeat(12, minmax(0,1fr));
   gap: var(--step) var(--column-gap);
 }
-.cf-title { margin-block: 6px var(--step); align-items: end; }
+.cf-title { margin-block: 4px var(--step); align-items: baseline; }
 .cf-title > span {
-  grid-column: 1 / 9;
-  font: 400 min(7.25vw, 6.82rem)/1 var(--display);
+  grid-column: 1 / 7;
+  font: 400 min(8.9vw, 8.4rem)/.98 var(--display);
   font-synthesis: none;
   text-transform: uppercase;
   letter-spacing: normal;
 }
 .cf-title em {
-  grid-column: 9 / -1;
+  grid-column: 7 / -1;
   justify-self: end;
   text-align: right;
   color: var(--accent);
-  font: italic clamp(1.55rem, 3.1vw, 3rem)/1.06 var(--serif);
+  font: italic min(3.55vw, 3.35rem)/1.1 var(--serif);
   letter-spacing: -.04em;
   text-wrap: balance;
-  padding-bottom: .12em;
 }
 .cf-opening { padding-bottom: var(--space); }
 .cf-view { align-items: center; }
@@ -69,13 +63,16 @@
 .cf-view > figure { grid-column: 6 / -1; }
 .cf-reverse > figure { grid-area: 1 / 1 / 2 / 8; }
 .cf-reverse > .cf-copy { grid-column: 8 / -1; padding: 0 0 0 var(--space); }
-.cf-opening .cf-view { align-items: end; }
 .cf-opening .cf-view > figure { grid-column: 1 / 9; }
 .cf-opening .cf-view > .cf-copy { grid-column: 9 / -1; padding: 0 0 0 var(--column-gap); }
 .cf-lead { margin-bottom: 20px; }
 .cf .media { margin: 0; background: var(--paper); border-color: var(--line); }
 .cf .cf-overview { border: 0; }
-.cf .media img { aspect-ratio: auto; }
+/* Reserve the image height before lazy decoding so fragment positions stay stable. */
+.cf .media img { aspect-ratio: auto 16 / 9; }
+.cf .cf-compare img { aspect-ratio: auto 1280 / 520; }
+.cf .cf-variant-result img:first-child { aspect-ratio: auto 320 / 375; }
+.cf .cf-variant-result img:last-child { aspect-ratio: auto 1600 / 1000; }
 .cf figcaption { border-top: 1px solid var(--line); padding: 10px 14px; font-size: .875rem; line-height: 1.5; }
 .cf-band { padding-block: var(--chapter); }
 .cf-mist, .cf-showcase {
@@ -133,8 +130,8 @@
 @media (max-width: 1100px) {
   .cf-kit > .cf-copy, .cf-kit > .cf-evidence { grid-column: 1 / -1; }
   .cf-kit p { max-width: none; }
-  .cf-opening .cf-view { align-items: center; }
-  .cf-opening .cf-view > .cf-copy { padding-left: 0; }
+  .cf-opening .cf-view > figure { grid-column: 1 / 8; }
+  .cf-opening .cf-view > .cf-copy { grid-column: 8 / -1; padding-left: 0; }
   .cf-opening .cf-copy { font-size: 1rem; }
   .cf-view > .cf-copy { padding-inline: 0; }
 }
@@ -160,8 +157,8 @@
 @media (max-width: 650px) {
   .cf { font-size: 1rem; }
   .cf-title { row-gap: 8px; }
-  .cf-title > span { grid-column: 1 / -1; font-size: min(10.8vw, 4.2rem); }
-  .cf-title em { grid-column: 1 / -1; font-size: clamp(1.3rem, 6vw, 2.25rem); }
+  .cf-title > span { grid-column: 1 / -1; font-size: min(16vw, 5.6rem); }
+  .cf-title em { grid-column: 1 / -1; font-size: min(6.5vw, 2.25rem); }
   .cf-top { gap: 6px 12px; }
   .cf-contents { display: grid; grid-template-columns: repeat(4,auto); }
   .cf-sequence li { display: block; }

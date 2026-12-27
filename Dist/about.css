@@ -1,11 +1,9 @@
 /* Keep the secondary link legible on About’s mist-blue field. */
 .home-about .text-link {
   margin-top: 16px;
-  color: var(--muted);
-  text-decoration: underline;
-  text-underline-offset: .25em;
+  color: var(--accent-strong);
 }
-.home-about .text-link:is(:hover, :focus-visible) { color: var(--ink); }
+.home-about .text-link:is(:hover, :focus-visible) { color: #0c4862; }
 
 .authorship .note-summary { max-width: 72ch; }
 .authorship .note-body section {

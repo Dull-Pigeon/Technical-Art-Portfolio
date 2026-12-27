@@ -206,11 +206,13 @@ const otherProjects = site.projects.filter(item => item !== featuredProject).map
 const footer=()=>{
  return `<footer id="contact"><div><h2>Contact</h2></div><div class="footer-links">${action(site.github,'GitHub','text-link github-badge',githubMark)}${site.email?action('mailto:'+site.email,site.email):''}${site.resume?action(site.resume,'Résumé'):''}</div><div class="colophon"><span>${e(site.name)}</span><span class="footer-studies">TECHNICAL ART &amp; ENVIRONMENT STUDIES</span>${action('#top','Back to top')}</div></footer>`;
 };
+const navLink = (href,label,current='') =>
+ `<a class="nav-link" href="${e(href)}" data-label="${e(label)}"${current}><span>${e(label)}</span></a>`;
 const navigation = (active,home) => ['Work','Notes','About','Contact'].map(label => {
  const id = label.toLowerCase();
  const href = id === 'contact' ? '#contact' : '/#'+id;
  const current = active === id ? ` aria-current="${home?'location':'true'}"` : '';
- return `<a href="${href}"${current}>${label}</a>`;
+ return navLink(href,label,current);
 }).join('');
 // Social previews need production URLs even in the root-relative preview.
 const sharing = (title,description,{route,image,date}) => {
@@ -259,7 +261,7 @@ const study = `
     ${media('showcase')}
   </div>
 </section>
-<nav class="case-contents" aria-label="Case study sections">${sections.map(([id,label])=>a('#'+id,label)).join('')}</nav>
+<nav class="case-contents" aria-label="Case study sections">${sections.map(([id,label])=>navLink('#'+id,label)).join('')}</nav>
 <div class="case-content">
   <section id="overview">
     <div class="overview-intro"><h2>From weapon motion<br><em>to material response.</em></h2>
@@ -303,9 +305,9 @@ const study = `
 mkdirSync(new URL('Projects/Kinetica/',root),{recursive:true});
 writeFileSync(new URL('Projects/Kinetica/index.html',root),shell('Project Kinetica',project.summary,study+'<script type="module" src="/home-preview.mjs"></script><script type="module" src="/case-contents.mjs"></script>','work','kinetica-case'));
 const confluenceDir = new URL('Projects/Confluence/',root);
-const architecture = confluenceCase(confluence,confluenceProject,latestConfluence,{e,action,back,noteImageContent,readableImage});
+const architecture = confluenceCase(confluence,confluenceProject,latestConfluence,{e,action,back,navLink,noteImageContent,readableImage});
 mkdirSync(confluenceDir,{recursive:true});
-writeFileSync(new URL('index.html',confluenceDir),shell(confluence.title,confluence.summary,architecture,'work','confluence-case',{route:confluenceUrl,image:confluence.media.overview}));
+writeFileSync(new URL('index.html',confluenceDir),shell(confluence.title,confluence.summary,architecture+'<script type="module" src="/case-contents.mjs"></script>','work','confluence-case',{route:confluenceUrl,image:confluence.media.overview}));
 
 const missingPage = `<div class="error-message">
  <h1><span>404</span> <em>Page not found.</em></h1>

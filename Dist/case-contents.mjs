@@ -1,19 +1,63 @@
-const contents = document.querySelector('.case-contents');
-const comparisons = document.getElementById('comparisons');
+const contents = document.querySelector('.case-contents, .cf-contents');
 
-if (contents && comparisons && 'IntersectionObserver' in window) {
-  contents.classList.add('can-stick');
-  let observer;
-  function watchSurface() {
-    observer?.disconnect();
-    // Sample the section behind the middle of the sticky bar, including on anchor jumps.
-    const middle = Math.floor(contents.offsetHeight / 2);
-    const bottom = Math.max(0, document.documentElement.clientHeight - middle - 1);
-    observer = new IntersectionObserver(([entry]) => {
-      contents.classList.toggle('over-comparisons', entry.isIntersecting);
-    }, {rootMargin: `-${middle}px 0px -${bottom}px 0px`});
-    observer.observe(comparisons);
+if (contents) {
+  const root = document.documentElement;
+  const comparisons = document.getElementById('comparisons');
+  const links = new Map([...contents.querySelectorAll('a')].map(link => [link.hash.slice(1), link]));
+  // Include unlisted chapters as boundaries and linked subsections in reading order.
+  const chapters = [...document.querySelectorAll('main [id]')].filter(item =>
+    links.has(item.id) || item.matches('.cf > section, .case-content > section'));
+  let current;
+  let inset;
+  let frame;
+
+  if (comparisons) contents.classList.add('can-stick');
+
+  function measure() {
+    const sticky = getComputedStyle(contents).position === 'sticky';
+    root.style.scrollPaddingTop = sticky ? (contents.offsetHeight + 8) + 'px' : '';
+    inset = parseFloat(getComputedStyle(root).scrollPaddingTop);
+    schedule();
   }
-  watchSurface();
-  window.addEventListener('resize', watchSurface);
+
+  function update() {
+    frame = 0;
+    const bottom = scrollY + root.clientHeight >= root.scrollHeight - 1;
+    const chapter = bottom ? chapters.at(-1) :
+      chapters.findLast(item => item.getBoundingClientRect().top <= inset + 1);
+    const next = links.get(chapter?.id);
+    if (comparisons) {
+      const {top, bottom} = comparisons.getBoundingClientRect();
+      const middle = contents.offsetHeight / 2;
+      contents.classList.toggle('over-comparisons', top <= middle && bottom > middle);
+    }
+    if (next === current) return;
+    current?.removeAttribute('aria-current');
+    next?.setAttribute('aria-current', 'location');
+    current = next;
+  }
+
+  function schedule() {
+    if (!frame) frame = requestAnimationFrame(update);
+  }
+
+  measure();
+  // A reload can restore a pixel offset computed before the web fonts settled.
+  const initial = chapters.find(item => '#' + item.id === location.hash);
+  if (initial && performance.getEntriesByType('navigation')[0]?.type !== 'back_forward') {
+    window.addEventListener('pageshow', async () => {
+      await document.fonts.ready;
+      if (location.hash === '#' + initial.id) {
+        measure();
+        initial.scrollIntoView({behavior: 'instant'});
+      }
+    }, {once: true});
+  }
+  window.addEventListener('resize', measure);
+  for (const event of ['scroll', 'pageshow', 'hashchange', 'popstate']) {
+    window.addEventListener(event, schedule);
+  }
+  const sizes = new ResizeObserver(measure);
+  sizes.observe(contents);
+  sizes.observe(document.querySelector('main'));
 }
