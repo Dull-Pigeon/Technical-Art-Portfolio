@@ -1,13 +1,13 @@
-export function initializeLocalPreview(root) {
+export function initializeLocalPreview(root, {manual = false} = {}) {
   const video = root.querySelector('video[data-src]');
-  const button = root.querySelector('.preview-toggle');
+  const button = root.querySelector('.preview-toggle, [data-study-play]');
   if (!video || !button || !video.dataset.src || typeof video.play !== 'function') return;
 
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const label = root.dataset.previewLabel || 'preview';
   let observer;
   let inView = false;
-  let manuallyPaused = false;
+  let manuallyPaused = manual;
   let motionConsent = false;
   let autoplayBlocked = false;
   let pendingPlay = false;
@@ -15,12 +15,13 @@ export function initializeLocalPreview(root) {
 
   video.muted = true;
   video.defaultMuted = true;
-  video.loop = true;
+  video.loop = !manual;
   video.playsInline = true;
 
   function showPlaying(playing) {
     root.dataset.playing = String(playing);
     button.setAttribute('aria-label', `${playing ? 'Pause' : 'Play'} ${label}`);
+    if (manual) button.title = button.getAttribute('aria-label');
   }
 
   function canPlay() {
@@ -29,6 +30,7 @@ export function initializeLocalPreview(root) {
   }
 
   function pause() {
+    if (manual) manuallyPaused = true;
     request += 1;
     pendingPlay = false;
     video.pause();
@@ -99,6 +101,7 @@ export function initializeLocalPreview(root) {
     motionConsent = true;
     autoplayBlocked = false;
     // Focus can scroll the button into view before the observer is delivered.
+    if (manual) root.scrollIntoView({block: 'nearest', behavior: 'instant'});
     const rect = root.getBoundingClientRect();
     const visibleWidth = Math.max(0, Math.min(rect.right, window.innerWidth) - Math.max(rect.left, 0));
     const visibleHeight = Math.max(0, Math.min(rect.bottom, window.innerHeight) - Math.max(rect.top, 0));
@@ -133,6 +136,7 @@ export function initializeLocalPreview(root) {
   root.dataset.ready = 'false';
   showPlaying(false);
   button.hidden = false;
+  return {pause};
 }
 
 if (typeof document !== 'undefined') {

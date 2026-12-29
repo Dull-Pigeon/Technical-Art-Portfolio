@@ -1,111 +1,79 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="664" viewBox="0 0 1080 664" font-family="Inter,Segoe UI,Arial,sans-serif">
-<title>Twenty-four metres of frontage on a single datum. The nominal six-metre grid differs from the five post centres.</title>
-<rect width="100%" height="100%" fill="#EDF2F5"/>
-<text x="60" y="49" font-weight="650" font-size="21" text-anchor="start" fill="#2166AF">B01    /    FACADE A</text>
-<text x="1020" y="49" font-weight="650" font-size="24" text-anchor="end" fill="#11253F">24 m frontage</text>
-<path d="M60 84L1020 84" stroke="#40576C" stroke-width="2"/>
-<path d="M60 73L60 91" stroke="#AFC2D0" stroke-width="1.5"/>
-<path d="M54 90L66 78" stroke="#40576C" stroke-width="2"/>
-<text x="60" y="115" font-weight="500" font-size="18" text-anchor="middle" fill="#40576C">0 m</text>
-<text x="180" y="76" font-weight="500" font-size="21" text-anchor="middle" fill="#11253F">6 m</text>
-<path d="M300 73L300 91" stroke="#AFC2D0" stroke-width="1.5"/>
-<path d="M294 90L306 78" stroke="#40576C" stroke-width="2"/>
-<text x="300" y="115" font-weight="500" font-size="18" text-anchor="middle" fill="#40576C">6 m</text>
-<text x="420" y="76" font-weight="500" font-size="21" text-anchor="middle" fill="#11253F">6 m</text>
-<path d="M540 73L540 91" stroke="#AFC2D0" stroke-width="1.5"/>
-<path d="M534 90L546 78" stroke="#40576C" stroke-width="2"/>
-<text x="540" y="115" font-weight="500" font-size="18" text-anchor="middle" fill="#40576C">12 m</text>
-<text x="660" y="76" font-weight="500" font-size="21" text-anchor="middle" fill="#11253F">6 m</text>
-<path d="M780 73L780 91" stroke="#AFC2D0" stroke-width="1.5"/>
-<path d="M774 90L786 78" stroke="#40576C" stroke-width="2"/>
-<text x="780" y="115" font-weight="500" font-size="18" text-anchor="middle" fill="#40576C">18 m</text>
-<text x="900" y="76" font-weight="500" font-size="21" text-anchor="middle" fill="#11253F">6 m</text>
-<path d="M1020 73L1020 91" stroke="#AFC2D0" stroke-width="1.5"/>
-<path d="M1014 90L1026 78" stroke="#40576C" stroke-width="2"/>
-<text x="1020" y="115" font-weight="500" font-size="18" text-anchor="middle" fill="#40576C">24 m</text>
-<text x="60" y="161" font-weight="600" font-size="22" text-anchor="start" fill="#11253F">12 spatial bays  ×  2 m</text>
-<text x="1020" y="161" font-weight="500" font-size="22" text-anchor="end" fill="#40576C">4 nominal structural spans</text>
-<rect x="60" y="181" width="80" height="52" fill="#fff" stroke="#40576C" stroke-width="1.5"/>
-<text x="100" y="215" font-weight="500" font-size="22" text-anchor="middle" fill="#40576C">1</text>
-<rect x="140" y="181" width="80" height="52" fill="#fff" stroke="#40576C" stroke-width="1.5"/>
-<text x="180" y="215" font-weight="500" font-size="22" text-anchor="middle" fill="#40576C">2</text>
-<rect x="220" y="181" width="80" height="52" fill="#fff" stroke="#40576C" stroke-width="1.5"/>
-<text x="260" y="215" font-weight="500" font-size="22" text-anchor="middle" fill="#40576C">3</text>
-<rect x="300" y="181" width="80" height="52" fill="#fff" stroke="#40576C" stroke-width="1.5"/>
-<text x="340" y="215" font-weight="500" font-size="22" text-anchor="middle" fill="#40576C">4</text>
-<rect x="380" y="181" width="80" height="52" fill="#fff" stroke="#40576C" stroke-width="1.5"/>
-<text x="420" y="215" font-weight="500" font-size="22" text-anchor="middle" fill="#40576C">5</text>
-<rect x="460" y="181" width="80" height="52" fill="#fff" stroke="#40576C" stroke-width="1.5"/>
-<text x="500" y="215" font-weight="500" font-size="22" text-anchor="middle" fill="#40576C">6</text>
-<rect x="540" y="181" width="80" height="52" fill="#fff" stroke="#40576C" stroke-width="1.5"/>
-<text x="580" y="215" font-weight="500" font-size="22" text-anchor="middle" fill="#40576C">7</text>
-<rect x="620" y="181" width="80" height="52" fill="#fff" stroke="#40576C" stroke-width="1.5"/>
-<text x="660" y="215" font-weight="500" font-size="22" text-anchor="middle" fill="#40576C">8</text>
-<rect x="700" y="181" width="80" height="52" fill="#fff" stroke="#40576C" stroke-width="1.5"/>
-<text x="740" y="215" font-weight="500" font-size="22" text-anchor="middle" fill="#40576C">9</text>
-<rect x="780" y="181" width="80" height="52" fill="#fff" stroke="#40576C" stroke-width="1.5"/>
-<text x="820" y="215" font-weight="500" font-size="22" text-anchor="middle" fill="#40576C">10</text>
-<rect x="860" y="181" width="80" height="52" fill="#fff" stroke="#40576C" stroke-width="1.5"/>
-<text x="900" y="215" font-weight="500" font-size="22" text-anchor="middle" fill="#40576C">11</text>
-<rect x="940" y="181" width="80" height="52" fill="#fff" stroke="#40576C" stroke-width="1.5"/>
-<text x="980" y="215" font-weight="500" font-size="22" text-anchor="middle" fill="#40576C">12</text>
-<rect x="60" y="253" width="240" height="88" fill="#40576C" stroke="#EDF2F5" stroke-width="1"/>
-<text x="180" y="305" font-weight="600" font-size="23" text-anchor="middle" fill="#fff">Shop 1   ·   6 m</text>
-<rect x="300" y="253" width="480" height="88" fill="#11253F" stroke="#EDF2F5" stroke-width="1"/>
-<text x="540" y="305" font-weight="600" font-size="23" text-anchor="middle" fill="#fff">Shop 2   ·   12 m</text>
-<rect x="780" y="253" width="240" height="88" fill="#40576C" stroke="#EDF2F5" stroke-width="1"/>
-<text x="900" y="305" font-weight="600" font-size="23" text-anchor="middle" fill="#fff">Shop 3   ·   6 m</text>
-<rect x="60" y="341" width="960" height="120" fill="#E0EAF2" stroke="none" stroke-width="1"/>
-<path d="M60 233L60 253" stroke="#40576C" stroke-width="1.5" stroke-dasharray="5 5"/>
-<path d="M60 341L60 467" stroke="#40576C" stroke-width="1.5" stroke-dasharray="5 5"/>
-<path d="M300 233L300 253" stroke="#40576C" stroke-width="1.5" stroke-dasharray="5 5"/>
-<path d="M300 341L300 467" stroke="#40576C" stroke-width="1.5" stroke-dasharray="5 5"/>
-<path d="M540 233L540 253" stroke="#40576C" stroke-width="1.5" stroke-dasharray="5 5"/>
-<path d="M540 341L540 467" stroke="#40576C" stroke-width="1.5" stroke-dasharray="5 5"/>
-<path d="M780 233L780 253" stroke="#40576C" stroke-width="1.5" stroke-dasharray="5 5"/>
-<path d="M780 341L780 467" stroke="#40576C" stroke-width="1.5" stroke-dasharray="5 5"/>
-<path d="M1020 233L1020 253" stroke="#40576C" stroke-width="1.5" stroke-dasharray="5 5"/>
-<path d="M1020 341L1020 467" stroke="#40576C" stroke-width="1.5" stroke-dasharray="5 5"/>
-<path d="M60 341L1020 341" stroke="#11253F" stroke-width="4"/>
-<rect x="382" y="366" width="316" height="50" fill="#E0EAF2" stroke="none" stroke-width="1"/>
-<text x="540" y="399" font-weight="650" font-size="25" text-anchor="middle" fill="#2166AF">Continuous arcade</text>
-<path d="M113 391L356 391" stroke="#2166AF" stroke-width="3"/>
-<path d="M113 391L127 382" stroke="#2166AF" stroke-width="3"/>
-<path d="M113 391L127 400" stroke="#2166AF" stroke-width="3"/>
-<path d="M967 391L724 391" stroke="#2166AF" stroke-width="3"/>
-<path d="M967 391L953 382" stroke="#2166AF" stroke-width="3"/>
-<path d="M967 391L953 400" stroke="#2166AF" stroke-width="3"/>
-<path d="M60 461L1020 461" stroke="#40576C" stroke-width="1"/>
-<rect x="60" y="445" width="16" height="16" fill="#2166AF" stroke="none" stroke-width="1"/>
-<path d="M68 461L68 538" stroke="#2166AF" stroke-width="1.5"/>
-<rect x="65" y="535" width="6" height="6" fill="#2166AF" stroke="none" stroke-width="1"/>
-<text x="68" y="570" font-weight="650" font-size="22" text-anchor="middle" fill="#2166AF">0.20</text>
-<rect x="296" y="445" width="16" height="16" fill="#2166AF" stroke="none" stroke-width="1"/>
-<path d="M304 461L304 538" stroke="#2166AF" stroke-width="1.5"/>
-<rect x="301" y="535" width="6" height="6" fill="#2166AF" stroke="none" stroke-width="1"/>
-<text x="304" y="570" font-weight="650" font-size="22" text-anchor="middle" fill="#2166AF">6.10</text>
-<rect x="532" y="445" width="16" height="16" fill="#2166AF" stroke="none" stroke-width="1"/>
-<path d="M540 461L540 538" stroke="#2166AF" stroke-width="1.5"/>
-<rect x="537" y="535" width="6" height="6" fill="#2166AF" stroke="none" stroke-width="1"/>
-<text x="540" y="570" font-weight="650" font-size="22" text-anchor="middle" fill="#2166AF">12.00</text>
-<rect x="768" y="445" width="16" height="16" fill="#2166AF" stroke="none" stroke-width="1"/>
-<path d="M776 461L776 538" stroke="#2166AF" stroke-width="1.5"/>
-<rect x="773" y="535" width="6" height="6" fill="#2166AF" stroke="none" stroke-width="1"/>
-<text x="776" y="570" font-weight="650" font-size="22" text-anchor="middle" fill="#2166AF">17.90</text>
-<rect x="1004" y="445" width="16" height="16" fill="#2166AF" stroke="none" stroke-width="1"/>
-<path d="M1012 461L1012 538" stroke="#2166AF" stroke-width="1.5"/>
-<rect x="1009" y="535" width="6" height="6" fill="#2166AF" stroke="none" stroke-width="1"/>
-<text x="1012" y="570" font-weight="650" font-size="22" text-anchor="middle" fill="#2166AF">23.80</text>
-<path d="M68 538L1012 538" stroke="#2166AF" stroke-width="1.5"/>
-<text x="186" y="524" font-weight="500" font-size="22" text-anchor="middle" fill="#2166AF">5.90 m</text>
-<text x="422" y="524" font-weight="500" font-size="22" text-anchor="middle" fill="#2166AF">5.90 m</text>
-<text x="658" y="524" font-weight="500" font-size="22" text-anchor="middle" fill="#2166AF">5.90 m</text>
-<text x="894" y="524" font-weight="500" font-size="22" text-anchor="middle" fill="#2166AF">5.90 m</text>
-<path d="M76 475L296 475" stroke="#40576C" stroke-width="1.5"/>
-<path d="M70 481L82 469" stroke="#40576C" stroke-width="2"/>
-<path d="M290 481L302 469" stroke="#40576C" stroke-width="2"/>
-<rect x="142" y="463" width="88" height="22" fill="#EDF2F5" stroke="none" stroke-width="1"/>
-<text x="186" y="483" font-weight="500" font-size="20" text-anchor="middle" fill="#40576C">5.50 m</text>
-<text x="60" y="624" font-weight="600" font-size="22" text-anchor="start" fill="#2166AF">Column centres from left edge (m)</text>
-<text x="1020" y="624" font-weight="500" font-size="22" text-anchor="end" fill="#40576C">5 posts   ·   0.40 × 0.40 m</text>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1248" height="510" viewBox="0 0 1248 510">
+  <title>Three proposed shops along a continuous covered walk</title>
+  <desc>Cutaway with the upper floor removed. Three shop zones span 6, 12 and 6 metres. A blue walking route runs behind five freestanding columns. The centre column stands in front of an uninterrupted shop window.</desc>
+  <style>
+    text { fill:#edf2f5; font:600 32px Inter,"Segoe UI",Arial,sans-serif; text-anchor:middle }
+    @media (max-width:620px) { text {font-size:51px} }
+  </style>
+  <defs>
+    <linearGradient id="paving" x2="0" y2="1">
+      <stop stop-color="#879eb0"/><stop offset="1" stop-color="#edf2f5"/>
+    </linearGradient>
+    <linearGradient id="glass" x2="0.35" y2="1">
+      <stop stop-color="#40576c"/><stop offset="1" stop-color="#93aec1"/>
+    </linearGradient>
+    <linearGradient id="pier">
+      <stop stop-color="#c1d0dc"/><stop offset="1" stop-color="#edf2f5"/>
+    </linearGradient>
+    <!-- Frontal oblique projection. X stays horizontal at 42 units/m.
+         The 3 m recess projects 72 units right and 84.43 units up. -->
+    <g id="post" stroke="#11253f" stroke-width="1.2" stroke-linejoin="round">
+      <path fill="#859fb2" d="M16.8 0l9.6-11.257v-138.6l-9.6 11.257Z"/>
+      <path fill="url(#pier)" d="M0 0h16.8v-138.6H0Z"/>
+      <path fill="#fff" d="M0-138.6l9.6-11.257h16.8l-9.6 11.257Z"/>
+    </g>
+    <path id="shadow" d="M0 0h16.8l87-63H87Z" fill="#11253f" opacity=".24"/>
+    <g id="shop">
+      <path d="M0 0v-139h252V0Z" fill="#bed1dd" stroke="#11253f" stroke-width="1.5"/>
+      <path d="M10-5v-117h232V-5Z" fill="url(#glass)"/>
+      <path d="M10-122h232v13H23V-5H10Z" fill="#11253f" opacity=".42"/>
+      <path d="M27-5l86-117h46L73-5Zm65 0 86-117h13L105-5Z" fill="#edf2f5" opacity=".18"/>
+      <path d="M84-122V-5m84 0v-117" stroke="#d5e5ef" stroke-width="3"/>
+    </g>
+    <path id="shop-end" d="M0 0v-139l27-31.66v139Z" fill="#edf2f5" stroke="#11253f"/>
+    <path id="bay" d="M0 0l72-84.43" stroke="#7895aa" stroke-width="1"/>
+    <path id="ticks" d="M0-11v22m84-16V5m84-10V5"/>
+  </defs>
+  <rect width="1248" height="510" fill="#11253f"/>
+  <g transform="translate(72 365)">
+    <path d="M0 0h1008v13H0Z" fill="#91aabd"/>
+    <path d="M1008 0l99-116.09v13L1008 13Z" fill="#526d83"/>
+    <path d="M0 0l99-116.09h1008L1008 0Z" fill="url(#paving)"/>
+    <g opacity=".6">
+      <use xlink:href="#bay" x="84"/><use xlink:href="#bay" x="168"/><use xlink:href="#bay" x="252"/>
+      <use xlink:href="#bay" x="336"/><use xlink:href="#bay" x="420"/><use xlink:href="#bay" x="504"/>
+      <use xlink:href="#bay" x="588"/><use xlink:href="#bay" x="672"/><use xlink:href="#bay" x="756"/>
+      <use xlink:href="#bay" x="840"/><use xlink:href="#bay" x="924"/>
+    </g>
+    <g transform="translate(72 -84.43)">
+      <use xlink:href="#shop"/>
+      <use xlink:href="#shop" x="756"/>
+      <use xlink:href="#shop-end" x="1008"/>
+      <path d="M252 0v-139h504V0Z" fill="#e0eaf2" stroke="#11253f" stroke-width="1.5"/>
+      <path d="M262-5v-117h484V-5Z" fill="url(#glass)"/>
+      <path d="M262-122h484v13H275V-5h-13Z" fill="#11253f" opacity=".42"/>
+      <path d="M291-5l86-117h64L355-5Zm85 0 86-117h14L390-5Zm130 0 86-117h98L604-5Z" fill="#edf2f5" opacity=".18"/>
+      <path d="M358-122V-5m97 0v-117m98 0V-5m97 0v-117" stroke="#d5e5ef" stroke-width="3"/>
+      <path fill="#edf2f5" stroke="#11253f" stroke-width="1.4" d="M0-139l27-31.66h1008l-27 31.66Z"/>
+      <path d="M252-139l27-31.66M756-139l27-31.66" stroke="#11253f" stroke-width="2"/>
+      <path d="M0 0h1008l27-31.66" fill="none" stroke="#11253f" stroke-width="3"/>
+      <g stroke="#afc2d0" stroke-width="2" fill="none">
+        <path d="M0-188H1008M0-198v51m252 0v-51m504 0v51m252 0v-51"/>
+      </g>
+      <text x="126" y="-207">6 m</text>
+      <text x="504" y="-207">12 m</text>
+      <text x="882" y="-207">6 m</text>
+    </g>
+    <path d="M55-44L122-67 109-52H939L952-67 981-44 912-21 925-36H95L82-21Z" fill="#2166af"/>
+    <path d="M115-44H923" stroke="#9fe0ff" stroke-width="2"/>
+    <use xlink:href="#shadow"/><use xlink:href="#shadow" x="247.8"/><use xlink:href="#shadow" x="495.6"/>
+    <use xlink:href="#shadow" x="743.4"/><use xlink:href="#shadow" x="991.2"/>
+    <use xlink:href="#post"/><use xlink:href="#post" x="247.8"/><use xlink:href="#post" x="495.6"/>
+    <use xlink:href="#post" x="743.4"/><use xlink:href="#post" x="991.2"/>
+    <g transform="translate(0 55)" stroke="#afc2d0" stroke-width="2.4" fill="none">
+      <path d="M0 0H1008m0-11v22"/>
+      <use xlink:href="#ticks"/><use xlink:href="#ticks" x="252"/><use xlink:href="#ticks" x="504"/><use xlink:href="#ticks" x="756"/>
+    </g>
+    <text x="504" y="118">24 m</text>
+  </g>
 </svg>

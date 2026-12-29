@@ -35,7 +35,7 @@ Use only supplied evidence. Reserve pairs for direct comparisons. Match framing 
 
 Preserve the reviewed 2400 × 1350 Spline hero crop and all technical connections. Keep the Window Kit disclosure readable. Its run summary points to a different output directory and cannot validate the pictured module.
 
-Use separate [external Showcase URLs](README.md#youtube-showcase) for Kinetica and Confluence. Keep the T1 poster text-free and use it as the playback entry. Allow only the [three approved Kinetica clips](README.md#local-kinetica-clip-exceptions) as local video, each pinned by exact path and SHA-256 with a 6 MB ceiling in the [audit](Scripts/audit_public.py). Replacements require media review and updated hashes. Preserve the posters, shared playback controller and controls. Do not add local videos to notes, extra players, audio or effects.
+Use separate [external Showcase URLs](README.md#youtube-showcase) for Kinetica and Confluence. Keep the T1 poster text-free and use it as the playback entry. Allow only the [three Kinetica clips](README.md#local-kinetica-clip-exceptions) and [two silent Confluence assembly studies](README.md#local-confluence-clip-exceptions) as local video. The latter belong only on the Confluence case page. Pin each file by exact path and SHA-256 with a 6 MB ceiling in the [audit](Scripts/audit_public.py). Replacements require media review and updated hashes. Preserve the posters, shared playback controller and controls. Do not add local videos to notes, extra players, audio or effects.
 
 ## Screenshot and Media Privacy
 

@@ -89,10 +89,15 @@
       "alt": "Three Unity Shader Graph panels for hold-time offset, oscillation and damping, and rebound shaping.",
       "caption": "The surface holds briefly, then rebounds with diminishing amplitude.",
       "width": 2048,
-      "height": 2406
+      "height": 2406,
+      "readableWidth": 1280
     },
     "debug": {
       "label": "Impact Debug Panel",
+      "readings": [
+        ["Impact pressure", "8.08"],
+        ["Solver deformation force", "6.46"]
+      ],
       "note": "Frame extracted from the final Showcase",
       "src": "/assets/kinetica/debug.webp",
       "alt": "Final Hammer–Slime Debug Panel showing a Squashed result, pressure 8.08 and solver deformation force 6.46."

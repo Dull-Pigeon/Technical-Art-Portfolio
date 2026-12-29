@@ -22,11 +22,13 @@ qa/
 .vscode/
 .idea/
 
-# Full Showcase stays on YouTube; only these three reviewed clips are allowed.
+# Full Showcases stay on YouTube. Only the five hash-pinned excerpts are allowed.
 *.mp4
 !/Dist/Assets/Kinetica/homepage-hammer-slime.mp4
 !/Dist/Assets/Kinetica/material-comparison.mp4
 !/Dist/Assets/Kinetica/weapon-comparison.mp4
+!/Dist/Assets/Confluence/balcony-assembly.mp4
+!/Dist/Assets/Confluence/building-assembly.mp4
 *.mov
 *.webm
 *.avi

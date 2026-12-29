@@ -18,13 +18,15 @@ PATTERNS = {
 }
 FORBIDDEN_PARTS = {'node_modules', '__pycache__', '.venv', '.sites-runtime', 'Library', 'Temp', 'Logs', 'Obj', 'Packages', 'ProjectSettings'}
 FORBIDDEN_SUFFIXES = {'.pem', '.key', '.p12', '.pfx', '.unity', '.prefab', '.fbx', '.blend', '.psd', '.unitypackage', '.cs', '.mp4', '.mov', '.webm', '.avi', '.mkv', '.b64', '.base64'}
-# Three reviewed, compressed Kinetica clips; all other video files remain excluded.
+# Three Kinetica loops and two silent Confluence studies. No other local video.
 APPROVED_VIDEO = {
+    'Dist/Assets/Confluence/balcony-assembly.mp4': 'bcf8ce62a07d07cb1205c3bf669b6c2e11575a6def343686426b313aa4328a3a',
+    'Dist/Assets/Confluence/building-assembly.mp4': 'feb837ca6ae84577e07b8b26cc446dd263a57365843c7bf53bdc55c2f00c23a8',
     'Dist/Assets/Kinetica/homepage-hammer-slime.mp4': '14851283d88b38cad2d4e343b1ea0c17db3923c213d7f6ffb9b5814430d8a78b',
     'Dist/Assets/Kinetica/material-comparison.mp4': '0a11da5133c9034784d16ec15a26d4578db90dd2f3b6436dd9e4dc7ad6bb7847',
     'Dist/Assets/Kinetica/weapon-comparison.mp4': '61af666f485f6e794ceb4f3644ae45707ffdee33daeab5c0d0d6fb74f042a300',
 }
-TEXT_SUFFIXES = {'.md', '.json', '.html', '.css', '.mjs', '.js', '.py', '.yml', '.yaml', '.txt'}
+TEXT_SUFFIXES = {'.md', '.json', '.html', '.css', '.mjs', '.js', '.py', '.yml', '.yaml', '.txt', '.svg'}
 
 def scan(label, text):
     for name, pattern in PATTERNS.items():
@@ -49,9 +51,15 @@ for name in filter(None, names):
     if p.stat().st_size > 20_000_000:
         failures.append(f'{name}: file exceeds 20 MB; review web export')
     if name in APPROVED_VIDEO and (p.stat().st_size > 6_000_000 or hashlib.sha256(p.read_bytes()).hexdigest() != APPROVED_VIDEO[name]):
-        failures.append(f'{name}: Kinetica clip differs from the reviewed web export')
+        failures.append(f'{name}: clip differs from the reviewed web export')
     if p.suffix in TEXT_SUFFIXES or p.name == '.gitignore':
-        scan(name, p.read_text())
+        text = p.read_text(encoding='utf-8')
+        scan(name, text)
+        if p.suffix == '.html':
+            if name.startswith('Dist/Notes/') and re.search(r'<video\b|\.mp4\b', text, re.I):
+                failures.append(f'{name}: local video is not allowed in Notes')
+            if name != 'Dist/Projects/Confluence/index.html' and re.search(r'assets/confluence/[^"\s]+\.mp4', text, re.I):
+                failures.append(f'{name}: assembly clips belong only on the Confluence page')
     elif p.suffix == '.docx':
         with zipfile.ZipFile(p) as archive:
             for entry in archive.namelist():

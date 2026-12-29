@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="548" viewBox="0 0 800 548">
+  <title>Column spacing at the left end of the arcade</title>
+  <desc>The first two square posts measure 5.90 metres centre to centre and 5.50 metres between their inside faces. The enlarged left post is 0.40 metres wide. Half of that width separates the building edge from the post centre.</desc>
+  <style>
+    text { fill:#11253f; font:600 27px Inter,"Segoe UI",Arial,sans-serif }
+    .value { text-anchor:middle }
+    .blue { fill:#2166af }
+    .minor { font-size:23px; font-weight:500; fill:#40576c }
+    @media(max-width:540px) {text{font-size:33px}.minor{font-size:30px}}
+  </style>
+  <rect width="800" height="548" fill="#edf2f5"/>
+  <!-- Plan at 100 units/m. Left post [85,125], next post [675,715]. -->
+  <path d="M85 101H763V166H85Z" fill="#dce7ee"/>
+  <path d="M85 89V168H763" fill="none" stroke="#40576c" stroke-width="2"/>
+  <path d="M85 126H125V166H85ZM675 126H715V166H675Z" fill="#11253f"/>
+  <g stroke="#40576c" stroke-width="2" fill="none">
+    <path d="M105 60V121M695 60V121" stroke-dasharray="8 5"/>
+    <path d="M105 70H695M97 78l16-16m574 16 16-16"/>
+  </g>
+  <path d="M105 126V166M695 126V166" stroke="#edf2f5" stroke-width="2" stroke-dasharray="7 4"/>
+  <text x="400" y="49" class="value">5.90 m · Centre to centre</text>
+  <g stroke="#2166af" stroke-width="2.6" fill="none">
+    <path d="M125 126V223M675 126V223M125 211H675M117 219l16-16m534 16 16-16"/>
+  </g>
+  <text x="400" y="252" class="value blue">5.50 m · Clear opening</text>
+  <path d="M36 284H764" stroke="#afc2d0" stroke-width="2"/>
+  <!-- Enlarged end at 360 units/m. Edge 100, centre 172, inner face 244. -->
+  <path d="M100 347H244V491H100Z" fill="#d6e5f1" stroke="#11253f" stroke-width="3"/>
+  <path d="M100 325V523" stroke="#11253f" stroke-width="4"/>
+  <path d="M172 326V523" stroke="#2166af" stroke-width="2.5" stroke-dasharray="9 6"/>
+  <circle cx="172" cy="419" r="5" fill="#2166af"/>
+  <path d="M100 347V312M244 347V312M100 322H244M92 330l16-16m128 16 16-16" fill="none" stroke="#40576c" stroke-width="2"/>
+  <path d="M100 512H172M92 520l16-16m56 16 16-16" stroke="#2166af" stroke-width="2.5"/>
+  <text x="291" y="332">0.40 m · Column width</text>
+  <text x="291" y="399" class="minor">End column, enlarged</text>
+  <text x="291" y="438" class="minor">Outer face flush with edge</text>
+  <text x="291" y="522" class="blue">0.20 m · Centre offset</text>
+</svg>

@@ -27,8 +27,11 @@ On case-insensitive filesystems, serve the working files directly with `python3 
 | Edit the homepage, project listings, About or authorship | [Content/site.json](Content/site.json) |
 | Update Kinetica copy, credits, source links or media records | [Content/kinetica.json](Content/kinetica.json) |
 | Update Confluence chapters, evidence or T1 poster | [Content/confluence.json](Content/confluence.json), [template](Scripts/confluence.mjs) and [styles](Dist/confluence.css) |
+| Adjust assembly stage holds or playback | [Stage data](Content/confluence.json), [case player](Dist/confluence.mjs) and [shared controller](Dist/home-preview.mjs) |
+| Maintain the interactive building study | [Editor](Dist/Assets/Configurator/editor.mjs), [sketch](Dist/Assets/Configurator/building.mjs), [plan](Dist/Assets/Configurator/plan.mjs), [geometry](Dist/Assets/Configurator/geometry.mjs), [WebGL view](Dist/Assets/Configurator/scene.mjs), [controls](Dist/Assets/Configurator/controls.mjs) and [styles](Dist/Assets/Configurator/editor.css) |
 | Add or revise a Development Note | [Content/notes.json](Content/notes.json) |
 | Change shared markup, page generation or content validation | [Scripts/render.mjs](Scripts/render.mjs) |
+| Adjust figure sizing, technical evidence or the comparison slider | [Media styles](Dist/media.css), [Notes layout](Dist/notes.css) and [slider](Dist/media.mjs) |
 | Review Kinetica assets or the final PDF | [Media](Dist/Assets/Kinetica/) and [Technical Breakdown](Dist/Downloads/project-kinetica-breakdown.pdf) |
 | Adjust the Portfolio styles | [Base styles](Dist/styles.css), [shared Blue Shift styles](Dist/home.css), [Kinetica](Dist/kinetica.css), [Notes](Dist/notes.css) and [About](Dist/about.css) |
 | Update the external Showcase URLs | [Dist/video-config.json](Dist/video-config.json) |
@@ -42,6 +45,7 @@ Kinetica remains the featured completed study. Confluence has a case study at `/
 - A `preview` needs `src`, meaningful `alt` and the actual positive integer `width` and `height`. Use complete 16:9 sources and frames without cropping, stretching or letterboxing. Only Kinetica may set `preview.video`. Its 1920 × 1080 `preview.src` remains the poster.
 - An unpublished project with a preview requires a site-relative `noteUrl`. Optional `previewLabel` identifies the stage. The renderer verifies that the destination exists. [Select the latest Confluence note](#development-notes) when editing the data.
 - Keep the [Blue Shift project layouts](https://github.com/Dull-Pigeon/Blue-Shift/blob/main/GUIDELINES.md#layout-and-spacing). Stack the full-width cover above the text through 650px for Kinetica and below 768px for Confluence. The Confluence action uses Ink on its light section. Keep the pale blue action on Kinetica.
+- Keep both spreads on the main grid. On short desktops, adjust the width of the media column alone. The Kinetica frame stays on the right and Confluence on the left.
 
 Keep `focusAreas` as a nonempty array of nonempty strings for renderer validation. The introduction displays `intro`. The footer uses a separate descriptor, hidden at 560px and below.
 
@@ -73,15 +77,22 @@ The renderer reserves `/notes/confluence-ai-assisted-development/` for a static 
 
 ### Images and comparisons
 
-Store supplied note images in `Dist/Assets/Notes/<Title-Case-Slug>/` and reference them as `/assets/notes/<slug>/filename.webp`. Existing project images may be reused. Each image needs `src`, meaningful `alt` and actual positive integer `width` and `height`. Preserve aspect ratios and supplied captions. Section media follows the paragraphs and precedes the links.
+Store supplied note images in `Dist/Assets/Notes/<Title-Case-Slug>/` and reference them as `/assets/notes/<slug>/filename.webp`. Existing project images may be reused. Each image needs `src`, meaningful `alt` and actual positive integer `width` and `height`. Preserve aspect ratios and supplied captions. Section media follows the last paragraph by default. Set `afterParagraph` to a one-based paragraph number to place a figure earlier. Each figure group belongs to the paragraphs since the previous group. Related links close the section.
 
-- Omit `layout` for full width. Use `"portrait"` for a tall diagram.
+- On an ordinary illustration, `"composition": "wrap"` floats the figure and caption together. Text returns to its regular measure below the figure. The next group always starts clear.
+- Use `"composition": "split"` for a self-contained example, including a shared-caption pair. Both layouts return to one reading column when the article body is narrower than 49rem. Give sliders, expanded evidence and broad technical drawings their own row.
+
+- Omit `layout` for a single figure. Use `"portrait"` for a tall diagram. Set `"size": "detail"` on a supporting close-up.
 - For separate captions, place two adjacent `layout: "paired"` images in the section.
 - For one shared caption, use a group with `layout: "paired"`, a nonempty `caption` and an `images` array of exactly two panels. The panels must have identical dimensions and omit individual captions, layouts and disclosures.
-- A nonempty `disclosure` on a single full-width section image creates a collapsed, keyboard-operable figure. Keep the shared plus/minus marker. For a diagram that should remain visible, use `inspect` instead of `disclosure` with a caption and `readableWidth`. Narrow views show the full figure first and let readers expand it.
+- A nonempty `disclosure` on a single full-width section image creates a collapsed, keyboard-operable figure. Keep the shared plus/minus marker. Only use a disclosure to reveal additional content. A visible figure has a single presentation size and can link to the original for detail.
 - For wide Blueprint, Shader Graph or interface evidence, use `readableWidth` on a single disclosed note image or a case-study image. The value is a positive integer no greater than the source width. Only that figure gains a named, keyboard-focusable horizontal scroll region. Fit ordinary screenshots, covers, posters, portrait captures and Kinetica's runtime architecture to the page.
 
-Keep the Floor 03 before and after views at the same scale and crop. The pair shares one caption and a thin divider, stacking below desktop widths.
+Size the frame and caption together from the source aspect ratio. On desktop, cap article heroes at 73svh, Showcase at 67svh, diagrams at 63svh, ordinary studies and comparisons at 54–55svh, and details at 39svh. Available width can reduce these sizes. Stacked pairs can take more than one screen on phones. An expanded technical view retains its readable width and horizontal scrolling even when its height exceeds the viewport.
+
+Ordinary images are static. Home covers still open their case studies. For technical evidence, use a native disclosure or named scroll region and a separate “View full resolution” text link to the source. Preserve the three original panels of Kinetica’s temporal Shader Graph as one continuous image with a minimum reading width of 1280 px.
+
+Set `"slider": true` only on a shared-caption pair with verified matching camera, crop, scale and pixel dimensions. Confluence uses the same flag on `editor`. The two Floor 03 edits use the shared comparison helper. Before and After reveal each full frame. Without JavaScript the panels retain the thin seam, stacking at 850px and below.
 
 ## Visual interaction grammar
 
@@ -92,6 +103,8 @@ Use `action` for links and `back` for parent navigation. Keep source links, retu
 Keep Work, Notes, About and Contact in the header. The Notes link targets `/#notes`. The Development Notes heading opens `/notes/`. The homepage tracks the current section with `aria-current="location"`, including under reduced motion. Child pages mark the parent section with `aria-current="true"`. The 404 page has no current item. Use blue and heavier type for the current link without an underline. Preserve hover feedback and visible keyboard focus.
 
 Use `navLink` for header and case navigation so the active weight has room without shifting adjacent links. Both case studies track reading position with `case-contents.mjs` and `aria-current="location"`. Leave the bar unselected before the first chapter and in unlisted chapters. Keep native fragment navigation and allow for the measured sticky bar height.
+
+Keep the three staggered homepage masthead entrances and one 500 ms entrance for each case title. Project spreads, Notes, ordinary headings and images stay still during scrolling. Link and button colors change over 180 ms except for immediate chapter navigation. Reduced motion skips the entrances and transitions.
 
 ## YouTube Showcase
 
@@ -115,6 +128,29 @@ All three exports scale 3840 × 2160 at 60 fps to 1920 × 1080 at 30 fps. Preser
 
 [The shared controller](Dist/home-preview.mjs) assigns URLs on demand with `preload="none"`. Muted inline loops start automatically when at least 50% of the frame is visible, excluding captions. Keep the circular play/pause button visible when enhanced, at least 44 × 44 CSS pixels. Playback events drive its icon and accessible name. The homepage button sits outside the project link. Other clicks on the cover open the case study. Comparison frames have no enclosing link.
 
+### Local Confluence clip exceptions
+
+Only the two silent excerpts below may appear on the Confluence case page. Each has a 6 MB ceiling and an exact path and SHA-256 in the [public audit](Scripts/audit_public.py). Keep the complete film on YouTube. Do not use either file in Notes.
+
+| File | Source interval | Bytes | Purpose |
+| --- | --- | ---: | --- |
+| [Balcony assembly](Dist/Assets/Confluence/balcony-assembly.mp4) | 7.40–17.60 s | 1,309,654 | Separate and reassemble one two-bay balcony |
+| [Building assembly](Dist/Assets/Confluence/building-assembly.mp4) | 18.50–40.50 s | 4,803,307 | Follow the assembly from a unit to six storeys |
+
+The exploded drawing stays in Spatial Units. Both excerpts share a light presentation area in From Unit to Building. Building assembly opens first. Switching films changes the stage list and preserves each film’s position. Both wait for input, play once and pause on a film switch, when scrolled away or when the tab is hidden. Keep the local play, pause and replay icons and their accessible names.
+
+The building stages use `system.steps` and the balcony stages use `system.balconySteps`. In each list, `start` sets the stage boundary and `hold` selects a paused frame in seconds within that film. Selecting a stage never changes films. Without scripting the four building stills remain visible. If an excerpt fails, show its own stills or poster and descriptions. Review the frames, stills and timing before changing a file or its audit hash.
+
+## Interactive building study
+
+Open `/projects/confluence/#building-demo` in the local build. The Confluence player imports the editor as the reader approaches the figure. Keep the original capture accessible below the workspace and visible on its own if JavaScript or WebGL 2 is unavailable. A normal static web server is sufficient for the native modules.
+
+The demonstration uses independent browser code, an in-memory sketch and procedural solids. It has no external runtime dependency, project file format, account, persistent storage or connection to a production tool. All shipped code and example values are public. Keep the documentation of the original Unreal workflow and its measurements separate from this interactive example.
+
+Each bay is 2 m wide. The example has six 3.4 m storeys, a 24 × 12 m envelope and a 10 m deep street floor with a recessed frontage. The four faces of a floor share a rectangular footprint. Each corner unit links two perpendicular end bays. Recesses at the ends require a solid return. Changing width or depth affects the stack. Reducing either dimension offers a trim with Undo. Reloading starts a fresh sketch.
+
+Check the two selected windows on Floor 03, painting and erasing across a row, the four facades, floor changes, resizing and history. Confirm that Expand retains both camera views, Escape restores the article, and gestures outside the active controls still scroll the page. Test the exported lowercase asset paths under the Pages prefix, high pixel densities, a lost WebGL context and the static fallback. Keep review captures and test fixtures in ignored `qa/`.
+
 ## Maintenance
 
 Run these checks from the repository root with `SITE_BASE_PATH` unset. Stage intended new files before the audit, which reads Git's tracked file list.
@@ -126,6 +162,14 @@ node --check Dist/home-motion.mjs
 node --check Dist/home-preview.mjs
 node --check Dist/external-video.mjs
 node --check Dist/case-contents.mjs
+node --check Dist/confluence.mjs
+node --check Dist/media.mjs
+node --check Dist/Assets/Configurator/building.mjs
+node --check Dist/Assets/Configurator/controls.mjs
+node --check Dist/Assets/Configurator/editor.mjs
+node --check Dist/Assets/Configurator/geometry.mjs
+node --check Dist/Assets/Configurator/plan.mjs
+node --check Dist/Assets/Configurator/scene.mjs
 node Scripts/render.mjs
 python3 Scripts/check_links.py
 python3 Scripts/check_pages.py
@@ -138,6 +182,8 @@ The link check covers internal files, anchors, CSS URLs, responsive sources, pos
 
 - Inspect the homepage, both case studies, Notes archive, articles, authorship and 404 at desktop and mobile widths. Check images, caption frames, overflow, navigation, focus, Back to top and the old authorship URL. Python's default server can show `/404.html` directly. Test missing routes on a server that returns the custom page with HTTP 404.
 - Verify autoplay, offscreen and hidden-tab pauses, persistent manual pause per clip, explicit play under reduced motion and poster fallback without JavaScript or on failure. Blocked autoplay must not retry automatically. Check keyboard operation and the separate homepage project link.
+- Inspect short desktop and phone viewports. Check text flow around illustrations, matched scales, access to original evidence, keyboard scrolling, slider endpoints, touch scrolling and static comparisons without JavaScript. Check that ordinary pictures have no action or focus stop.
+- Test each film’s stage selection before first play, switching and returning, seeking, replay, visibility pauses and isolated failure. Check that inactive content occupies no space and the original configurator capture opens in one step.
 
 ## Deployment
 

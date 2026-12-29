@@ -32,7 +32,7 @@
 .case-intro { margin: 0; color: var(--paper); font-size: clamp(1.03rem, 1.35vw, 1.25rem); line-height: 1.5; text-wrap: pretty; }
 .metadata { display: grid; grid-template-columns: 1fr; gap: 10px; margin: clamp(18px, 2.8vw, 42px) 0 0; border: 0; padding: 0; }
 .metadata div { display: grid; grid-template-columns: 4.3em minmax(0,1fr); gap: .5em; }
-.metadata dt { color: var(--sky); align-self: baseline; }
+.metadata dt { color: var(--panel); align-self: baseline; }
 .metadata dd { margin: 0; line-height: 1.5; color: var(--panel); }
 .case-opening figure, .comparison-spread figure { margin: 0; min-width: 0; }
 .case-opening figure { border-color: #475d73; }
@@ -93,7 +93,7 @@ figcaption { border-top: 1px solid var(--line); padding: 10px 14px; font-size: .
 .iteration:last-child { padding-bottom: 0; }
 .system-highlights .highlight { margin: 0; padding: 20px 0; }
 .highlight h3, .iteration h3 { margin: 5px 0 10px; font-size: clamp(1.35rem, 2vw, 1.85rem); }
-.highlight .micro { color: var(--accent); }
+.highlight .micro { color: var(--muted); }
 .highlight .secondary { margin-top: .6em; }
 #comparisons { --spread: var(--panel); }
 .comparison-spread { margin-top: clamp(24px, 3vw, 46px); }
@@ -101,12 +101,19 @@ figcaption { border-top: 1px solid var(--line); padding: 10px 14px; font-size: .
 .comparison-text h3 em { display: block; }
 .material-key { margin: 22px 0 0; }
 .material-key div { border-top: 1px solid var(--line); padding: 10px 0; }
-.material-key dt { color: var(--accent-strong); }
+.material-key dt { color: var(--muted); }
 .material-key dd, .comparison-text p { margin-top: 4px; line-height: 1.5; font-size: 1rem; }
 .material-key strong { display: block; font-weight: 600; }
 .comparison-weapons { grid-template-columns: minmax(0, 2.6fr) minmax(0,1fr); padding-top: clamp(24px, 3vw, 46px); border-top: 1px solid var(--line); }
 .comparison-weapons .comparison-text { grid-column: 2; }
 .comparison-weapons figure { grid-area: 1 / 1; }
+@media (min-width: 901px) {
+  .comparison-spread {
+    --clip: min(69%, 96svh + 2px);
+    grid-template-columns: minmax(0,1fr) var(--clip);
+  }
+  .comparison-weapons { grid-template-columns: var(--clip) minmax(0,1fr); }
+}
 .comparison-text p { margin-top: 16px; }
 .iteration { display: block; }
 .case-content #iterations { padding-bottom: 0; }
@@ -116,7 +123,26 @@ figcaption { border-top: 1px solid var(--line); padding: 10px 14px; font-size: .
 #iterations summary { align-items: center; min-height: 56px; font-size: 1.0625rem; padding: 12px 6px; color: var(--accent); }
 #iterations summary:is(:hover,:focus-visible) { color: var(--ink); }
 #iterations details[open] summary { margin-bottom: 8px; }
-#iterations details > p { max-width: none; text-wrap: wrap; }
+.evidence-heading {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--line);
+  background: var(--paper);
+  font-size: .94rem;
+}
+.evidence-heading strong { font-weight: 600; }
+.runtime-study { display: grid; gap: 22px clamp(24px,4vw,60px); align-items: center; margin: 20px 0 32px; }
+.runtime-study h3 { margin-bottom: 14px; font: 450 clamp(1.7rem, 2.5vw, 2.55rem)/1.12 var(--serif); letter-spacing: -.035em; }
+.runtime-study dl { margin: 20px 0; border-bottom: 1px solid var(--line); }
+.runtime-study dl div { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 10px 0; border-top: 1px solid var(--line); }
+.runtime-study dt { font-size: 1rem; font-weight: 500; letter-spacing: normal; text-transform: none; color: var(--muted); }
+.runtime-study dd { margin: 0; font: 450 1.6rem/1.2 var(--serif); font-variant-numeric: tabular-nums; }
+.runtime-study .media figcaption { justify-content: end; }
+#iterations .runtime-study figure { width: 100%; margin: 0; }
+#iterations .technical-evidence .media { width: 100%; }
+#iterations .media-architecture { max-width: max(58rem, calc((100svh - 11rem) * var(--ratio))); }
+@media (min-width: 901px) {
+  .runtime-study { grid-template-columns: minmax(0,1fr) minmax(0,min(57%,96svh)); }
+}
 .scope-grid { margin-top: 25px; grid-template-columns: minmax(0,1.5fr) minmax(0,1fr); align-items: start; }
 .credits { margin: 0; }
 .credits h3 { margin: 14px 0 10px; font: italic 1.75rem/1.2 var(--serif); }
@@ -126,9 +152,6 @@ figcaption { border-top: 1px solid var(--line); padding: 10px 14px; font-size: .
 @media (min-width: 651px) {
   .credits { border-top: 0; }
   .credits h3 { margin-top: 0; }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .case-masthead h1 { animation: hero-arrive 500ms cubic-bezier(.22,.65,.28,1) backwards; }
 }
 @media (max-width: 900px) {
   .case-opening, .comparison-spread { grid-template-columns: minmax(0,1fr); }

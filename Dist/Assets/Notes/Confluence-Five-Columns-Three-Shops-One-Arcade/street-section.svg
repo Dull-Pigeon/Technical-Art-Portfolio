@@ -1,34 +1,68 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="792" height="512" viewBox="0 0 792 512" font-family="Inter,Segoe UI,Arial,sans-serif">
-<title>Section through a 40 cm column. Three metres of cover and 2.60 m between shopfront and post.</title>
-<rect width="100%" height="100%" fill="#EDF2F5"/>
-<text x="52" y="48" font-weight="650" font-size="21" text-anchor="start" fill="#2166AF">B01    /    STREET SECTION</text>
-<rect x="52" y="113.19999999999999" width="472" height="316.8" fill="#E0EAF2" stroke="none" stroke-width="1"/>
-<rect x="52" y="103.6" width="472" height="9.6" fill="#11253F" stroke="none" stroke-width="1"/>
-<rect x="216.8" y="122.79999999999998" width="19.2" height="307.2" fill="#40576C" stroke="none" stroke-width="1"/>
-<rect x="52" y="113.19999999999999" width="184" height="9.6" fill="#11253F" stroke="none" stroke-width="1"/>
-<rect x="52" y="430" width="184" height="9.6" fill="#11253F" stroke="none" stroke-width="1"/>
-<rect x="236" y="430" width="504" height="9.6" fill="#63B8E3" stroke="none" stroke-width="1"/>
-<path d="M236 430L740 430" stroke="#2166AF" stroke-width="2"/>
-<rect x="485.6" y="113.19999999999999" width="38.4" height="316.8" fill="#11253F" stroke="none" stroke-width="1"/>
-<text x="127" y="275" font-weight="500" font-size="24" text-anchor="middle" fill="#11253F">Shop</text>
-<text x="357" y="276" font-weight="500" font-size="24" text-anchor="middle" fill="#11253F">Arcade</text>
-<text x="644" y="276" font-weight="500" font-size="24" text-anchor="middle" fill="#11253F">Street</text>
-<path d="M236 81L524 81" stroke="#40576C" stroke-width="1.6"/>
-<path d="M236 71L236 113.19999999999999" stroke="#40576C" stroke-width="1.5"/>
-<path d="M230 87L242 75" stroke="#40576C" stroke-width="2"/>
-<path d="M524 71L524 113.19999999999999" stroke="#40576C" stroke-width="1.5"/>
-<path d="M518 87L530 75" stroke="#40576C" stroke-width="2"/>
-<text x="380" y="67" font-weight="600" font-size="23" text-anchor="middle" fill="#11253F">3.00 m</text>
-<path d="M562 113.19999999999999L562 430" stroke="#11253F" stroke-width="2"/>
-<path d="M556 119.19999999999999L568 107.19999999999999" stroke="#40576C" stroke-width="2"/>
-<path d="M524 113.19999999999999L574 113.19999999999999" stroke="#40576C" stroke-width="1.5"/>
-<path d="M556 436L568 424" stroke="#40576C" stroke-width="2"/>
-<path d="M524 430L574 430" stroke="#40576C" stroke-width="1.5"/>
-<text x="588" y="151" font-weight="600" font-size="23" text-anchor="start" fill="#11253F">3.30 m</text>
-<text x="588" y="180" font-weight="500" font-size="21" text-anchor="start" fill="#40576C">clear</text>
-<path d="M236 374L485.6 374" stroke="#40576C" stroke-width="2"/>
-<path d="M230 380L242 368" stroke="#40576C" stroke-width="2"/>
-<path d="M479.6 380L491.6 368" stroke="#40576C" stroke-width="2"/>
-<text x="360.8" y="360" font-weight="500" font-size="22" text-anchor="middle" fill="#11253F">2.60 m</text>
-<text x="236" y="479" font-weight="600" font-size="22" text-anchor="start" fill="#2166AF">10 cm reserved for paving</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="792" height="690" viewBox="0 0 792 690">
+  <title>Cross section through the shopfront and the column</title>
+  <desc>The soffit is 3.30 m above the finished walk. Cover runs 3.00 m from the glazing to the outside of the 0.40 m column. The clear width is 2.60 m. The paving allowance is 10 cm. The figure indicates scale.</desc>
+  <style>
+    text { font:600 27px Inter,"Segoe UI",Arial,sans-serif; fill:#11253f }
+    .place { font-size:25px; fill:#40576c }
+    @media(max-width:460px){text{font-size:33px}.place{font-size:31px}}
+  </style>
+  <defs>
+    <linearGradient id="soffit" x2=".8" y2=".4"><stop stop-color="#5b7185"/><stop offset="1" stop-color="#b1c5d3"/></linearGradient>
+    <linearGradient id="floor"><stop stop-color="#8199ab"/><stop offset="1" stop-color="#dae5ec"/></linearGradient>
+    <linearGradient id="light" x2=".5" y2="1"><stop stop-color="#b1c4d3"/><stop offset="1" stop-color="#f7fafb"/></linearGradient>
+    <linearGradient id="pane"><stop stop-color="#5b778e"/><stop offset="1" stop-color="#a4bdce"/></linearGradient>
+    <pattern id="cut" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+      <rect width="8" height="8" fill="#16314e"/><path d="M0 0V8" stroke="#40576c" stroke-width="2"/>
+    </pattern>
+  </defs>
+  <rect width="792" height="690" fill="#edf2f5"/>
+  <!-- True section plane: 120 units/m. Depth shown in parallel projection. -->
+  <path d="M210 148L340 83H700V479L570 544H210Z" fill="url(#light)"/>
+  <path d="M42 148H210V544H42Z" fill="#e0eaf2"/>
+  <path d="M42 544L172 479H726L596 544Z" fill="url(#floor)"/>
+  <path d="M210 148L340 83H700L570 148Z" fill="url(#soffit)"/>
+  <path d="M570 136L700 71V83L570 148Z" fill="#40576c"/>
+
+  <path d="M340 83V479L210 544V148Z" fill="url(#pane)"/>
+  <path d="M210 148L340 83V165L210 230Z" fill="#11253f" opacity=".25"/>
+  <g fill="none" stroke="#40576c" stroke-width="3">
+    <path d="M252 127V523M296 105V501M340 83V479L210 544M210 225L340 160"/>
+  </g>
+  <path d="M211 317L340 175V218L211 360ZM211 377L340 235V248L211 390Z" fill="#edf2f5" opacity=".2"/>
+
+
+  <path d="M522 544H366L531 540Z" fill="#40576c" opacity=".35"/>
+  <path d="M570 148l9-4.5v396l-9 4.5Z" fill="#7891a5"/>
+  <path d="M42 136L172 71H700L570 136Z" fill="#d3e2ec"/>
+  <path d="M42 136H570V148H42ZM42 148H210V160H42ZM42 544H210V556H42Z" fill="#11253f"/>
+  <path d="M186 160H210V544H186ZM522 148H570V544H522Z" fill="url(#cut)" stroke="#11253f" stroke-width="1.5"/>
+  <path d="M210 544H726V556H210Z" fill="#63b8e3"/>
+  <path d="M210 544H726" stroke="#2166af" stroke-width="2"/>
+  <path d="M596 544L726 479V544Z" fill="#d6e4ec"/>
+  <text class="place" x="76" y="328">Shop</text>
+  <text class="place" x="380" y="265">Arcade</text>
+  <text class="place" x="602" y="328">Street</text>
+  <!-- Scale figure on the finish line. -->
+  <ellipse cx="418" cy="539" rx="56" ry="4" fill="#40576c" opacity=".28"/>
+  <g fill="#2166af">
+    <path d="M407 339q14-3 17 10l-1 8-5 13-14 2-1-7-6-2 3-7q-3-13 7-17Z"/>
+    <path d="M406 366l12-5 3 13q12 7 12 25l-6 41-34 1 4-46q0-13 9-22Z"/>
+    <path d="M398 430h31l-9 28-18 26-22 49-3 11h-23q-3-4 9-8l7-8 16-53Z"/>
+    <path d="M408 434l19-3 9 46 31 43 10 7-10 16-8-2 2-12-41-44Z"/>
+    <path d="M402 382l10 6-19 32-23 19-6 2-2-6 21-24Z"/>
+  </g>
+  <path d="M422 384l7 31 16 24" stroke="#184e83" stroke-width="10" fill="none" stroke-linecap="round"/>
+  <g stroke="#40576c" stroke-width="2" fill="none">
+    <path d="M210 45V136M570 45V136M210 56H570M201 65l18-18m342 18 18-18"/>
+    <path d="M570 148H760M570 544H760M747 148V544M738 157l18-18m-18 414 18-18"/>
+    <path d="M210 556V606M522 544V606M570 544V606M210 593H570M201 602l18-18m294 18 18-18m30 18 18-18"/>
+  </g>
+  <g text-anchor="middle">
+    <text x="390" y="39">3.00 m</text>
+    <text x="366" y="635">2.60 m</text>
+    <rect x="725" y="273" width="45" height="146" fill="#edf2f5"/>
+    <text transform="translate(756 346) rotate(-90)">3.30 m</text>
+  </g>
+  <path d="M546 594L579 626H594" fill="none" stroke="#40576c" stroke-width="2"/>
+  <text x="605" y="635">0.40 m</text>
 </svg>

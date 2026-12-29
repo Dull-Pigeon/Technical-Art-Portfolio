@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="1440" height="810" font-family="Inter, Segoe UI, Arial, sans-serif">
+  <title>Exploded view of a two-bay balcony</title>
+  <desc>Two openings share a rear wall, a floor and a ceiling. Side walls close the two ends. A single railing follows the exposed edge. The frontage consists of two equal two-metre bays.</desc>
+  <defs>
+    <!-- Two families of parallel construction lines in the slab plane. -->
+    <path id="run" d="M-176 0H528"/>
+    <path id="cross" d="M0 -126V252"/>
+    <g id="slab" stroke="#11253f" stroke-width="1.15" stroke-linejoin="round">
+      <path fill="#819bad" d="M263 373l87 43v10l-87-43Z"/>
+      <path fill="#afc2d0" d="M350 416l352-72v10l-352 72Z"/>
+      <path fill="#edf2f5" d="M350 416l352-72-87-43-352 72Z"/>
+    </g>
+    <path id="frame" fill-rule="evenodd" d="M0 0H132V158H0ZM6 6V152H126V6Z"/>
+    <g id="infill" stroke="#11253f" stroke-width="1.2">
+      <path fill="#226bb8" d="M0 0H121V146H0Z"/>
+      <path fill="#63b8e3" d="M0 0V146H121V0Z" opacity=".64"/>
+      <path fill="#aeddf2" stroke="none" d="M1 45L120 108V145H1Z" opacity=".27"/>
+    </g>
+    <g id="return" stroke="#11253f" stroke-width="1.2" stroke-linejoin="round">
+      <path fill="#e0eaf2" d="M0 0L-87-43V-253L0-210Z"/>
+      <path fill="#91aabd" d="M0 0V-210L10-212V-2Z"/>
+      <path fill="#f7fafc" d="M0-210L-87-253L-77-255L10-212Z"/>
+    </g>
+    <g id="rail-bay">
+      <path stroke-width="1.7" d="M9 8V74M18 8V74M27 8V74M36 8V74M45 8V74M54 8V74M63 8V74M72 8V74M81 8V74"/>
+      <path stroke-width="4" d="M0 0V76M-5 0H5"/>
+    </g>
+    <path id="leaders" d="M97 53H229L392 92M79 272H226L403 234M651 330L811 378H868"/>
+  </defs>
+  <rect width="960" height="540" fill="#11253f"/>
+  <g transform="matrix(1 -.204545 -.69 -.34127 350 426)" stroke="#32526f" fill="none" stroke-width="1" opacity=".65">
+    <use href="#run" y="-126"/><use href="#run" y="-63"/><use href="#run"/><use href="#run" y="63"/>
+    <use href="#run" y="126"/><use href="#run" y="189"/><use href="#run" y="252"/>
+    <use href="#cross" x="-176"/><use href="#cross" x="-88"/><use href="#cross"/><use href="#cross" x="88"/>
+    <use href="#cross" x="176"/><use href="#cross" x="264"/><use href="#cross" x="352"/><use href="#cross" x="440"/><use href="#cross" x="528"/>
+  </g>
+  <g fill="none" stroke="#63b8e3" stroke-width="1.3" stroke-dasharray="5 6" opacity=".66">
+    <path d="M263 373V100M615 301V28M350 416V143M702 344V71"/>
+    <path d="M350 416L222 353M702 344L574 281M207 381L753 269"/>
+  </g>
+  <use href="#slab"/>
+  <use href="#return" x="805" y="307"/>
+  <g transform="matrix(1 -.204545 0 -1 231 337)" stroke="#11253f" stroke-width="1.25">
+    <path fill="#93aabd" d="M0 0L-10 7V217L0 210ZM22 0L12 7H144V158L154 151V0ZM198 0L188 7H320V158L330 151V0Z"/>
+    <path fill="#11253f" d="M22 7H144V158H22ZM198 7H320V158H198Z"/>
+    <path fill="#e0eaf2" d="M0 0V210H352V0H330V158H198V0H154V158H22V0Z"/>
+    <path fill="#edf2f5" d="M0 210L-10 217H342L352 210Z"/>
+    <path d="M176 0V210" stroke="#afc2d0"/>
+  </g>
+  <g transform="matrix(1 -.204545 0 -1 291 350)" fill="#afc2d0" stroke="#11253f" stroke-width="1.3">
+    <use href="#frame"/><use href="#frame" x="176"/>
+  </g>
+  <g transform="matrix(1 -.204545 0 -1 338 366)">
+    <use href="#infill"/><use href="#infill" x="176"/>
+  </g>
+  <use href="#return" x="247" y="411"/>
+  <use href="#slab" y="-273"/>
+  <g transform="matrix(1 -.204545 0 -1 387 431)" stroke="#11253f" fill="none">
+    <path stroke-width="5" d="M-3 76H355"/>
+    <path stroke-width="3" d="M0 8H352"/>
+    <use href="#rail-bay"/><use href="#rail-bay" x="88"/><use href="#rail-bay" x="176"/><use href="#rail-bay" x="264"/>
+    <path stroke-width="4" d="M352 0V76M347 0H357"/>
+  </g>
+  <g transform="matrix(1 -.204545 0 -1 387 429)" stroke="#afc2d0" fill="none">
+    <path stroke-width="4" d="M-3 76H355"/>
+    <path stroke-width="2" d="M0 8H352"/>
+    <use href="#rail-bay"/><use href="#rail-bay" x="88"/><use href="#rail-bay" x="176"/><use href="#rail-bay" x="264"/>
+    <path stroke-width="4" d="M352 0V76M347 0H357"/>
+  </g>
+  <g fill="none" stroke="#63b8e3">
+    <use href="#leaders" stroke="#11253f" stroke-width="3.6"/>
+    <use href="#leaders" stroke-width="1.7"/>
+    <g fill="#11253f" stroke-width="2">
+      <circle cx="392" cy="92" r="5"/><circle cx="403" cy="234" r="5"/><circle cx="651" cy="330" r="5"/>
+    </g>
+  </g>
+  <g font-size="32" font-weight="600" fill="#63b8e3">
+    <text x="96" y="42">01</text><text x="78" y="261">02</text><text x="868" y="367" text-anchor="end">03</text>
+  </g>
+  <g stroke="#afc2d0" fill="none" stroke-width="1.6">
+    <path d="M350 426l84 51M526 390l84 51M702 354l84 51" stroke-dasharray="4 5"/>
+    <path d="M434 477l352-72M434 467v20m176-56v20m176-56v20"/>
+  </g>
+  <g fill="#edf2f5" font-size="30" text-anchor="middle" font-weight="600">
+    <text x="522" y="500">2 m</text><text x="698" y="464">2 m</text>
+  </g>
+</svg>

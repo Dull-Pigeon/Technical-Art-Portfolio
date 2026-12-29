@@ -1,24 +1,36 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="570" height="440" viewBox="0 0 570 440" font-family="Inter,Segoe UI,Arial,sans-serif">
-<title>Continuous public route in plan</title>
-<rect width="100%" height="100%" fill="#EDF2F5"/>
-<text x="42" y="54" font-weight="600" font-size="31" text-anchor="start" fill="#11253F">One arcade</text>
-<text x="42" y="91" font-weight="500" font-size="21" text-anchor="start" fill="#40576C">2 × 2 m bays    /    1 m inset</text>
-<rect x="45" y="123" width="480" height="120" fill="#E0EAF2" stroke="none" stroke-width="1"/>
-<rect x="45" y="243" width="480" height="120" fill="#daebf6" stroke="none" stroke-width="1"/>
-<rect x="45" y="219" width="240" height="24" fill="#11253F" stroke="none" stroke-width="1"/>
-<rect x="69" y="225" width="192" height="12" fill="#fff" stroke="none" stroke-width="1"/>
-<path d="M69 231L261 231" stroke="#40576C" stroke-width="2"/>
-<rect x="285" y="219" width="240" height="24" fill="#11253F" stroke="none" stroke-width="1"/>
-<rect x="309" y="225" width="192" height="12" fill="#fff" stroke="none" stroke-width="1"/>
-<path d="M309 231L501 231" stroke="#40576C" stroke-width="2"/>
-<path d="M285 123L285 363" stroke="#40576C" stroke-width="1.5" stroke-dasharray="7 5"/>
-<rect x="45" y="123" width="12" height="96" fill="#11253F" stroke="none" stroke-width="1"/>
-<rect x="513" y="123" width="12" height="96" fill="#11253F" stroke="none" stroke-width="1"/>
-<path d="M70 303L500 303" stroke="#2166AF" stroke-width="4"/>
-<path d="M70 303L87 292" stroke="#2166AF" stroke-width="4"/>
-<path d="M70 303L87 314" stroke="#2166AF" stroke-width="4"/>
-<path d="M500 303L483 292" stroke="#2166AF" stroke-width="4"/>
-<path d="M500 303L483 314" stroke="#2166AF" stroke-width="4"/>
-<path d="M45 363L525 363" stroke="#40576C" stroke-width="1.5" stroke-dasharray="5 4"/>
-<text x="285" y="404" font-weight="600" font-size="22" text-anchor="middle" fill="#2166AF">Open at the shared boundary</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="570" height="440" viewBox="0 0 570 440">
+  <title>A public arcade in plan</title>
+  <desc>Each two-metre bay has a one-metre recess. The common edge stays open and the route crosses both shopfronts.</desc>
+  <style>
+    text{font:600 23px Inter,"Segoe UI",Arial,sans-serif;fill:#11253f}
+    .heading{font-size:31px}.note{font-weight:500;fill:#40576c}
+    @media(max-width:420px){text{font-size:25px}.heading{font-size:33px}}
+  </style>
+  <defs>
+    <linearGradient id="shade" x2="0" y2="1">
+      <stop stop-color="#b2c6d5"/><stop offset="1" stop-color="#e0eaf2"/>
+    </linearGradient>
+    <g id="bay">
+      <path d="M0 128H210V225H0Z" fill="#f8fbfd"/>
+      <path d="M0 225H210V330H0Z" fill="url(#shade)"/>
+      <path d="M0 204H210V225H0Z" fill="#11253f"/>
+      <path d="M25 209H185V220H25Z" fill="#edf2f5"/>
+      <path d="M25 214.5H185M105 209v11" stroke="#40576c" stroke-width="2"/>
+    </g>
+  </defs>
+  <rect width="570" height="440" fill="#edf2f5"/>
+  <text class="heading" x="40" y="49">Public arcade</text>
+  <g fill="none" stroke="#40576c" stroke-width="1.7">
+    <path d="M46 118V96M256 118V96M466 118V96M46 106H466M40 112l12-12m198 12 12-12m198 12 12-12"/>
+    <path d="M466 225H501M466 330H501M492 225V330M486 231l12-12m-12 117 12-12"/>
+  </g>
+  <g text-anchor="middle"><text x="151" y="91">2 m</text><text x="361" y="91">2 m</text></g>
+  <text x="506" y="285">1 m</text>
+  <use href="#bay" x="46"/><use href="#bay" x="256"/>
+  <path d="M46 330H466" stroke="#40576c" stroke-width="2" stroke-dasharray="6 4"/>
+  <path d="M46 128h10.5v76H46Zm409.5 0H466v76h-10.5Z" fill="#11253f"/>
+  <path d="M256 128V330" stroke="#40576c" stroke-width="1.5" stroke-dasharray="7 5"/>
+  <path d="M46 225H466V239H46Z" fill="#40576c" opacity=".1"/>
+  <path d="M60 278H452M79 264l-19 14 19 14m354-28 19 14-19 14" fill="none" stroke="#2166af" stroke-width="5" stroke-linejoin="round"/>
+  <text x="256" y="397" class="note" text-anchor="middle">Continuous covered walk</text>
 </svg>

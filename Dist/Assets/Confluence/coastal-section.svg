@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 800 450" font-family="Inter, Segoe UI, Arial, sans-serif">
+  <title>Three terraces in the first district blockout</title>
+  <desc>Conceptual section from the coast uphill. The tram alignment is at a scene elevation of 30 metres, the mixed-use street at 50 metres and housing at 70 metres. Horizontal distances and masses are schematic.</desc>
+  <defs>
+    <pattern id="hatch" width="11" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+      <path d="M0 0V11" stroke="#afc2d0" stroke-width="2"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="450" fill="#edf2f5"/>
+  <path d="M0 404H117L79 450H0Z" fill="#63b8e3"/>
+  <path d="M0 404H117M13 417H90M36 431H73" stroke="#2166af" stroke-width="2"/>
+  <g fill="#e0eaf2" stroke="#40576c" stroke-width="2">
+    <path d="M353 245v-68h39v68m90 0V139h38v106M590 147V97h40v50m42 0V81h66v66"/>
+    <path d="M378 245V119h69v126m172-98V73h46v74M715 147V55h39v92" fill="#afc2d0"/>
+  </g>
+  <path d="M397 245V162H468V245Z" fill="#226bb8" stroke="#11253f" stroke-width="2"/>
+  <path d="M397 225H469" stroke="#edf2f5" stroke-width="3"/>
+  <path d="M46 450L149 343H264L344 245H519L581 147H768L800 108V450Z" fill="url(#hatch)"/>
+  <path d="M46 450L149 343H264L344 245H519L581 147H768L800 108" stroke="#11253f" stroke-width="5" fill="none"/>
+  <g stroke="#2166af" fill="none" stroke-width="2">
+    <path d="M46 290H132L178 343M223 192H306L360 245M451 94H522L598 147"/>
+    <path stroke-width="5" d="M150 343H254M345 245H517M582 147H768"/>
+  </g>
+  <g fill="#11253f" font-size="29" font-weight="600">
+    <text x="44" y="278">30 m</text><text x="221" y="180">50 m</text><text x="449" y="82">70 m</text>
+  </g>
+  <g fill="#40576c" font-size="26" font-weight="500">
+    <text x="44" y="241">Tram line</text><text x="221" y="143">Mixed use</text><text x="449" y="45">Housing</text>
+  </g>
+</svg>

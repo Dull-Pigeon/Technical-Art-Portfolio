@@ -5,23 +5,41 @@
     "project": "Project Kinetica",
     "title": "Project Kinetica — From Impact Iteration to Final Technical Art Breakdown",
     "summary": "A brief retrospective on separating collision controls, refining material response, and presenting the frozen study through the Showcase and Breakdown.",
-    "tags": ["Unity", "Shader Graph", "Technical Art"],
+    "tags": [
+      "Unity",
+      "Shader Graph",
+      "Technical Art"
+    ],
     "media": [],
     "body": [
       {
         "heading": "Separate the controls",
-        "paragraphs": ["Project Kinetica connects weapon motion, impact evaluation, localized vertex deformation and material-specific particles. One recorded iteration separated contact area from collision radius: broad weapons could otherwise register contact too early. Keeping those controls separate allowed collision thickness to change without changing the pressure model."]
+        "paragraphs": [
+          "Project Kinetica connects weapon motion, impact evaluation, localized vertex deformation and material-specific particles. One recorded iteration separated contact area from collision radius: broad weapons could otherwise register contact too early. Keeping those controls separate allowed collision thickness to change without changing the pressure model."
+        ]
       },
       {
         "heading": "Refine the visible response",
-        "paragraphs": ["Slime’s topology and normals were revised to address faceting and uneven highlights. Carapace became Metal so the target and its spark effect expressed the same material idea. These iterations made geometry, naming and visible feedback part of the same authored response."]
+        "paragraphs": [
+          "Slime’s topology and normals were revised to address faceting and uneven highlights. Carapace became Metal so the target and its spark effect expressed the same material idea. These iterations made geometry, naming and visible feedback part of the same authored response."
+        ]
       },
       {
         "heading": "Present the study with its limits",
-        "paragraphs": ["The final presentation brings together a Showcase, Technical Breakdown and public selected source tied to the frozen implementation. The comparison frames show authored responses rather than controlled physical measurements. Vertex displacement does not change topology or collision geometry, and no performance benchmark is claimed.", "The retrospective ends at that frozen study. Its useful lesson is to explain both the visible result and the controls behind it; implementation detail and supporting evidence remain in the case study and Breakdown."],
+        "paragraphs": [
+          "The final presentation brings together a Showcase, Technical Breakdown and public selected source tied to the frozen implementation. The comparison frames show authored responses rather than controlled physical measurements. Vertex displacement does not change topology or collision geometry, and no performance benchmark is claimed.",
+          "The retrospective ends at that frozen study. Its useful lesson is to explain both the visible result and the controls behind it; implementation detail and supporting evidence remain in the case study and Breakdown."
+        ],
         "links": [
-          {"label": "Download technical breakdown (PDF)", "url": "/downloads/project-kinetica-breakdown.pdf", "primary": true},
-          {"label": "Project Kinetica case study", "url": "/projects/kinetica/"}
+          {
+            "label": "Download technical breakdown (PDF)",
+            "url": "/downloads/project-kinetica-breakdown.pdf",
+            "primary": true
+          },
+          {
+            "label": "Project Kinetica case study",
+            "url": "/projects/kinetica/"
+          }
         ]
       }
     ]
@@ -467,7 +485,8 @@
             "height": 1200,
             "layout": "portrait",
             "alt": "Front view of a three-column, two-floor facade with standard windows on both sides, a solid upper center cell, and a full-height opening reaching the wall base in the lower center cell.",
-            "caption": "Configurable facade layout · Standard windows, a full-height opening, and a solid wall within the same grid."
+            "caption": "Configurable facade layout · Standard windows, a full-height opening, and a solid wall within the same grid.",
+            "composition": "wrap"
           }
         ]
       },
@@ -506,7 +525,8 @@
                 "alt": "The building corner with wider gaps between wall modules and a shifted second facade. Below the viewport, Building Module Width is 240.0 and Width Modules is 3."
               }
             ],
-            "caption": "Building module width test · Increasing the width setting from 200 to 240 changes facade spacing and corner placement while the module count stays at three."
+            "caption": "Building module width test · Increasing the width setting from 200 to 240 changes facade spacing and corner placement while the module count stays at three.",
+            "composition": "split"
           }
         ]
       }
@@ -561,7 +581,8 @@
                 "alt": "Four-sided shell with a longer right facade, three upper windows, and a full-height lower opening on that side. The settings below show Columns 3, Module Width 200.0, Floors 2, and 6 Module Types array elements."
               }
             ],
-            "caption": "Facade B layout test · Two- and three-column configurations at a fixed module width of 200 cm."
+            "caption": "Facade B layout test · Two- and three-column configurations at a fixed module width of 200 cm.",
+            "composition": "split"
           }
         ]
       },
@@ -619,10 +640,12 @@
         "media": [
           {
             "src": "/assets/notes/confluence-corner-modules-and-building-dimensions/corner-placement.webp",
+            "size": "detail",
             "width": 1180,
             "height": 790,
             "alt": "High-angle view into the open building shell, showing the tops of all four walls and the near corner piece joining two facades. The lower walls extend past the bottom of the view.",
-            "caption": "Corner placement · An instanced corner piece at the junction of the modular facades."
+            "caption": "Corner placement · An instanced corner piece at the junction of the modular facades.",
+            "composition": "wrap"
           }
         ],
         "links": [
@@ -655,7 +678,8 @@
                 "alt": "Building shell with three upper windows on the longer right facade and its far corner piece aligned at the outer edge. The settings show Columns 3, Floors 2, Module Width 200.0, and Module Height 320.0."
               }
             ],
-            "caption": "Facade dimension test · Two- and three-column configurations at a fixed module width of 200 cm."
+            "caption": "Facade dimension test · Two- and three-column configurations at a fixed module width of 200 cm.",
+            "composition": "split"
           }
         ]
       },
@@ -697,7 +721,7 @@
         "heading": "Closing the shell",
         "paragraphs": [
           "The previous iteration joined four modular facades with instanced corner columns. The new roof uses a single slab mesh that scales along the two facade spans. A pivot at one of its top corners lets the Blueprint place the top face at the height of the assembled walls. The slab stays 20 cm thick as the footprint changes.",
-          "In the comparison below, I reduced the depth from three bays to two while keeping the width at three bays and the height at two storeys. The roof shortens with the side facades and still meets the corners."
+          "I reduced the depth from three bays to two while keeping the width at three bays and the height at two storeys. The roof shortens with the side facades and still meets the corners."
         ],
         "media": [
           {
@@ -716,7 +740,8 @@
                 "alt": "Blueprint viewport from the same angle, showing a shorter roof over a shell three bays wide and two bays deep. The settings below show Width Modules 3, Depth Modules 2 and Floor Count 2."
               }
             ],
-            "caption": "Roof comparison · Two-storey shells at 3 × 3 and 3 × 2 bays, shown from the same Blueprint viewport angle."
+            "caption": "Roof comparison · Two-storey shells at 3 × 3 and 3 × 2 bays, shown from the same Blueprint viewport angle.",
+            "composition": "split"
           }
         ]
       },
@@ -811,7 +836,8 @@
             "width": 1920,
             "height": 1080,
             "alt": "Three-quarter view of a six-storey block with five rows of regularly spaced upper windows above a recessed ground-floor frontage and columns.",
-            "caption": "Building 01’s six-storey greybox, with a regular upper facade and the ground-floor arcade."
+            "caption": "Building 01’s six-storey greybox, with a regular upper facade and the ground-floor arcade.",
+            "afterParagraph": 1
           },
           {
             "src": "/assets/notes/confluence-designing-architecture-to-adapt/pedestrian-arcade.webp",
@@ -924,7 +950,8 @@
                 "alt": "Matching view of the balcony with the upper and lower slabs extending in front of the adjacent wall. The Unreal Engine settings show a span of 3, a 150 cm inset and 50 cm extension."
               }
             ],
-            "caption": "At 0 cm extension (left or top), the slabs end at the facade line. At 50 cm (right or bottom), they project beyond it. The rear wall stays 1.5 m recessed in both views."
+            "caption": "At 0 cm extension (left or top), the slabs end at the facade line. At 50 cm (right or bottom), they project beyond it. The rear wall stays 1.5 m recessed in both views.",
+            "composition": "split"
           }
         ]
       },
@@ -988,10 +1015,12 @@
         "media": [
           {
             "src": "/assets/notes/confluence-a-building-in-two-metre-bays/handrail-ends.webp",
+            "size": "detail",
             "width": 1536,
             "height": 864,
             "alt": "Close view of two green handrails meeting opposite sides of the concrete divider between adjacent balconies.",
-            "caption": "At the divider between the last two flats, the handrails reach the concrete while the posts stand back from it."
+            "caption": "At the divider between the last two flats, the handrails reach the concrete while the posts stand back from it.",
+            "composition": "wrap"
           }
         ]
       },
@@ -1058,6 +1087,7 @@
         "media": [
           {
             "src": "/assets/notes/confluence-a-building-in-two-metre-bays/two-empty-bays.webp",
+            "size": "detail",
             "width": 935,
             "height": 199,
             "alt": "Two dashed cells replace the second green balcony along facade A. The remaining windows and balconies retain their positions.",
@@ -1095,7 +1125,8 @@
                 "alt": "The central balcony has disappeared, revealing the open interior. The surrounding windows and railings line up as before."
               }
             ],
-            "caption": "The six-storey study in Unreal, before and after applying the Floor 03 edit. The same camera looks through the new opening towards the back wall."
+            "caption": "The six-storey study in Unreal, before and after applying the Floor 03 edit. The same camera looks through the new opening towards the back wall.",
+            "slider": true
           }
         ]
       },
@@ -1152,24 +1183,39 @@
       {
         "heading": "Three Different Grids",
         "paragraphs": [
-          "I drew the three divisions above one another, measuring from the left edge of facade A. The first is the grid I paint on. Twelve 2 m bays give me twelve possible one-bay Spatial Units. A single stroke can group several bays into one longer unit.",
-          "The second is the structural rhythm I had in mind when I sketched the arcade. Four nominal spans of 6 m put a column at each end and three in between. In my earlier blockout I described these as 6 m apart. That was the design grid. Once I gave each column a 40 × 40 cm footprint, I had to decide which part of the column belonged on the line.",
-          "I kept the outside faces of the end columns flush with the building. Their centres sit at 0.20 and 23.80 m. Dividing the 23.60 m between them by four gives a centre spacing of 5.90 m and a clear gap of 5.50 m. Measured from the left, the five centres are at 0.20, 6.10, 12.00, 17.90 and 23.80 m. Only the middle column lands exactly on its nominal grid line.",
-          "The third division belongs to the shops. Their nominal boundaries are at 0, 6, 18 and 24 m. The middle shop takes two structural spans. Forcing a shop boundary at every column would split its window display in half.",
+          "I want the middle shop to have one long display window. It spans 12 m of a 24 m frontage, with a 6 m shop on either side. The column in front of the middle shop falls halfway along its window. If I used that column to divide the shops, I’d lose the display.",
+          "I paint the frontage in twelve 2 m bays. One stroke can group several bays into a longer Spatial Unit. The structure has a different rhythm. Four nominal spans of 6 m give me five columns, and the middle shop takes two of those spans.",
+          "In the first blockout I described the columns as 6 m apart. That was the design grid. Each post is 0.40 × 0.40 m, and I kept the outside faces of the end posts flush with the building. That leaves 23.60 m between their centres. Dividing by four gives 5.90 m from centre to centre and 5.50 m clear between the inside faces.",
           "In the four-storey test, I described the shopfronts with five Arcade entries. The outer shops each took three bays. In the middle I used one solid bay, four window bays and another solid bay. The six-storey film example groups those same twelve positions into seven entries for a different set of openings. The columns keep their spacing in both."
         ],
         "media": [
           {
             "src": "/assets/notes/confluence-five-columns-three-shops-one-arcade/three-grids.svg",
-            "width": 1080,
-            "height": 664,
-            "alt": "Aligned plan strips for twelve 2 m bays, four nominal 6 m spans and three shopfronts of 6, 12 and 6 m. Five square posts have centres at 0.20, 6.10, 12.00, 17.90 and 23.80 m.",
-            "caption": "Grey guides mark the nominal spans. Blue squares show the column footprints.",
-            "inspect": "Inspect the three grids at full size",
-            "readableWidth": 1080
+            "width": 1248,
+            "height": 510,
+            "afterParagraph": 1,
+            "alt": "Cutaway of a 24 m frontage. The middle shop occupies two nominal spans. Five columns stand in front of three shops, with a continuous blue path behind the columns.",
+            "caption": "Proposed shop divisions with the upper floor omitted. The blue route runs past all three shops. Small ticks mark 2 m bays and long ticks mark the four nominal spans."
+          },
+          {
+            "src": "/assets/notes/confluence-five-columns-three-shops-one-arcade/column-spacing.svg",
+            "width": 800,
+            "height": 548,
+            "afterParagraph": 3,
+            "alt": "The first two posts in plan. Centre lines are 5.90 m apart and the gap between faces is 5.50 m. The enlarged end post is 0.40 m wide with its centre 0.20 m from the building edge.",
+            "disclosure": "How the column spacing is measured",
+            "readings": {
+              "label": "Column centres from the left edge of facade A (m)",
+              "values": ["0.20", "6.10", "12.00", "17.90", "23.80"]
+            },
+            "caption": "Only the middle column sits exactly on its nominal grid line."
           }
         ],
         "links": [
+          {
+            "label": "Measuring the frontage · GitHub",
+            "url": "https://github.com/Dull-Pigeon/Project-Confluence-Public/blob/main/Documentation/Space-driven-Building-System.md#one-frontage-three-ways-to-measure-it"
+          },
           {
             "label": "How a brush stroke sets the span · GitHub",
             "url": "https://github.com/Dull-Pigeon/Project-Confluence-Public/blob/main/Documentation/Building-Configurator.md#edit-a-frontage-in-place"
@@ -1201,14 +1247,16 @@
                 "alt": "At the same scale and inset, the arcade has no dividing wall across the walk. A horizontal arrow crosses the shared boundary."
               }
             ],
-            "caption": "Same 1 m inset. The blue lines trace two separate railings on the balconies and a continuous path through the arcade."
+            "caption": "Two neighbouring 2 m bays at the same 1 m inset. The blue partition and rails enclose each balcony. The arrow follows the open route past the shops.",
+            "afterParagraph": 2
           },
           {
             "src": "/assets/notes/confluence-five-columns-three-shops-one-arcade/street-section.svg",
             "width": 792,
-            "height": 512,
+            "height": 690,
             "alt": "Section through a 40 cm column under the overhang, with a 2.60 m gap to the shop wall and 3.30 m from future paving to the soffit.",
-            "caption": "Section through a column. The blue strip marks the paving depth."
+            "caption": "Section through a 0.40 m column. The blue strip reserves 10 cm for paving. The 3.30 m clearance starts at the finished surface.",
+            "composition": "split"
           }
         ]
       },
@@ -1228,7 +1276,8 @@
             "alt": "The four-storey configurator shows five orange crosses in front of the purple arcade row on Floor 01. Erase targets Column Array 1.",
             "caption": "Five crosses mark the posts selected for removal.",
             "disclosure": "Inspect the column erase preview",
-            "readableWidth": 1350
+            "readableWidth": 1350,
+            "afterParagraph": 2
           },
           {
             "layout": "paired",

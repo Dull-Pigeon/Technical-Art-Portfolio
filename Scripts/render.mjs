@@ -25,6 +25,8 @@ const caseStyles = stylesheet('kinetica.css');
 const confluenceStyles = stylesheet('confluence.css');
 const notesStyles = stylesheet('notes.css');
 const aboutStyles = stylesheet('about.css');
+const mediaStyles = stylesheet('media.css');
+const sliderScript = '<script type="module" src="/media.mjs"></script>';
 const authorship = site.authorship;
 const authorshipUrl = '/about/authorship/';
 const legacySlug = 'confluence-ai-assisted-development';
@@ -43,6 +45,13 @@ const action = (url,label,cls='text-link',icon='') => {
  return a(url,icon+`<span class="action-label">${e(clean)}</span>`,cls+' action-link',download);
 };
 const back = (url,parent) => action(url,'Back to '+parent);
+// Size the figure (including its caption) from the height budget and source ratio.
+const frame = ({width,height,readableWidth},size='study') =>
+ `data-size="${size}" style="--ratio:${width} / ${height}${readableWidth?';--readable:'+readableWidth+'px':''}"`;
+const caption = (item, original=false) => {
+ return item.caption || original ? `<figcaption>${item.caption?e(item.caption):''}${original?sourceLink(item):''}</figcaption>` : '';
+};
+const sourceLink = item => `<a class="text-link original" href="${e(item.src)}" aria-label="View full resolution · ${e(item.label || item.disclosure || item.alt)}">View full resolution</a>`;
 // Opt in per technical figure; ordinary photos and video posters still fit the page.
 const readableImage = (image,markup,label) => {
  if (image.readableWidth === undefined) return markup;
@@ -59,9 +68,12 @@ const media = (key,compact=false) => {
  const m=project.media[key];
  const width=m.width||1920, height=m.height||1080;
  if (m.type !== undefined && !['external-video','local-video'].includes(m.type)) throw new Error('Unsupported project media type');
- let body=m.type==='local-video' ? localComparison(key,m) : m.type==='external-video' ? `<div class="external-video" data-external-video data-start="${m.start||0}" data-end="${m.end||0}" data-play-label="${e(m.playLabel||`Play ${m.label}`)}"${m.playCaption?` data-play-caption="${e(m.playCaption)}"`:''}><img src="${e(m.poster)}" alt="${e(m.alt)}" width="${width}" height="${height}" loading="lazy"><span class="video-play-icon" aria-hidden="true"></span></div>` : m.src ? `<img src="${e(m.src)}" alt="${e(m.alt)}" loading="${key==='hero'?'eager':'lazy'}" width="${width}" height="${height}">` : `<div class="media-placeholder"><span class="frame-corner" aria-hidden="true"></span><div><span class="micro">IMAGE</span><p>${e(m.label)}</p></div><span class="aspect micro">16:9</span></div>`;
+ const body=m.type==='local-video' ? localComparison(key,m) : m.type==='external-video' ? `<div class="external-video" data-external-video data-start="${m.start||0}" data-end="${m.end||0}" data-play-label="${e(m.playLabel||`Play ${m.label}`)}"${m.playCaption?` data-play-caption="${e(m.playCaption)}"`:''}><img src="${e(m.poster)}" alt="${e(m.alt)}" width="${width}" height="${height}" loading="lazy"><span class="video-play-icon" aria-hidden="true"></span></div>` : m.src ? `<img src="${e(m.src)}" alt="${e(m.alt)}" loading="${key==='hero'?'eager':'lazy'}" width="${width}" height="${height}">` : `<div class="media-placeholder"><span class="frame-corner" aria-hidden="true"></span><div><span class="micro">IMAGE</span><p>${e(m.label)}</p></div><span class="aspect micro">16:9</span></div>`;
  if (m.readableWidth !== undefined && (!m.src || m.type !== undefined)) throw new Error('Readable width is limited to technical images');
- return `<figure class="media media-${e(key)} ${compact?'compact':''}">${readableImage(m,body,m.label)}${m.caption?`<figcaption>${e(m.caption)}</figcaption>`:''}</figure>`;
+ const size = m.type==='external-video'?'showcase':m.readableWidth?'inspect':key==='architecture'?'diagram':'study';
+ const debug = key==='debug';
+ const heading = !debug && !m.type && m.src ? `<div class="evidence-heading"><strong>${e(m.label)}</strong>${sourceLink(m)}</div>` : '';
+ return `<figure class="media media-${e(key)} ${compact?'compact':''}" ${frame({width,height,readableWidth:m.readableWidth},size)}>${heading}${readableImage(m,body,m.label)}${caption(m,debug)}</figure>`;
 };
 
 // Validate structured notes before writing any generated pages.
@@ -98,9 +110,11 @@ const noteImageContent = (image,eager=false) => {
  return `<img src="${e(image.src)}"${coverSources(image)} alt="${e(image.alt)}" width="${image.width}" height="${image.height}" loading="${eager?'eager':'lazy'}">`;
 };
 const noteImage = (image,eager=false) => {
+ if (image.size !== undefined && image.size !== 'detail') throw new Error('Unsupported note image size');
  const img = noteImageContent(image,eager);
  const body = readableImage(image,img,image.disclosure);
- return `<figure class="media note-media${image.layout?' note-media-'+image.layout:''}">${body}${image.caption?`<figcaption>${e(image.caption)}</figcaption>`:''}</figure>`;
+ const size = eager?'hero':image.readableWidth?'inspect':image.src.endsWith('.svg')?'diagram':image.size;
+ return `<figure class="media note-media${image.layout?' note-media-'+image.layout:''}" ${frame(image,size)}>${body}${caption(image,!!image.disclosure && size!=='diagram')}</figure>`;
 };
 // Homepage project covers show complete 16:9 images; article media keeps its own ratio.
 const previewImage = (image,eager=false) => {
@@ -112,28 +126,34 @@ const previewImage = (image,eager=false) => {
  const video = image.video ? `<video class="preview-video" width="${image.width}" height="${image.height}" poster="${e(image.src)}" data-src="${e(image.video)}" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>` : '';
  return `<figure class="media preview-media">${body}${video}</figure>`;
 };
-const noteSectionMedia = item => {
- if (item.inspect !== undefined) {
-  requiredText(item.inspect, 'inspection label');
-  if (!item.readableWidth || item.layout || item.images || item.disclosure || !item.caption) throw new Error('Inspection needs a single captioned figure with a readable width');
-  const {readableWidth, inspect, ...plain} = item;
-  const img = noteImageContent(plain);
-  return `<figure class="media note-media note-technical"><details><summary>${e(inspect)} <span class="disclosure-marker" aria-hidden="true"></span></summary>${readableImage(item,img,inspect)}</details>${img}<figcaption>${e(item.caption)}</figcaption></figure>`;
- }
- if (item.disclosure !== undefined) {
-  requiredText(item.disclosure, 'media disclosure label');
-  if (item.layout !== undefined || item.images !== undefined) throw new Error('Note disclosures require a single full-width image');
-  return `<details class="note-evidence"><summary>${e(item.disclosure)} <span class="disclosure-marker" aria-hidden="true"></span></summary>${noteImage(item)}</details>`;
- }
- if (item.images === undefined) return noteImage(item);
- if (item.layout !== 'paired' || !Array.isArray(item.images) || item.images.length !== 2) throw new Error('Note comparisons require two images and paired layout');
- requiredText(item.caption, 'comparison caption');
- const panels = item.images.map(image => {
+const comparison = ({images,caption,slider=false},attributes='class="media note-media note-comparison"') => {
+ if (!Array.isArray(images) || images.length !== 2 || typeof slider !== 'boolean') throw new Error('A comparison needs two images and an optional slider flag');
+ requiredText(caption, 'comparison caption');
+ const panels = images.map(image => {
   if (!image || image.images !== undefined || image.layout !== undefined || image.caption !== undefined || image.disclosure !== undefined) throw new Error('Comparison panels must be plain images without layout, captions or disclosures');
   return noteImageContent(image);
  });
- if (item.images[0].width !== item.images[1].width || item.images[0].height !== item.images[1].height) throw new Error('Comparison images require identical dimensions');
- return `<figure class="media note-media note-comparison"><div class="note-comparison-panels">${panels.join('')}</div><figcaption>${e(item.caption)}</figcaption></figure>`;
+ if (images[0].width !== images[1].width || images[0].height !== images[1].height) throw new Error('Comparison images require identical dimensions');
+ return `<figure ${attributes} ${frame(images[0],'pair')}${slider?' data-compare':''}><div class="comparison-panels">${panels.join('')}</div><figcaption>${e(caption)}</figcaption></figure>`;
+};
+const noteSectionMedia = item => {
+ if (item.slider !== undefined && !item.images) throw new Error('A slider requires a shared-caption pair');
+ if (item.disclosure !== undefined) {
+  requiredText(item.disclosure, 'media disclosure label');
+  if (item.layout !== undefined || item.images !== undefined) throw new Error('Note disclosures require a single full-width image');
+  let evidence = noteImage(item);
+  if (item.readings) {
+   const {label,values} = item.readings;
+   requiredText(label,'measurement label');
+   if (!Array.isArray(values) || !values.length) throw new Error('Missing diagram readings');
+   values.forEach(v=>requiredText(v,'diagram reading'));
+   evidence = `<div class="measured-figure">${evidence}<div><h3>${e(label)}</h3><ol>${values.map(v=>`<li>${e(v)}</li>`).join('')}</ol></div></div>`;
+  }
+  return `<details class="note-evidence"><summary>${e(item.disclosure)} <span class="disclosure-marker" aria-hidden="true"></span></summary>${evidence}</details>`;
+ }
+ if (item.images === undefined) return noteImage(item);
+ if (item.layout !== 'paired') throw new Error('Note comparisons require paired layout');
+ return comparison(item);
 };
 if (!Array.isArray(notes)) throw new Error('Notes must be an array');
 for (const note of notes) {
@@ -151,10 +171,17 @@ for (const note of notes) {
   block.paragraphs.forEach(value => requiredText(value, 'paragraph'));
   if (block.media !== undefined) {
    if (!Array.isArray(block.media)) throw new Error('Note section media must be an array');
-   block.media.forEach(item => noteSectionMedia(item));
+   const position = item => item.afterParagraph ?? block.paragraphs.length;
+   block.media.forEach(item => {
+    noteSectionMedia(item);
+    const at = position(item);
+    if (!Number.isInteger(at) || at<1 || at>block.paragraphs.length) throw new Error('Invalid figure position');
+    if (item.composition !== undefined && (!['wrap','split'].includes(item.composition) || item.disclosure || item.slider ||
+        block.media.some(other => other!==item && position(other)===at))) throw new Error('Wrap and split need a single illustration or comparison');
+   });
    for (let i=0; i<block.media.length; i++) {
     if (block.media[i].layout === 'paired' && block.media[i].images === undefined) {
-     if (block.media[i+1]?.layout !== 'paired' || block.media[i+1].images !== undefined) throw new Error('Paired note images must be adjacent pairs');
+     if (block.media[i+1]?.layout !== 'paired' || block.media[i+1].images !== undefined || position(block.media[i])!==position(block.media[i+1])) throw new Error('Paired note images must be adjacent pairs');
      i++;
     }
    }
@@ -178,7 +205,12 @@ for (const item of site.projects) {
   if (!notes.some(note=>item.noteUrl === '/notes/'+note.slug+'/')) throw new Error('Project preview must link to an existing note');
  }
 }
-const noteList = (items, metadata, heading = 'h3') => items.length ? `<div class="note-list">${items.map(note => `<article class="note-preview"><div class="note-preview-copy">${metadata(note)}<${heading}>${action('/notes/'+note.slug+'/',note.title,'heading-link')}</${heading}><p>${e(note.summary)}</p></div></article>`).join('')}</div>` : '<p>No development notes published yet.</p>';
+// Protect short reading units without changing source text or metadata.
+const measuredText = text => e(text).replace(/(\d) (mm|cm|m)\b/g,'$1&nbsp;$2');
+const summaryText = text => measuredText(text)
+ .replace(/\b(Building Configurator|Unreal Engine(?: 5)?)\b/g,name=>name.replaceAll(' ','&nbsp;'))
+ .replace(/\b[a-z]{2,8}-[a-z]{2,8}\b/gi,word=>`<span class="compound">${word}</span>`);
+const noteList = (items, metadata, heading = 'h3') => items.length ? `<div class="note-list">${items.map(note => `<article class="note-preview"><div class="note-preview-copy">${metadata(note)}<${heading}>${action('/notes/'+note.slug+'/',note.title,'heading-link')}</${heading}><p>${summaryText(note.summary)}</p></div></article>`).join('')}</div>` : '<p>No development notes published yet.</p>';
 const noteDate = note => `<time class="note-date" datetime="${e(note.date)}">${e(note.date)}</time>`;
 const homeNotes = `<section id="notes" class="home-notes" aria-labelledby="notes-heading"><div class="section-heading"><h2 id="notes-heading">${action('/notes/','Development Notes','heading-link')}</h2></div>${noteList(notes.slice(0,3),noteDate)}</section>`;
 const featuredProject = site.projects.find(item=>item.slug === 'kinetica' && item.published);
@@ -224,7 +256,7 @@ const sharing = (title,description,{route,image,date}) => {
 <meta property="og:image" content="${src}"><meta property="og:image:width" content="${image.width}"><meta property="og:image:height" content="${image.height}"><meta property="og:image:alt" content="${e(image.alt)}">
 <meta name="twitter:card" content="summary_large_image">${date?`<meta property="article:published_time" content="${e(date)}">`:''}`;
 };
-const shell=(title,description,body,active,design,share)=>`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${e(title)} — ${e(site.name)}</title><meta name="description" content="${e(description)}">${share?sharing(title,description,share):''}<meta name="color-scheme" content="light"><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23156280'/%3E%3Cpath d='M8 8v16M9 16l14-8M9 16l14 8' stroke='%23f7f9fb' stroke-width='3'/%3E%3C/svg%3E">${commonStyles}${homeStyles}${design==='kinetica-case'?caseStyles:''}${design==='confluence-case'?confluenceStyles:''}${design==='portfolio-journal'?notesStyles:''}${design==='portfolio-home'||active==='about'?aboutStyles:''}<script type="module" src="/external-video.mjs"></script></head><body id="top" class="${design}"><a class="skip" href="#main">Skip to content</a><header><a class="brand" href="/">${e(site.name)}</a><nav aria-label="Main navigation">${navigation(active,design==='portfolio-home')}</nav></header><main id="main">${body}</main>${footer()}</body></html>`.replace(/(href|src|poster|data-src)="\/(?!\/)/g, `$1="${basePath}/`);
+const shell=(title,description,body,active,design,share)=>`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${e(title)} — ${e(site.name)}</title><meta name="description" content="${e(description)}">${share?sharing(title,description,share):''}<meta name="color-scheme" content="light"><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23156280'/%3E%3Cpath d='M8 8v16M9 16l14-8M9 16l14 8' stroke='%23f7f9fb' stroke-width='3'/%3E%3C/svg%3E">${commonStyles}${homeStyles}${design==='kinetica-case'?caseStyles:''}${design==='confluence-case'?confluenceStyles:''}${design==='portfolio-journal'?notesStyles:''}${design==='portfolio-home'||active==='about'?aboutStyles:''}${body.includes('data-size=')?mediaStyles:''}${body.includes('data-compare')?sliderScript:''}<script type="module" src="/external-video.mjs"></script></head><body id="top" class="${design}"><a class="skip" href="#main">Skip to content</a><header><a class="brand" href="/">${e(site.name)}</a><nav aria-label="Main navigation">${navigation(active,design==='portfolio-home')}</nav></header><main id="main">${body}</main>${footer()}</body></html>`.replace(/(href|src|poster|data-src)="\/(?!\/)/g, `$1="${basePath}/`);
 const home = `
 <section class="home-introduction" aria-labelledby="intro-heading">
  <h1 class="masthead" id="intro-heading"><strong>${e(site.headline[0])}</strong> <em>${e(site.headline[1])}</em></h1>
@@ -265,7 +297,7 @@ const study = `
 <div class="case-content">
   <section id="overview">
     <div class="overview-intro"><h2>From weapon motion<br><em>to material response.</em></h2>
-      <p>The study follows one impact through detection, evaluation and presentation. Reusable weapon and material presets keep the calculations separate from the authored response.</p>
+      <p>Reusable weapon and material presets keep the calculations separate from the authored response.</p>
     </div>
     <ol class="pipeline">${['Weapon motion','Contact detection','Impact evaluation','Visual response'].map((stage,i)=>`<li><span aria-hidden="true">0${i+1}</span>${stage}</li>`).join('')}</ol>
   </section>
@@ -279,15 +311,22 @@ const study = `
       <dl class="material-key">${project.materials.map(([name,result,detail])=>`<div><dt>${e(name)}</dt><dd><strong>${e(result)}</strong> ${e(detail)}</dd></div>`).join('')}</dl>
     </div>${media('materials')}</div>
     <div class="comparison-spread comparison-weapons"><div class="comparison-text"><h3>Three weapons <em>on Slime.</em></h3>
-      <p>Spear, hammer and sword strike Slime with different motion and weapon settings. The localized response follows each recorded contact.</p>
+      <p>The material stays the same. Each weapon has its own motion and contact area, which sets the radius of the deformation.</p>
     </div>${media('weapons')}</div>
   </section>
   <section id="iterations">
     <div class="chapter-columns"><h2>Iterations <em>&amp; evidence.</em></h2>
       <div>${project.iterations.map(([title,detail])=>`<article class="iteration"><h3>${e(title)}</h3><p>${e(detail)}</p></article>`).join('')}</div>
     </div>
-    <details><summary>Runtime debugging <span class="disclosure-marker" aria-hidden="true"></span></summary>
-      <p>The hammer strike on Slime registers a pressure of 8.08 and a solver deformation force of 6.46. The Debug Panel reads the same event as the VFX manager. ImpactReceiver scales the solver force by the material properties before passing it to the shader.</p>${media('debug',true)}
+    <details class="runtime-evidence"><summary>Runtime debugging <span class="disclosure-marker" aria-hidden="true"></span></summary>
+      <div class="runtime-study">
+       <div><h3>${e(project.media.debug.label)}</h3>
+        <p>The solver classifies this hammer strike on Slime as Squashed. The panel and the VFX manager read the same impact event.</p>
+        <dl>${project.media.debug.readings.map(([name,value])=>`<div><dt>${e(name)}</dt><dd>${e(value)}</dd></div>`).join('')}</dl>
+        <p>ImpactReceiver scales the solver’s deformation force using the material’s hardness and elasticity before sending the result to the shader.</p>
+       </div>
+       ${media('debug',true)}
+      </div>
     </details>
     <details class="technical-evidence"><summary>Architecture and Shader Graph captures <span class="disclosure-marker" aria-hidden="true"></span></summary>
       ${media('architecture',true)}${media('shaderSpatial',true)}${media('shaderTemporal',true)}
@@ -305,9 +344,9 @@ const study = `
 mkdirSync(new URL('Projects/Kinetica/',root),{recursive:true});
 writeFileSync(new URL('Projects/Kinetica/index.html',root),shell('Project Kinetica',project.summary,study+'<script type="module" src="/home-preview.mjs"></script><script type="module" src="/case-contents.mjs"></script>','work','kinetica-case'));
 const confluenceDir = new URL('Projects/Confluence/',root);
-const architecture = confluenceCase(confluence,confluenceProject,latestConfluence,{e,action,back,navLink,noteImageContent,readableImage});
+const architecture = confluenceCase(confluence,confluenceProject,latestConfluence,{e,measuredText,action,back,navLink,noteImageContent,frame,caption,comparison});
 mkdirSync(confluenceDir,{recursive:true});
-writeFileSync(new URL('index.html',confluenceDir),shell(confluence.title,confluence.summary,architecture+'<script type="module" src="/case-contents.mjs"></script>','work','confluence-case',{route:confluenceUrl,image:confluence.media.overview}));
+writeFileSync(new URL('index.html',confluenceDir),shell(confluence.title,confluence.summary,architecture+'<script type="module" src="/case-contents.mjs"></script><script type="module" src="/confluence.mjs"></script>','work','confluence-case',{route:confluenceUrl,image:confluence.media.overview}));
 
 const missingPage = `<div class="error-message">
  <h1><span>404</span> <em>Page not found.</em></h1>
@@ -334,12 +373,27 @@ const notesIndex = `<section class="journal" aria-labelledby="journal-title">
 </section>`;
 writeFileSync(new URL('Notes/index.html',root),shell('Development Notes','Development records for technical art and environment projects.',notesIndex,'notes','portfolio-journal',{route:'/notes/',image:notes[0]?.hero || confluence.media.overview}));
 
-const articleSection = (block,index) => `<section>
-${block.heading?`<h2 id="section-${index+1}">${e(block.heading)}</h2>`:''}
-${block.paragraphs.map(p=>`<p>${e(p)}</p>`).join('')}
-${block.media?.length?`<div class="note-section-media">${block.media.map(noteSectionMedia).join('')}</div>`:''}
-${block.links?.length?`<div class="note-links">${block.links.map(link=>action(noteUrl(link.url),link.label,link.primary?'button':'text-link')).join('')}</div>`:''}
-</section>`;
+const articleSection = (block,index) => {
+ const {heading,paragraphs,media=[],links=[]} = block;
+ const title = heading?`<h2 id="section-${index+1}">${e(heading)}</h2>`:'';
+ const actions = links.length?`<div class="note-links">${links.map(link=>action(noteUrl(link.url),link.label,link.primary?'button':'text-link')).join('')}</div>`:'';
+ const figures = items => items.length?`<div class="note-section-media">${items.map(noteSectionMedia).join('')}</div>`:'';
+ // Each illustration belongs to the paragraphs since the last figure break.
+ let body = '', copy = '';
+ paragraphs.forEach((p,i)=>{
+  const items = media.filter(m=>(m.afterParagraph??paragraphs.length)===i+1);
+  const last = i===paragraphs.length-1;
+  copy += `<p>${measuredText(p)}</p>`;
+  if (!items.length && !last) return;
+  const related = last ? actions : '';
+  const composition = items[0]?.composition;
+  if (composition==='wrap') body += `<div class="note-wrap">${figures(items)}${copy}${related}</div>`;
+  else if (composition==='split') body += `<div class="note-split"><div class="note-copy">${copy}${related}</div>${figures(items)}</div>`;
+  else body += copy + figures(items) + related;
+  copy = '';
+ });
+ return `<section>${title}${body}</section>`;
+};
 const authorshipPage = `<article class="authorship note-page" aria-labelledby="authorship-title">
  ${back('/#about','About')}
  <div class="note-heading"><h1 id="authorship-title">${e(authorship.title)}</h1><p class="note-summary">${e(authorship.summary)}</p></div>
@@ -371,7 +425,7 @@ for (const [index,note] of notes.entries()) {
  const contents = note.body.flatMap((block,i)=>block.heading?[a('#section-'+(i+1),e(block.heading))]:[]);
  const body = `<article class="note-page">
   <div class="article-dateline">${back('/notes/','Development Notes')}${noteDate(note)}</div>
-  <div class="note-heading"><h1>${articleTitle(note.title)}</h1><p class="note-summary">${e(note.summary)}</p></div>
+  <div class="note-heading"><h1>${articleTitle(note.title)}</h1><p class="note-summary">${summaryText(note.summary)}</p></div>
 ${note.hero?noteImage(note.hero,true):''}
   <div class="article-reading">
 ${contents.length>1?`<aside><nav aria-label="Article contents"><span>Contents</span>${contents.join('')}</nav></aside>`:''}

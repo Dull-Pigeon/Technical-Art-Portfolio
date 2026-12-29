@@ -1,0 +1,156 @@
+/* The image and caption share one width. Keep the source ratio during lazy loading. */
+.media[data-size] { min-width: 0; width: 100%; }
+.media[data-size] img { aspect-ratio: auto var(--ratio); }
+.media figcaption:has(.original), .evidence-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+}
+.media .original { font-size: .9rem; white-space: nowrap; }
+.media .original:focus-visible { outline-offset: 2px; }
+.comparison-panels:has(:focus-visible)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 2px solid var(--paper);
+  outline: 3px solid var(--ink);
+  outline-offset: -5px;
+  z-index: 3;
+  pointer-events: none;
+}
+.comparison-panels {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 1px;
+  background: var(--line);
+}
+.evidence-pan:focus-visible { outline: 3px solid var(--accent-strong); outline-offset: -3px; }
+@media (max-width: 850px) {
+  .comparison-panels { grid-template-columns: minmax(0,1fr); }
+}
+@media (min-width: 651px) {
+  .media[data-size] {
+    width: min(100%, calc(var(--limit, 54svh) * var(--ratio) * var(--panels, 1) + 2px));
+  }
+  [data-size="hero"] { --limit: 73svh; }
+  [data-size="showcase"] { --limit: 67svh; }
+  [data-size="diagram"] { --limit: 63svh; }
+  [data-size="detail"] { --limit: 39svh; }
+  .media[data-size="inspect"] { width: min(100%, max(var(--readable), 65svh * var(--ratio)) + 2px); }
+  .note-page > .note-media, .cf .cf-draft, .cf .cf-result, #iterations .media {
+    margin-inline: auto;
+  }
+  .note-section-media > .note-media { justify-self: start; }
+  .note-section-media > :is(.note-media-portrait, .note-comparison) { justify-self: center; }
+  .cf-view > .media { justify-self: end; }
+  .cf-reverse > .media, .cf-opening .cf-view > .media { justify-self: start; }
+  .cf .cf-plan { width: min(100%, 98svh); }
+  .cf .cf-evidence { width: min(100%, 125svh); }
+  .case-opening figure, .comparison-spread figure { justify-self: end; }
+  .comparison-weapons figure { justify-self: start; }
+}
+@media (min-width: 851px) {
+  [data-size="pair"] { --panels: 2; }
+}
+@media (min-width: 651px) and (max-width: 900px) {
+  .case-opening figure, .comparison-spread figure, .cf-view > .media,
+  .cf-opening .cf-view > .media, .note-section-media > .note-media { justify-self: center; }
+  .cf .cf-evidence { width: 100%; }
+}
+@media (max-width: 850px) {
+  .media[data-size="pair"]:not(.is-comparison) {
+    width: min(100%, max(22rem, 39svh * var(--ratio)) + 2px);
+    margin-inline: auto;
+  }
+  .cf .cf-evidence { width: min(100%, max(20rem, 83svh)); margin-inline: auto; }
+}
+@media (max-width: 650px) {
+  .media[data-size="diagram"] { width: min(100%, 72svh * var(--ratio) + 2px); margin-inline: auto; }
+}
+@media (max-height: 540px) {
+  .media[data-size]:not([data-size="inspect"]) {
+    width: min(100%, max(15rem, 60svh * var(--ratio) * var(--panels, 1)) + 2px);
+    margin-inline: auto;
+  }
+  .cf .cf-plan { width: min(100%, 107svh); margin-inline: auto; }
+}
+
+/* A native range spans the complete image. Only its rule and handle are visible. */
+.media.is-comparison { --panels: 1; --limit: 55svh; }
+.is-comparison .comparison-panels {
+  position: relative;
+  display: block;
+  aspect-ratio: var(--ratio);
+  overflow: hidden;
+  cursor: ew-resize;
+  user-select: none;
+}
+.is-comparison .comparison-panels > img { position: absolute; inset: 0; pointer-events: none; }
+.is-comparison .comparison-panels > img:first-child {
+  clip-path: inset(0 calc(100% - var(--split)) 0 0);
+  z-index: 1;
+}
+.comparison-panels input {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  cursor: inherit;
+  margin: 0;
+  opacity: 0;
+  appearance: none;
+  touch-action: pan-y pinch-zoom;
+}
+.comparison-panels input::-webkit-slider-thumb { appearance: none; width: 1px; height: 100%; }
+.comparison-panels input::-moz-range-thumb { width: 1px; height: 100%; border: none; }
+.comparison-rule {
+  position: absolute;
+  z-index: 1;
+  inset: 0 auto 0 var(--split);
+  width: 1px;
+  transform: translateX(-50%);
+  background: var(--paper);
+  border-inline: 1px solid var(--ink);
+  box-sizing: content-box;
+  pointer-events: none;
+}
+.comparison-rule::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%,-50%);
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 2px solid var(--paper);
+  background: var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M12 11l-5 5 5 5m8-10 5 5-5 5' stroke='%23edf2f5' stroke-width='2' fill='none'/%3E%3C/svg%3E") center/100% no-repeat;
+}
+.comparison-panels:has(:focus-visible) .comparison-rule::after { background-color: var(--accent-strong); }
+.comparison-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--paper);
+  border-top: 1px solid var(--line);
+}
+.comparison-actions button {
+  cursor: pointer;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  font: 600 .875rem/1.3 Inter, "Segoe UI", sans-serif;
+  min-height: 44px;
+  min-width: 44px;
+}
+.comparison-actions button { color: var(--accent); padding-inline: 14px; }
+.comparison-actions button:is(:hover,:focus-visible) { color: #0c4862; }
+.comparison-actions button[aria-pressed="true"] { color: var(--ink); }
+.comparison-actions button:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+
+@media (max-width: 650px) {
+  .comparison-rule::after { width: 26px; height: 26px; }
+}
