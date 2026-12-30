@@ -100,11 +100,11 @@ Follow the [Blue Shift interaction rules](https://github.com/Dull-Pigeon/Blue-Sh
 
 Use `action` for links and `back` for parent navigation. Keep source links, returns and Notes navigation secondary. Reserve filled buttons for “Explore case study” and primary PDF downloads. In note links, put the primary PDF first with `primary: true` and the related case study second. Retain the native `download` attribute.
 
-Keep Work, Notes, About and Contact in the header. The Notes link targets `/#notes`. The Development Notes heading opens `/notes/`. The homepage tracks the current section with `aria-current="location"`, including under reduced motion. Child pages mark the parent section with `aria-current="true"`. The 404 page has no current item. Use blue and heavier type for the current link without an underline. Preserve hover feedback and visible keyboard focus.
+Keep Work, Notes, About and Contact in the header. The Notes link targets `/#notes`. The Development Notes heading opens `/notes/`. The homepage tracks the current section with `aria-current="location"`, including under reduced motion. Child pages mark the parent section with `aria-current="true"`. The 404 page has no current item. Keep the label metrics fixed and use blue with slightly thicker outlines for the current link. In-page links ease into place over 480 ms, or 580 ms for Back to top. Preserve hover feedback and visible keyboard focus.
 
 Use `navLink` for header and case navigation so the active weight has room without shifting adjacent links. Both case studies track reading position with `case-contents.mjs` and `aria-current="location"`. Leave the bar unselected before the first chapter and in unlisted chapters. Keep native fragment navigation and allow for the measured sticky bar height.
 
-Keep the three staggered homepage masthead entrances and one 500 ms entrance for each case title. Project spreads, Notes, ordinary headings and images stay still during scrolling. Link and button colors change over 180 ms except for immediate chapter navigation. Reduced motion skips the entrances and transitions.
+Keep the three staggered homepage masthead entrances and one 500 ms entrance for each case title. Selected headings can enter once over 360 ms during ordinary reading. Rapid scroll and fragment navigation skip entrances. The cover and title share hover feedback. Supported same-origin navigations use a native 300 ms page fade. Links and buttons use 120 ms color feedback with immediate presses. Header and chapter selection remain free of underlines. Reduced motion skips nonessential movement.
 
 ## YouTube Showcase
 
@@ -159,6 +159,8 @@ Run these checks from the repository root with `SITE_BASE_PATH` unset. Stage int
 node --check Scripts/render.mjs
 node --check Scripts/confluence.mjs
 node --check Dist/home-motion.mjs
+node --check Dist/section-motion.mjs
+node --check Dist/anchor-motion.mjs
 node --check Dist/home-preview.mjs
 node --check Dist/external-video.mjs
 node --check Dist/case-contents.mjs

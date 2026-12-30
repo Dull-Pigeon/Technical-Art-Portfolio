@@ -1,0 +1,7 @@
+@media (hover: hover) and (pointer: fine) {
+  .featured:has(.project-image:hover) .study-title a { color: #b7e4fa; }
+  .future-preview:has(.project-image:hover) .environment-title a { color: var(--accent); }
+  .featured:has(.study-title a:hover) .preview-media { outline: 2px solid var(--sky); }
+  .future-preview:has(.environment-title a:hover) .preview-media { outline: 2px solid var(--accent); }
+  :is(.featured,.future-preview) .project-image .preview-media { outline-offset: -2px; }
+}

@@ -45,7 +45,7 @@ button:not(:has(span)) {padding-inline:6px}
 .top {height:49px;justify-content:space-between;gap:8px;padding:0 13px;border-bottom:1px solid var(--line);background:white;position:relative}
 .brand {gap:9px;white-space:nowrap}
 .brand strong {font-weight:700;letter-spacing:-.45px;font-size:17px}
-.logo {width:25px;height:25px}
+.logo {flex:none;width:30px;height:30px}
 .brand small {font-size:11px;font-weight:600;color:var(--active);border:1px solid #abc8e4;padding:2px 5px;border-radius:4px;background:#ecf5ff}
 .switch {position:absolute;left:50%;transform:translateX(-50%);padding:3px;gap:2px;background:var(--paper);border:1px solid var(--faint);border-radius:7px}
 .switch button {border-color:transparent;background:transparent;height:29px;min-width:36px}
@@ -227,7 +227,7 @@ dialog .pick select {font-size:13px}
   .top {height:82px;align-items:flex-start;padding:6px 8px}
   .brand {height:31px}
   .brand small {display:block;font-size:10px}
-  .logo {width:21px;height:21px}
+  .logo {width:25px;height:25px}
   .switch {left:7px;top:41px;transform:none;padding:0;border:0;gap:0;background:none}
   .switch button {border-radius:0;border:1px solid var(--line);background:white;padding:0 8px;font-size:12px}
   .switch button span {display:inline}
@@ -295,4 +295,17 @@ dialog .pick select {font-size:13px}
   dialog .status {display:none}
   dialog .dimensions {padding-block:4px}
   dialog .stack button {height:44px}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  button, select, .level-choice {
+    transition: color 120ms ease-out, background-color 120ms ease-out, border-color 120ms ease-out;
+  }
+  button:active, select:active { transition-duration: 0s; }
+  dialog[open] { animation: workspace-in 180ms ease-out; }
+  @keyframes workspace-in { from { opacity: .8; } }
+  @container studio (max-width: 780px) {
+    [data-panel=props] .props { animation: properties-in 200ms ease-out; }
+  }
+  @keyframes properties-in { from { opacity: .35; translate: 0 5px; } }
 }

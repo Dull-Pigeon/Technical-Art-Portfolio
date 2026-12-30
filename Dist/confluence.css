@@ -220,20 +220,23 @@
 .cf-stages .cf-playback { padding-inline: 4px; }
 .cf-stages ol { list-style: none; margin: 0; padding: 0; }
 .cf-stages li { padding-block: 10px 15px; border-top: 1px solid var(--line); }
-.cf-stages li button { position: relative; width: 100%; text-align: left; color: var(--ink); }
-.cf-stages li button span { color: var(--accent); }
-.cf-stages button[aria-pressed=true] { color: var(--accent); }
-.cf-stages li button::before {
-  content: "";
+.cf-stages .is-interactive li { position: relative; padding-inline-start: 16px; }
+.cf-stages .is-interactive li:last-child { border-bottom: 1px solid var(--line); }
+.cf-stages li button { width: 100%; text-align: left; color: var(--ink); }
+.cf-stages li button span { color: var(--muted); }
+.cf-stages button[aria-pressed=true] span { color: var(--accent); }
+.cf-stages li button[aria-pressed=true] { color: var(--accent); }
+.cf-marker {
   position: absolute;
-  inset-block: 7px;
-  left: -13px;
+  pointer-events: none;
+  inset-block: 12px;
+  left: 0;
   width: 3px;
+  transform-origin: top;
   background: var(--accent);
-  opacity: 0;
 }
-.cf-stages button[aria-pressed=true]::before { opacity: 1; }
-.cf-stages button[aria-pressed=true] strong { font-weight: 650; }
+.cf-stages button[aria-pressed=true] strong { -webkit-text-stroke: .028em; }
+.cf-stages button strong span { -webkit-text-stroke: 0; }
 .cf-deck button:is(:hover,:focus-visible) { color: #0c4862; }
 .cf-stages li p { color: var(--muted); margin-top: 0; font-size: .96rem; }
 .cf-stages .is-interactive img { display: none; }
@@ -265,8 +268,7 @@
 .cf-stages[inert] .is-interactive li > div { opacity: 0; visibility: hidden; }
 @media (prefers-reduced-motion: no-preference) {
   .cf-films button { transition: color 180ms ease-out; }
-  .cf-stages li button { transition: color 120ms ease-out; }
-  .cf-stages li button::before { transition: opacity 120ms ease-out; }
+  .cf-stages li button, .cf-stages li button span { transition: color 120ms ease-out; }
   .cf-stages .is-interactive li > div {
     visibility: visible;
     transition: opacity 110ms ease-out 65ms;
@@ -297,20 +299,9 @@
   margin: 10px 0 0;
 }
 .cf-original { margin: 18px 0 0; padding: 0; border-color: var(--line); }
-.cf-original > summary {
-  align-items: center;
-  min-height: 56px;
-  margin: 0;
-  padding: 12px 6px;
-  color: var(--accent-strong);
-  font-size: 1rem;
-  font-weight: 600;
-}
-.cf-original > summary:is(:hover,:focus-visible) { color: var(--ink); }
-.cf-original > summary:focus-visible { outline-offset: -3px; }
-.cf-original[open] { padding-bottom: var(--step); }
-.cf-original[open] > summary { margin-bottom: 0; }
-.cf-original .cf-draft { margin-top: 12px; }
+.cf-original .cf-draft { margin-block: 12px var(--step); }
+/* If the interactive view disappears, its replacement is immediately available. */
+.cf-demo:has([data-fallback]:not([hidden])) .cf-original::details-content { transition: none; }
 .cf-demo [data-fallback] { margin-bottom: 12px; }
 .cf-demo .cf-draft { margin-inline: auto; }
 .cf-edit, .cf-apply { margin-top: var(--space); }
@@ -355,7 +346,9 @@
   .cf-study { grid-area: auto; width: min(100%, 111svh); justify-self: center; }
   .cf-origin figure { justify-self: center; }
   .cf-stages ol.is-interactive { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 var(--step); }
-  .cf-stages li button::before { left: -8px; width: 2px; inset-block: 10px; }
+  .cf-stages .is-interactive li { padding-inline-start: 10px; }
+  .cf-stages .is-interactive li:nth-last-child(2) { border-bottom: 1px solid var(--line); }
+  .cf-marker { width: 2px; }
   @supports (grid-template-rows: subgrid) {
     .cf-stages:has(> .is-interactive) { grid-row: 2 / span 3; }
     .cf-stages .is-interactive { grid-row: 2 / span 2; }

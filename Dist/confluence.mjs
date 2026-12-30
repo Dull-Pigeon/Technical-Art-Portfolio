@@ -19,6 +19,30 @@ function study(panel) {
   let active;
   let frame;
   const poster = root.querySelector('.cf-screen img');
+  // The hidden panel cannot trigger native lazy loading before the first switch.
+  if (panel.hidden) {
+    poster.fetchPriority = 'low';
+    poster.loading = 'eager';
+  }
+  const marker = document.createElement('i');
+  marker.className = 'cf-marker';
+  marker.setAttribute('aria-hidden','true');
+  function mark(current) {
+    const from = marker.getBoundingClientRect();
+    marker.getAnimations().forEach(animation => animation.cancel());
+    const target = current?.querySelector('button');
+    if (!target) return marker.remove();
+    target.append(marker);
+    if (panel.inert || motion.matches || !marker.animate) return;
+    const to = marker.getBoundingClientRect();
+    const adjacent = active && Math.abs(stages.indexOf(active) - stages.indexOf(current)) === 1;
+    if (adjacent && from.height && to.height && Math.abs(from.left - to.left) < 1) {
+      const transform = `translateY(${from.top - to.top}px) scaleY(${from.height / to.height})`;
+      marker.animate([{transform}, {transform:'none'}], {duration:240, easing:'ease-in-out'});
+    } else {
+      marker.animate([{opacity:0}, {opacity:1}], {duration:180, easing:'ease-out'});
+    }
+  }
   const clock = t => Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2,'0');
   function indicate(t) {
     // A poster is an overview, not the first frame of either film.
@@ -27,6 +51,7 @@ function study(panel) {
     if (current !== active) {
       active?.querySelector('button')?.setAttribute('aria-pressed','false');
       current?.querySelector('button')?.setAttribute('aria-pressed','true');
+      mark(current);
       active = current;
     }
     seek.value = t;
@@ -183,9 +208,9 @@ async function dissolve(frame, screen) {
 }
 
 const deck = document.querySelector('.cf-deck');
+const motion = matchMedia('(prefers-reduced-motion: reduce)');
 if (deck) {
   const group = deck.querySelector('.cf-films');
-  const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const clearFrame = () => deck.querySelector('.cf-screen canvas')?.remove();
   const line = document.createElement('span');
   line.className = 'cf-underline';
@@ -194,6 +219,7 @@ if (deck) {
   motion.addEventListener?.('change', () => {
     clearFrame();
     stopLine();
+    deck.querySelectorAll('.cf-marker').forEach(marker => marker.getAnimations().forEach(a => a.cancel()));
   });
   // The underline belongs to the selected label. Its resting size and position
   // follow the label automatically after reflow, zoom or a font swap.
@@ -226,6 +252,7 @@ if (deck) {
     film.button.onclick = () => {
       if (film === active) return;
       active.player.pause();
+      active.panel.querySelector('.cf-marker')?.getAnimations().forEach(a => a.cancel());
       const frame = !motion.matches && film.screen.animate && captureScreen(active.screen);
       clearFrame();
       active.panel.inert = true;

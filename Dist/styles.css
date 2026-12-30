@@ -85,9 +85,52 @@ figcaption{padding:12px 16px;background:var(--paper);font-size:.8125rem;line-hei
 .evidence-pan+figcaption{border-top:1px solid var(--line)}
 
 /* Native disclosures expose their open state without adding another action. */
-.disclosure-marker{flex:none;width:1em;text-align:center}
-.disclosure-marker::before{content:"+"}
-details[open]>summary>.disclosure-marker::before{content:"−"}
+details:has(> summary .disclosure-marker) > summary {
+  min-height: 56px;
+  padding: 12px 6px;
+  margin: 0;
+  align-items: center;
+  font: 600 1rem/1.5 Inter, "Segoe UI", sans-serif;
+  color: var(--accent-strong);
+}
+summary:has(.disclosure-marker):is(:hover,:focus-visible) { color: var(--ink); }
+summary:has(.disclosure-marker):focus-visible { outline-offset: -3px; }
+.disclosure-marker {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  display: grid;
+  place-items: center;
+}
+.disclosure-marker::before, .disclosure-marker::after {
+  content: "";
+  grid-area: 1 / 1;
+  width: 14px;
+  height: 2px;
+  background: currentColor;
+}
+.disclosure-marker::after { width: 2px; height: 14px; }
+details[open] > summary .disclosure-marker::after { transform: scaleY(0); opacity: 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  summary:has(.disclosure-marker) { transition: color 120ms ease-out; }
+  summary:has(.disclosure-marker):active { transition-duration: 0s; }
+  .disclosure-marker::after { transition: transform 140ms ease-out, opacity 140ms ease-out; }
+  /* Native details retain keyboard and find-in-page behavior. Long graphs open directly. */
+  @supports (interpolate-size: allow-keywords) and selector(details::details-content) {
+    :is(.runtime-evidence, .cf-original, .note-evidence:not(:has(.evidence-pan)))::details-content {
+      interpolate-size: allow-keywords;
+      block-size: 0;
+      opacity: 0;
+      overflow: clip;
+      transition: block-size 240ms ease-out, opacity 160ms ease-out, content-visibility 240ms allow-discrete;
+    }
+    :is(.runtime-evidence, .cf-original, .note-evidence:not(:has(.evidence-pan)))[open]::details-content {
+      block-size: auto;
+      opacity: 1;
+    }
+  }
+}
 
 .hero-focus-row{white-space:nowrap}
 

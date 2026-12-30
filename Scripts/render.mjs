@@ -15,8 +15,13 @@ if (confluenceShowcaseUrl != null && (!youtubeId(confluenceShowcaseUrl) || youtu
 const noteFolder = slug => slug.split('-').map(word =>
  word === 'ai' ? 'AI' : word[0].toUpperCase()+word.slice(1)
 ).join('-');
+const assetVersion = name => createHash('sha256').update(readFileSync(new URL(name, root))).digest('hex').slice(0, 12);
+const portfolioIcon = ext => `/assets/branding/portfolio-l.${ext}?v=${assetVersion('Assets/Branding/portfolio-l.'+ext)}`;
+const icons = `<link rel="icon" type="image/x-icon" href="${portfolioIcon('ico')}">
+<link rel="icon" type="image/svg+xml" sizes="any" href="${portfolioIcon('svg')}">
+<link rel="apple-touch-icon" sizes="512x512" href="${portfolioIcon('png')}">`;
 const stylesheet = name => {
- const version = createHash('sha256').update(readFileSync(new URL(name, root))).digest('hex').slice(0, 12);
+ const version = assetVersion(name);
  return `<link rel="stylesheet" href="/${name}?v=${version}">`;
 };
 const commonStyles = stylesheet('styles.css');
@@ -26,6 +31,9 @@ const confluenceStyles = stylesheet('confluence.css');
 const notesStyles = stylesheet('notes.css');
 const aboutStyles = stylesheet('about.css');
 const mediaStyles = stylesheet('media.css');
+const pageTransition = stylesheet('page-transition.css');
+const coverLinks = stylesheet('cover-links.css');
+const sectionMotion = '<script type="module" src="/section-motion.mjs"></script>';
 const sliderScript = '<script type="module" src="/media.mjs"></script>';
 const authorship = site.authorship;
 const authorshipUrl = '/about/authorship/';
@@ -58,7 +66,7 @@ const readableImage = (image,markup,label) => {
  if (!Number.isInteger(image.readableWidth) || image.readableWidth <= 0 || !Number.isInteger(image.width) || image.readableWidth > image.width || typeof label !== 'string' || !label.trim()) throw new Error('Readable images require a label and a positive minimum width within the source width');
  return `<div class="evidence-pan" tabindex="0" role="region" aria-label="${e(label)}" style="--evidence-width:${image.readableWidth}px">${markup}</div>`;
 };
-const previewToggle = (label='preview') => `<button class="preview-toggle" type="button" aria-label="Play ${e(label)}" hidden><svg class="preview-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><svg class="preview-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button>`;
+const previewToggle = (label='preview') => `<button class="preview-toggle" type="button" aria-label="Play ${e(label)}" hidden><svg class="preview-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg><svg class="preview-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg></button>`;
 const comparisonVideos = {materials:'/assets/kinetica/material-comparison.mp4',weapons:'/assets/kinetica/weapon-comparison.mp4'};
 const localComparison = (key,image) => {
  if (!Object.hasOwn(comparisonVideos,key) || image.src !== comparisonVideos[key] || image.width !== 1920 || image.height !== 1080 || typeof image.poster !== 'string' || !image.poster.startsWith('/assets/kinetica/') || typeof image.alt !== 'string' || !image.alt.trim() || typeof image.previewLabel !== 'string' || !image.previewLabel.trim()) throw new Error('Local comparisons require their reviewed video, poster, label and 1920 by 1080 dimensions');
@@ -256,7 +264,7 @@ const sharing = (title,description,{route,image,date}) => {
 <meta property="og:image" content="${src}"><meta property="og:image:width" content="${image.width}"><meta property="og:image:height" content="${image.height}"><meta property="og:image:alt" content="${e(image.alt)}">
 <meta name="twitter:card" content="summary_large_image">${date?`<meta property="article:published_time" content="${e(date)}">`:''}`;
 };
-const shell=(title,description,body,active,design,share)=>`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${e(title)} — ${e(site.name)}</title><meta name="description" content="${e(description)}">${share?sharing(title,description,share):''}<meta name="color-scheme" content="light"><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23156280'/%3E%3Cpath d='M8 8v16M9 16l14-8M9 16l14 8' stroke='%23f7f9fb' stroke-width='3'/%3E%3C/svg%3E">${commonStyles}${homeStyles}${design==='kinetica-case'?caseStyles:''}${design==='confluence-case'?confluenceStyles:''}${design==='portfolio-journal'?notesStyles:''}${design==='portfolio-home'||active==='about'?aboutStyles:''}${body.includes('data-size=')?mediaStyles:''}${body.includes('data-compare')?sliderScript:''}<script type="module" src="/external-video.mjs"></script></head><body id="top" class="${design}"><a class="skip" href="#main">Skip to content</a><header><a class="brand" href="/">${e(site.name)}</a><nav aria-label="Main navigation">${navigation(active,design==='portfolio-home')}</nav></header><main id="main">${body}</main>${footer()}</body></html>`.replace(/(href|src|poster|data-src)="\/(?!\/)/g, `$1="${basePath}/`);
+const shell=(title,description,body,active,design,share)=>`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${e(title)} — ${e(site.name)}</title><meta name="description" content="${e(description)}">${share?sharing(title,description,share):''}<meta name="color-scheme" content="light">${icons}${commonStyles}${homeStyles}${pageTransition}${design==='portfolio-home'?coverLinks:''}${design==='portfolio-home'||design.endsWith('-case')?sectionMotion:''}${design==='kinetica-case'?caseStyles:''}${design==='confluence-case'?confluenceStyles:''}${design==='portfolio-journal'?notesStyles:''}${design==='portfolio-home'||active==='about'?aboutStyles:''}${body.includes('data-size=')?mediaStyles:''}${body.includes('data-compare')?sliderScript:''}<script type="module" src="/anchor-motion.mjs"></script><script type="module" src="/external-video.mjs"></script></head><body id="top" class="${design}"><a class="skip" href="#main">Skip to content</a><header><a class="brand" href="/">${e(site.name)}</a><nav aria-label="Main navigation">${navigation(active,design==='portfolio-home')}</nav></header><main id="main">${body}</main>${footer()}</body></html>`.replace(/(href|src|poster|data-src)="\/(?!\/)/g, `$1="${basePath}/`);
 const home = `
 <section class="home-introduction" aria-labelledby="intro-heading">
  <h1 class="masthead" id="intro-heading"><strong>${e(site.headline[0])}</strong> <em>${e(site.headline[1])}</em></h1>
@@ -410,6 +418,7 @@ mkdirSync(legacyDir,{recursive:true});
 writeFileSync(new URL('index.html',legacyDir),`<!doctype html><html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${e(authorship.title)} — ${e(site.name)}</title><meta name="description" content="${e(authorship.summary)}">
+${icons.replaceAll('href="/', `href="${basePath}/`)}
 <link rel="canonical" href="${destination}"><meta http-equiv="refresh" content="0;url=${destination}">
 </head><body><main><h1>${e(authorship.title)}</h1>${action(destination,authorship.linkLabel)}</main></body></html>`);
 

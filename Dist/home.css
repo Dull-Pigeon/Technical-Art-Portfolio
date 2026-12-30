@@ -48,7 +48,8 @@ nav { gap: clamp(18px, 3vw, 48px); font-weight: 600; }
 .nav-link span, .nav-link::before { grid-area: 1 / 1; }
 .nav-link::before { content: attr(data-label); visibility: hidden; font-weight: 700; }
 header .nav-link { min-width: 44px; }
-.nav-link[aria-current] { color: var(--accent); font-weight: 700; }
+/* Thicken the existing outlines without changing glyph advances or centering. */
+.nav-link[aria-current] { color: var(--accent); -webkit-text-stroke: .026em; }
 .nav-link[aria-current]:is(:hover, :focus-visible) { color: #0c4862; }
 /* Long fragment jumps should land directly without cycling through other chapters. */
 html:has(> .kinetica-case, > .confluence-case) { scroll-behavior: auto; }
@@ -146,6 +147,11 @@ html:has(> .kinetica-case, > .confluence-case) { scroll-behavior: auto; }
   line-height: .98;
 }
 @media (width > 650px) {
+  /* Keep both edges of the spread together once the 16:9 height cap takes over. */
+  .featured {
+    max-width: calc(195svh + 3rem);
+    margin-inline: auto;
+  }
   /* The frame alone sets the first row height. KINETICA measures 3.14em in Anton. */
   .study-title {
     place-self: stretch;
@@ -282,8 +288,9 @@ footer .text-link:is(:hover, :focus-visible) { color: white; }
   }
   .masthead em { animation-delay: 80ms; }
   .home-introduction .cover-intro { animation-delay: 160ms; }
-  a, button { transition: color 180ms ease-out, background-color 180ms ease-out; }
-  .project-image .preview-media { transition: outline-color 180ms ease-out; }
+  a, button { transition: color 120ms ease-out, background-color 120ms ease-out, border-color 120ms ease-out; }
+  a:active, button:active { transition-duration: 0s; }
+  .project-image .preview-media { transition: outline-color 120ms ease-out; }
   @keyframes hero-arrive {
     from { opacity: 0; translate: 0 12px; }
     to { opacity: 1; translate: 0 0; }

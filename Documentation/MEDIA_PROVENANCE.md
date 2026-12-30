@@ -1,5 +1,11 @@
 # Media provenance
 
+## Application marks
+
+The approved artwork in [Design/Branding](../Design/Branding) includes SVG, ICO and PNG versions of both marks. Lin Wenqi’s personal mark uses the outlined capital L from [Sonsie One](https://github.com/google/fonts/tree/main/ofl/sonsieone), copyright © 2011 Sorkin Type Co, licensed under the [SIL Open Font License 1.1](https://github.com/google/fonts/blob/main/ofl/sonsieone/OFL.txt). The site ships the finished artwork without the font software. The three-storey building identifies the embedded Building Configurator.
+
+[Published assets](../Dist/Assets/Branding) contain the personal SVG favicon, ICO fallback and PNG touch icon, plus the configurator SVG for its toolbar. Both marks retain their Paper background. The Confluence page keeps the personal favicon in both editor views.
+
 ## Project Kinetica
 
 The supplied Showcase provides the optimized stills. `hero.webp` and `debug.webp` show representative frames. `materials.webp` and `weapons.webp` are the comparison strips from the final Breakdown, ordered Slime / Stone / Metal and Hammer / Sword / Spear. The architecture SVG comes from the final Breakdown workflow. The two Shader Graph captures preserve the supplied nodes and connections. The supplied nine-page PDF was checked for metadata and rendering before integration.

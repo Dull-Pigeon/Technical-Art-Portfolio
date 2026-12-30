@@ -59,10 +59,10 @@ export function confluenceCase(data, project, latest, {e, measuredText, action, 
      <video width="1440" height="810" data-src="/assets/confluence/${id}.mp4" aria-label="${name}" muted playsinline preload="none" hidden></video>
     </div>
     <div class="cf-playback" hidden>
-     <button type="button" data-study-play hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v18l14-9z"/><path d="M5 4h5v16H5zm9 0h5v16h-5z"/></svg></button>
+     <button type="button" data-study-play hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/><path d="M5 4h5v16H5zm9 0h5v16h-5z"/></svg></button>
      <input type="range" min="0" max="${duration}" step="0.01" value="0" aria-label="Seek through ${name.toLowerCase()}">
      <span class="cf-time"></span>
-     <button type="button" data-replay aria-label="Replay ${name.toLowerCase()}" title="Replay ${name.toLowerCase()}"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" d="M12 5a8 8 0 1 1-7.5 5"/><path d="M13 0 6 5l7 5z"/></svg></button>
+     <button type="button" data-replay aria-label="Replay ${name.toLowerCase()}" title="Replay ${name.toLowerCase()}"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" d="M12 5a7.5 7.5 0 1 1-7 5"/><path d="M13 1 7 5l6 4z"/></svg></button>
     </div>
     <figcaption>${e(caption)}</figcaption>
    </figure>

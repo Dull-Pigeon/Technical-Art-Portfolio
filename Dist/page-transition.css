@@ -1,0 +1,12 @@
+/* Cross-document navigation remains browser-owned, including scroll restoration. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-group(root) { animation: none; }
+  ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+  ::view-transition-old(root) {
+    z-index: 1;
+    mix-blend-mode: normal;
+    animation: page-leave 300ms ease-in-out both;
+  }
+  @keyframes page-leave { to { opacity: 0; } }
+}

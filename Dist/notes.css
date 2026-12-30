@@ -69,11 +69,8 @@
   .article-reading .note-split .note-section-media { margin: 0; }
   .note-split .note-copy p { max-width: 50ch; }
 }
-.note-body summary { padding: 4px; min-height: 44px; align-items: center; font-size: 1rem; font-weight: 600; color: var(--accent); }
-.note-body summary:is(:hover, :focus-visible) { color: var(--ink); }
-.note-body .note-evidence { padding-block: 8px; }
-.note-evidence[open] { padding-bottom: 20px; }
-.note-evidence[open] > summary { margin-bottom: 14px; }
+.note-body .note-evidence { padding: 0; }
+.note-evidence > :not(summary) { margin-block: 6px 20px; }
 .measured-figure {
   display: grid;
   grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);

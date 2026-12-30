@@ -42,7 +42,7 @@ export function kinds(s,kind,includeTurn=false) {
     (s.side===0 && s.house.levels[s.level].street?key!=='balcony':key!=='arcade'))
     .map(([key,label])=>opt(key,label,kind)).join('');
 }
-const logo=`<svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path fill="#63b8e3" d="m1 8 15-7 15 7-15 7z"/><path fill="#226bb8" d="m1 13 15 7 15-7v4l-15 7-15-7z"/><path fill="#11253f" d="m1 21 15 7 15-7v3l-15 7-15-7z"/></svg>`;
+const logo=`<img class="logo" alt="" width="30" height="30" src="${new URL('../branding/building-configurator.svg',import.meta.url).href}">`;
 const zoom=(key)=>`<div class="zoom" data-pane="${key}">
   ${button(key+'-pan','pan','Pan '+key+' view')}
   ${button(key+'-out','minus','Zoom out of '+key)}

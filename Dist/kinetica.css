@@ -120,9 +120,6 @@ figcaption { border-top: 1px solid var(--line); padding: 10px 14px; font-size: .
 #iterations details { margin: 0; padding: 0; border-bottom: 0; }
 #iterations details:last-child { border-bottom: 1px solid var(--line); }
 #iterations .chapter-columns { margin-bottom: 32px; }
-#iterations summary { align-items: center; min-height: 56px; font-size: 1.0625rem; padding: 12px 6px; color: var(--accent); }
-#iterations summary:is(:hover,:focus-visible) { color: var(--ink); }
-#iterations details[open] summary { margin-bottom: 8px; }
 .evidence-heading {
   padding: 12px 14px;
   border-bottom: 1px solid var(--line);

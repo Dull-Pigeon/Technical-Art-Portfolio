@@ -16,15 +16,40 @@ function enableComparison(figure) {
     rule.hidden = value === 0 || value === 100;
     before.setAttribute('aria-pressed', value === 100);
     after.setAttribute('aria-pressed', value === 0);
-    range.setAttribute('aria-valuetext', `${value}% before, ${100 - value}% after`);
+    const percent = range.valueAsNumber;
+    range.setAttribute('aria-valuetext', `${percent}% before, ${100 - percent}% after`);
   }
-  range.oninput = () => reveal(range.valueAsNumber);
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let frame, destination;
+  function stop() {
+    cancelAnimationFrame(frame);
+    frame = undefined;
+  }
+  function moveTo(target) {
+    stop();
+    const from = range.valueAsNumber;
+    if (reduced.matches || from === target) return reveal(target);
+    destination = target;
+    const startTime = performance.now();
+    function tick(time) {
+      const t = Math.max(0, Math.min(1, (time - startTime) / 240));
+      const position = target + (from - target) * (1 - t) ** 3;
+      reveal(Number(position.toFixed(3)));
+      frame = t < 1 ? requestAnimationFrame(tick) : undefined;
+    }
+    frame = requestAnimationFrame(tick);
+  }
+  reduced.addEventListener('change', () => {
+    if (reduced.matches && frame !== undefined) moveTo(destination);
+  });
+  range.onkeydown = stop;
+  range.oninput = () => { stop(); reveal(range.valueAsNumber); };
   // A finger can land on the track before the browser takes over a vertical swipe.
   let start;
-  range.onpointerdown = () => { start = range.valueAsNumber; };
+  range.onpointerdown = () => { stop(); start = range.valueAsNumber; };
   range.onpointercancel = () => reveal(start);
-  before.onclick = () => reveal(100);
-  after.onclick = () => reveal(0);
+  before.onclick = () => moveTo(100);
+  after.onclick = () => moveTo(0);
   panels.append(range,rule);
   panels.after(actions);
   reveal(50);

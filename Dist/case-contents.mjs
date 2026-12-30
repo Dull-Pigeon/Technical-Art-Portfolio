@@ -1,3 +1,5 @@
+import {destination} from './anchor-motion.mjs';
+
 const contents = document.querySelector('.case-contents, .cf-contents');
 
 if (contents) {
@@ -25,7 +27,7 @@ if (contents) {
     const bottom = scrollY + root.clientHeight >= root.scrollHeight - 1;
     const chapter = bottom ? chapters.at(-1) :
       chapters.findLast(item => item.getBoundingClientRect().top <= inset + 1);
-    const next = links.get(chapter?.id);
+    const next = links.get(destination ?? chapter?.id);
     if (comparisons) {
       const {top, bottom} = comparisons.getBoundingClientRect();
       const middle = contents.offsetHeight / 2;
@@ -54,7 +56,7 @@ if (contents) {
     }, {once: true});
   }
   window.addEventListener('resize', measure);
-  for (const event of ['scroll', 'pageshow', 'hashchange', 'popstate']) {
+  for (const event of ['scroll', 'pageshow', 'hashchange', 'popstate', 'anchorarrival']) {
     window.addEventListener(event, schedule);
   }
   const sizes = new ResizeObserver(measure);
