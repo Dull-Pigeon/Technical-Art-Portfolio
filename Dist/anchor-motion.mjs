@@ -1,5 +1,4 @@
-// Native fragment navigation resolves the destination, focus and history.
-// Limit the visible approach on long jumps through media-heavy chapters.
+// Native fragment navigation owns focus and history.
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 export let destination;
 let frame, restore;
@@ -37,25 +36,29 @@ document.addEventListener('click', event => {
   const start = scrollY;
   const root = document.documentElement;
   const previous = root.style.scrollBehavior;
-  root.style.scrollBehavior = 'auto';
+  // Defer the browser's fragment scroll so it cannot snap to the end before
+  // the first frame. The first instant scroll takes over from native smoothing.
+  root.style.scrollBehavior = 'smooth';
   restore = () => { root.style.scrollBehavior = previous; };
   frame = requestAnimationFrame(now => {
     restore();
     restore = undefined;
     const target = document.getElementById(destination);
-    const distance = scrollY - start;
-    if (!target || location.hash !== link.hash || Math.abs(distance) < 3) return finish();
+    if (!target || location.hash !== link.hash) return finish();
     const inset = (parseFloat(getComputedStyle(root).scrollPaddingTop) || 0) +
       (parseFloat(getComputedStyle(target).scrollMarginTop) || 0);
-    const travel = Math.sign(distance) * Math.min(Math.abs(distance), innerHeight * .28);
-    const duration = destination === 'top' ? 580 : 480;
+    function endpoint() {
+      // Evidence above the target can still be opening while the reader moves on.
+      const top = scrollY + target.getBoundingClientRect().top - inset;
+      return Math.max(0, Math.min(top, root.scrollHeight - root.clientHeight));
+    }
+    const distance = Math.abs(endpoint() - start);
+    if (distance < 3) return finish();
+    const duration = Math.min(900, 300 + 180 * Math.sqrt(distance / innerHeight));
     function step(time) {
       const progress = Math.min(1, (time - now) / duration);
       const ease = progress * progress * (3 - 2 * progress);
-      // Evidence above the target can still be opening while the reader moves on.
-      const top = scrollY + target.getBoundingClientRect().top - inset;
-      const end = Math.max(0, Math.min(top, root.scrollHeight - root.clientHeight));
-      scrollTo({top:end - travel * (1 - ease), behavior:'instant'});
+      scrollTo({top:start + (endpoint() - start) * ease, behavior:'instant'});
       if (progress < 1) frame = requestAnimationFrame(step);
       else finish();
     }

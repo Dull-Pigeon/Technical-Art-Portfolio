@@ -1,3 +1,5 @@
+import {destination} from './anchor-motion.mjs';
+
 // Enhance headings only as they enter during normal reading. Content starts visible.
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 if ('IntersectionObserver' in window && !reduced.matches) {
@@ -13,7 +15,7 @@ if ('IntersectionObserver' in window && !reduced.matches) {
     for (const {target, isIntersecting} of entries) {
       if (!isIntersecting) continue;
       observer.unobserve(target);
-      if (performance.now() < skipUntil || reduced.matches || !target.animate ||
+      if (destination || performance.now() < skipUntil || reduced.matches || !target.animate ||
           target.getBoundingClientRect().top < innerHeight * .55) continue;
       const vertical = getComputedStyle(target).writingMode === 'vertical-rl';
       const animation = target.animate([
