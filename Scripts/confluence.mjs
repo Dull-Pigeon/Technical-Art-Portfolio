@@ -93,8 +93,8 @@ export function confluenceCase(data, project, latest, {e, measuredText, action, 
     <div class="cf-pair">${still('district')}${still('coastSection')}</div>
     <figcaption>${e(district.caption)}</figcaption>
    </figure>
-   <div class="cf-essay"><div><h3>Shelter along the street</h3><p>${e(district.shelter)}</p></div>
-    <div><h3>A second front door</h3><p>${e(district.proposal)}</p>${reference(district)}</div>
+   <div class="cf-essay"><div><h3>Shelter along the street</h3><p>${measuredText(district.shelter)}</p></div>
+    <div><h3>${e(district.proposalTitle)}</h3><p>${measuredText(district.proposal)}</p>${reference(district)}</div>
    </div>
   </section>
   <section id="facades" class="cf-band cf-mist">

@@ -1,9 +1,9 @@
 {
   "title": "Project Confluence — Designing a City That Adapts",
-  "summary": "How a steep coastal district shaped Building System T1, an Unreal Engine workflow for designing a building one space at a time.",
+  "summary": "How rising seas reshape everyday life in a hillside city, explored through a coastal district blockout and a six-storey building study in Unreal Engine.",
   "opening": {
-    "lead": "What happens to a block of flats when the street reaches its second floor?",
-    "text": "Rising seas are pushing this city uphill. I’m exploring how an old block of flats could adapt to a new street level.",
+    "lead": "How does everyday life change as the sea rises?",
+    "text": "Confluence is a personal environment art project set in a coastal city shaped by rising seas, steep terrain, heat, humidity and heavy rainfall. I’m currently developing a modular building system to explore its architecture, starting with a six-storey mixed-use building.",
     "role": "Environment Art · Technical Art",
     "tools": "Blueprint · Blender · Python",
     "project": "Personal environment study"
@@ -22,13 +22,14 @@
   },
   "district": {
     "title": "A Changing Coast",
-    "intro": "Sheltered bays drew the first neighbourhoods to the water. As flooding made the lowlands harder to maintain, people moved uphill. The few level streets there already had homes and shops.",
-    "shelter": "In the heat and rain, the shortest route on a plan can be the hardest walk. A shaded arcade gives people a dry path past the shops. A balcony gives the flat above a place to sit out of the sun.",
-    "proposal": "Building 01 stands on the middle terrace. A walk to the upper neighbourhood means a 20 m climb. I’m exploring a lift and footbridge between the terraces. A landing along the way could give the building a second-floor entrance.",
+    "intro": "People lived on the hillsides long before the sea began to rise. As the shoreline changed, more homes and shops had to fit along the few level streets in these neighbourhoods.",
+    "shelter": "At Building 01, the shops open onto a shaded arcade. I’ve left 2.60 m between each column and the shopfront so people can pass someone waiting at a door without stepping out into the rain.",
+    "proposalTitle": "Between street levels",
+    "proposal": "Building 01 sits on the middle terrace, about 20 m below the upper neighbourhood. I’m tracing the walk home from the tram on the lower terrace, with a stop at the shops under the arcade before the last climb.",
     "caption": "First blockout and schematic section. The tram alignment is provisional. The three heights mark terrain elevations in the scene. Horizontal distances and building masses are illustrative.",
     "link": {
-      "label": "District plan and retrofit proposal · GitHub",
-      "url": "https://github.com/Dull-Pigeon/Project-Confluence-Public/blob/main/Documentation/World-and-Design.md#first-retrofit-building-study"
+      "label": "District elevations and routes · GitHub",
+      "url": "https://github.com/Dull-Pigeon/Project-Confluence-Public/blob/main/Documentation/World-and-Design.md#urban-structure"
     }
   },
   "system": {
