@@ -3,7 +3,7 @@
   "summary": "How rising seas reshape everyday life in a hillside city, explored through a coastal district blockout and a six-storey building study in Unreal Engine.",
   "opening": {
     "lead": "How does everyday life change as the sea rises?",
-    "text": "Confluence is a personal environment art project set in a coastal city shaped by rising seas, steep terrain, heat, humidity and heavy rainfall. I’m currently developing a modular building system to explore its architecture, starting with a six-storey mixed-use building.",
+    "text": "Confluence is a personal environment art project set in a coastal city shaped by rising seas, steep terrain, heat, humidity and heavy rainfall. In this study, I use a modular building system to explore the architecture of a six-storey building with shops at street level and housing above.",
     "role": "Environment Art · Technical Art",
     "tools": "Blueprint · Blender · Python",
     "project": "Personal environment study"
@@ -23,7 +23,7 @@
   "district": {
     "title": "A Changing Coast",
     "intro": "People lived on the hillsides long before the sea began to rise. As the shoreline changed, more homes and shops had to fit along the few level streets in these neighbourhoods.",
-    "shelter": "At Building 01, the shops open onto a shaded arcade. I’ve left 2.60 m between each column and the shopfront so people can pass someone waiting at a door without stepping out into the rain.",
+    "shelter": "At Building 01, the shops open onto a shaded arcade. I’ve left 2.60 m clear between the columns and the shopfronts to make room for both passing pedestrians and people waiting under cover.",
     "proposalTitle": "Between street levels",
     "proposal": "Building 01 sits on the middle terrace, about 20 m below the upper neighbourhood. I’m tracing the walk home from the tram on the lower terrace, with a stop at the shops under the arcade before the last climb.",
     "caption": "First blockout and schematic section. The tram alignment is provisional. The three heights mark terrain elevations in the scene. Horizontal distances and building masses are illustrative.",
@@ -164,7 +164,7 @@
     "title": "Reflection",
     "paragraphs": [
       "T1 lets me revise the depth of a single space and check the effect across a whole building. Its rectangular perimeter and fixed storey height still favour a regular block. A valid layout tells me little about how a shop entrance will feel on a crowded street.",
-      "My next test is a walk through the block. Can I find a shop entrance in the shade, pass someone waiting at the door and still see where the route uphill begins?"
+      "At street level, can I find a shop entrance in the shade, pass someone waiting at the door and still see where the route uphill begins?"
     ]
   },
   "authorship": {
