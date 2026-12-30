@@ -104,7 +104,7 @@ Keep Work, Notes, About and Contact in the header. The Notes link targets `/#not
 
 Use `navLink` for header and case navigation so the active weight has room without shifting adjacent links. Both case studies track reading position with `case-contents.mjs` and `aria-current="location"`. Leave the bar unselected before the first chapter and in unlisted chapters. Keep native fragment navigation and allow for the measured sticky bar height.
 
-Keep the three staggered homepage masthead entrances and one 500 ms entrance for each case title. Selected headings can enter once over 360 ms during ordinary reading. Rapid scroll and fragment navigation skip entrances. The cover and title share hover feedback. Supported same-origin navigations use a native 220 ms page fade. Links and buttons use 120 ms color feedback with immediate presses. Header and chapter selection remain free of underlines. Reduced motion skips nonessential movement.
+Keep the three staggered homepage masthead entrances and one 500 ms entrance for each case title. Selected headings can enter once over 360 ms during ordinary reading. Rapid scroll and fragment navigation skip entrances. The cover and title share hover feedback. Use three interaction timings. Button and link feedback and disclosure markers take 120 ms. Film switches, selection markers, disclosure content, comparison shortcuts and configurator panels take 180 ms. Supported same-origin navigations use a native 220 ms page fade. Presses, playback controls and direct manipulation respond immediately. Header and chapter selection remain free of underlines. Reduced motion skips nonessential movement.
 
 ## YouTube Showcase
 

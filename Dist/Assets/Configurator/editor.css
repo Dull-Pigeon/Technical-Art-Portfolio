@@ -305,7 +305,7 @@ dialog .pick select {font-size:13px}
   dialog[open] { animation: workspace-in 180ms ease-out; }
   @keyframes workspace-in { from { opacity: .8; } }
   @container studio (max-width: 780px) {
-    [data-panel=props] .props { animation: properties-in 200ms ease-out; }
+    [data-panel=props] .props { animation: properties-in 180ms ease-out; }
   }
   @keyframes properties-in { from { opacity: .35; translate: 0 5px; } }
 }

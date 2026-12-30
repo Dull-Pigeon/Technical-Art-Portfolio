@@ -267,11 +267,12 @@
 }
 .cf-stages[inert] .is-interactive li > div { opacity: 0; visibility: hidden; }
 @media (prefers-reduced-motion: no-preference) {
-  .cf-films button { transition: color 180ms ease-out; }
-  .cf-stages li button, .cf-stages li button span { transition: color 120ms ease-out; }
+  .cf-films button, .cf-stages li button, .cf-stages li button span { transition: color 180ms ease-out; }
+  .cf-deck button:is(:hover, :focus-visible) { transition-duration: 120ms; }
+  .cf-deck button:active { transition-duration: 0s; }
   .cf-stages .is-interactive li > div {
     visibility: visible;
-    transition: opacity 110ms ease-out 65ms;
+    transition: opacity 110ms ease-out 70ms;
   }
   .cf-stages[inert] .is-interactive li > div {
     transition: opacity 80ms ease-in, visibility 0s 80ms;

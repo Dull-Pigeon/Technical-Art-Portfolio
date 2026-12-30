@@ -1,5 +1,7 @@
 import {initializeLocalPreview} from './home-preview.mjs';
 
+const switchDuration = 180;
+
 // Both films are user-initiated. The existing player owns visibility, motion
 // preferences, pending play requests and the accessible play/pause action.
 function study(panel) {
@@ -38,9 +40,9 @@ function study(panel) {
     const adjacent = active && Math.abs(stages.indexOf(active) - stages.indexOf(current)) === 1;
     if (adjacent && from.height && to.height && Math.abs(from.left - to.left) < 1) {
       const transform = `translateY(${from.top - to.top}px) scaleY(${from.height / to.height})`;
-      marker.animate([{transform}, {transform:'none'}], {duration:240, easing:'ease-in-out'});
+      marker.animate([{transform}, {transform:'none'}], {duration:switchDuration, easing:'ease-in-out'});
     } else {
-      marker.animate([{opacity:0}, {opacity:1}], {duration:180, easing:'ease-out'});
+      marker.animate([{opacity:0}, {opacity:1}], {duration:switchDuration, easing:'ease-out'});
     }
   }
   const clock = t => Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2,'0');
@@ -198,7 +200,7 @@ async function dissolve(frame, screen) {
     const poster = screen.querySelector('img:not([hidden])');
     if (poster && !poster.complete) await poster.decode();
     if (frame.isConnected) {
-      await frame.animate([{opacity:1},{opacity:0}], {duration:180, easing:'ease-in-out', fill:'forwards'}).finished;
+      await frame.animate([{opacity:1},{opacity:0}], {duration:switchDuration, easing:'ease-in-out', fill:'forwards'}).finished;
     }
   } catch {
     // A failed image or interrupted animation must leave the live panel usable.
@@ -232,7 +234,7 @@ if (deck) {
     const start = Math.abs(from.top - to.top) < 2
       ? {transform:`translateX(${from.left - to.left}px) scaleX(${from.width / to.width})`}
       : {opacity:0};
-    line.animate([start,{transform:'none',opacity:1}],{duration:180,easing:'ease-out'});
+    line.animate([start,{transform:'none',opacity:1}],{duration:switchDuration,easing:'ease-out'});
   }
   const films = [...group.querySelectorAll('button')].map(button => {
     const panel = document.getElementById(button.getAttribute('aria-controls'));

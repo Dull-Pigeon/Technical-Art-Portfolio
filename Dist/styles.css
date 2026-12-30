@@ -115,7 +115,7 @@ details[open] > summary .disclosure-marker::after { transform: scaleY(0); opacit
 @media (prefers-reduced-motion: no-preference) {
   summary:has(.disclosure-marker) { transition: color 120ms ease-out; }
   summary:has(.disclosure-marker):active { transition-duration: 0s; }
-  .disclosure-marker::after { transition: transform 140ms ease-out, opacity 140ms ease-out; }
+  .disclosure-marker::after { transition: transform 120ms ease-out, opacity 120ms ease-out; }
   /* Native details retain keyboard and find-in-page behavior. Long graphs open directly. */
   @supports (interpolate-size: allow-keywords) and selector(details::details-content) {
     :is(.runtime-evidence, .cf-original, .note-evidence:not(:has(.evidence-pan)))::details-content {
@@ -123,7 +123,7 @@ details[open] > summary .disclosure-marker::after { transform: scaleY(0); opacit
       block-size: 0;
       opacity: 0;
       overflow: clip;
-      transition: block-size 240ms ease-out, opacity 160ms ease-out, content-visibility 240ms allow-discrete;
+      transition: block-size 180ms ease-out, opacity 180ms ease-out, content-visibility 180ms allow-discrete;
     }
     :is(.runtime-evidence, .cf-original, .note-evidence:not(:has(.evidence-pan)))[open]::details-content {
       block-size: auto;

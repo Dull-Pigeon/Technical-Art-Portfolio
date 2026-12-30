@@ -32,7 +32,7 @@ function enableComparison(figure) {
     destination = target;
     const startTime = performance.now();
     function tick(time) {
-      const t = Math.max(0, Math.min(1, (time - startTime) / 240));
+      const t = Math.max(0, Math.min(1, (time - startTime) / 180));
       const position = target + (from - target) * (1 - t) ** 3;
       reveal(Number(position.toFixed(3)));
       frame = t < 1 ? requestAnimationFrame(tick) : undefined;
