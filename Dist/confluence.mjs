@@ -1,4 +1,5 @@
 import {initializeLocalPreview} from './home-preview.mjs';
+import {destination} from './anchor-motion.mjs';
 
 const switchDuration = 180;
 
@@ -271,11 +272,20 @@ if (deck) {
 // Keep the article usable until the visitor approaches the interactive figure.
 const slot = document.querySelector('[data-building-study]');
 if (slot && 'IntersectionObserver' in window) {
+  // Recheck proximity after travel. Passing a large editor should neither
+  // initialize WebGL nor replace the still while the viewport is moving.
+  function waitForArrival() {
+    if (!destination) return false;
+    window.addEventListener('anchorarrival', () => nearby.observe(slot), {once:true});
+    return true;
+  }
   const nearby = new IntersectionObserver(async ([entry]) => {
     if (!entry.isIntersecting) return;
     nearby.disconnect();
+    if (waitForArrival()) return;
     try {
       const {mount} = await import('./assets/configurator/editor.mjs');
+      if (waitForArrival()) return;
       await mount(slot);
       const summary = slot.querySelector('.cf-original > summary');
       summary.insertAdjacentHTML('beforeend', '<span class="disclosure-marker" aria-hidden="true"></span>');

@@ -1,3 +1,5 @@
+import {destination} from './anchor-motion.mjs';
+
 export function initializeLocalPreview(root, {manual = false} = {}) {
   const video = root.querySelector('video[data-src]');
   const button = root.querySelector('.preview-toggle, [data-study-play]');
@@ -38,6 +40,7 @@ export function initializeLocalPreview(root, {manual = false} = {}) {
   }
 
   function play() {
+    if (!manual && destination) return;
     if (!canPlay() || pendingPlay || !video.paused) return;
     pendingPlay = true;
     const current = ++request;
@@ -111,6 +114,7 @@ export function initializeLocalPreview(root, {manual = false} = {}) {
   });
 
   document.addEventListener('visibilitychange', reconcile);
+  if (!manual) window.addEventListener('anchorarrival', reconcile);
   const motionChanged = () => {
     if (motion.matches) {
       motionConsent = false;

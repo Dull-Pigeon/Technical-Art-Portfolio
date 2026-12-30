@@ -55,8 +55,15 @@ document.addEventListener('click', event => {
     const distance = Math.abs(endpoint() - start);
     if (distance < 3) return finish();
     const duration = Math.min(900, 300 + 180 * Math.sqrt(distance / innerHeight));
+    let previousTime = now;
+    let progress = 0;
     function step(time) {
-      const progress = Math.min(1, (time - now) / duration);
+      // A long decode can stall a media-heavy chapter. Spread the missed
+      // distance across the remaining frames instead of jumping to catch up.
+      const remaining = now + duration - previousTime;
+      const elapsed = Math.min(time - previousTime, 32);
+      progress = time >= now + duration ? 1 : progress + (1 - progress) * elapsed / remaining;
+      previousTime = time;
       const ease = progress * progress * (3 - 2 * progress);
       scrollTo({top:start + (endpoint() - start) * ease, behavior:'instant'});
       if (progress < 1) frame = requestAnimationFrame(step);
