@@ -1,0 +1,59 @@
+/* Sequence articles give paired evidence and route drawings the full column. */
+.note-sequence .note-body {
+  --study-gap: clamp(24px, 3.6cqi, 36px);
+}
+.note-sequence section > .note-section-media > .note-media {
+  justify-self: center;
+}
+.note-sequence .note-section-media > [data-size="diagram"] { width: 100%; }
+@media (min-width: 851px) {
+  .note-sequence .note-section-media > .note-comparison:not(.is-comparison) {
+    width: 100%;
+  }
+  .note-sequence section > .note-section-media > [data-size="study"] {
+    --limit: 68svh;
+  }
+  /* Leave room for the two shortcuts and the caption below the slider. */
+  .note-sequence .note-comparison.is-comparison {
+    --limit: min(73svh, 100svh - 9rem);
+  }
+}
+.note-sequence .note-split { align-items: start; }
+.note-sequence .note-split + :is(.note-split, p),
+.note-sequence .note-section-media + .note-split {
+  margin-top: var(--study-gap);
+}
+@container reading (width < 49rem) {
+  .note-sequence .note-split .note-section-media {
+    margin-block: 16px 0;
+  }
+  .note-sequence .note-split .note-media {
+    justify-self: center;
+    max-width: 30rem;
+  }
+}
+@container reading (min-width: 49rem) {
+  .note-sequence .note-split {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  }
+  /* Adjacent stops share a row. Each paragraph stays with its own figure
+     when the container narrows and the normal reading order takes over. */
+  .note-sequence section:has(> .note-split + .note-split) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--study-gap);
+  }
+  .note-sequence section:has(> .note-split + .note-split) > :not(.note-split) {
+    grid-column: 1 / -1;
+  }
+  .note-sequence section:has(> .note-split + .note-split) > .note-split {
+    grid-row: span 2;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: subgrid;
+    row-gap: 16px;
+    margin-top: 0;
+  }
+  .note-sequence .note-section-media:has(+ .note-split) { margin-bottom: var(--study-gap); }
+  .note-sequence .note-section-media + .note-split { margin-top: 0; }
+  .note-sequence .note-split .note-media { justify-self: end; }
+}

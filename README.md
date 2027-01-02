@@ -70,10 +70,11 @@ The renderer reserves `/notes/confluence-ai-assisted-development/` for a static 
 | `slug` | A unique string of lowercase letters and digits with hyphens between words. Keep published slugs stable. |
 | `date` | Editorial date in `YYYY-MM-DD`. Use the publication date unless the author specifies a development date. |
 | `project`, `title`, `summary` | Nonempty text. Include the project name in the title. |
-| `body` | One or more sections with a nonempty `paragraphs` array of plain text and optional `heading`, `media` and `links`. Text is escaped. |
+| `body` | One or more sections with a nonempty `paragraphs` array and optional `heading`, `media` and `links`. Each paragraph is plain text or a pair of nonempty `label` and `text` strings. The label appears in bold before an em dash. All text is escaped. |
 | `links` within a section | Ordered records with `label` and `url`. Use site-relative or HTTPS URLs. See [action roles](#visual-interaction-grammar) for `primary`. |
 | `media` at note level | Required end-of-article image array. Use `[]` when empty. |
 | `hero`, `tags` | Optional opening image and optional array of tag strings. |
+| `layout` | Optional `"sequence"` uses [article-specific styles](Dist/note-layouts.css) for full-column diagrams and side-by-side comparisons, with separate height limits for centred single views and sliders. Consecutive split groups sit side by side in wide reading columns. |
 
 ### Images and comparisons
 

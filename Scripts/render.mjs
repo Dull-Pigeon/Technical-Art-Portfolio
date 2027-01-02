@@ -171,12 +171,19 @@ for (const note of notes) {
  if (!/^\d{4}-\d{2}-\d{2}$/.test(note.date) || !Number.isFinite(Date.parse(note.date)) || new Date(note.date).toISOString().slice(0,10) !== note.date) throw new Error('Invalid note publication date');
  if (!Array.isArray(note.body) || !note.body.length || !Array.isArray(note.media)) throw new Error('Note body and media must be arrays');
  if (note.tags !== undefined && (!Array.isArray(note.tags) || note.tags.some(tag => typeof tag !== 'string' || !tag.trim()))) throw new Error('Invalid note tags');
+ if (note.layout !== undefined && note.layout !== 'sequence') throw new Error('Invalid article layout');
  if (note.hero) noteImage(note.hero);
  note.media.forEach(image => noteImage(image));
  for (const block of note.body) {
   if (block.heading !== undefined) requiredText(block.heading, 'heading');
   if (!Array.isArray(block.paragraphs) || !block.paragraphs.length) throw new Error('Note sections require paragraphs');
-  block.paragraphs.forEach(value => requiredText(value, 'paragraph'));
+  for (const p of block.paragraphs) {
+   if (typeof p === 'string') requiredText(p,'paragraph');
+   else {
+    requiredText(p?.label,'paragraph label');
+    requiredText(p?.text,'paragraph text');
+   }
+  }
   if (block.media !== undefined) {
    if (!Array.isArray(block.media)) throw new Error('Note section media must be an array');
    const position = item => item.afterParagraph ?? block.paragraphs.length;
@@ -264,7 +271,7 @@ const sharing = (title,description,{route,image,date}) => {
 <meta property="og:image" content="${src}"><meta property="og:image:width" content="${image.width}"><meta property="og:image:height" content="${image.height}"><meta property="og:image:alt" content="${e(image.alt)}">
 <meta name="twitter:card" content="summary_large_image">${date?`<meta property="article:published_time" content="${e(date)}">`:''}`;
 };
-const shell=(title,description,body,active,design,share)=>`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${e(title)} — ${e(site.name)}</title><meta name="description" content="${e(description)}">${share?sharing(title,description,share):''}<meta name="color-scheme" content="light">${icons}${commonStyles}${homeStyles}${pageTransition}${design==='portfolio-home'?coverLinks:''}${design==='portfolio-home'||design.endsWith('-case')?sectionMotion:''}${design==='kinetica-case'?caseStyles:''}${design==='confluence-case'?confluenceStyles:''}${design==='portfolio-journal'?notesStyles:''}${design==='portfolio-home'||active==='about'?aboutStyles:''}${body.includes('data-size=')?mediaStyles:''}${body.includes('data-compare')?sliderScript:''}<script type="module" src="/anchor-motion.mjs"></script><script type="module" src="/external-video.mjs"></script></head><body id="top" class="${design}"><a class="skip" href="#main">Skip to content</a><header><a class="brand" href="/">${e(site.name)}</a><nav aria-label="Main navigation">${navigation(active,design==='portfolio-home')}</nav></header><main id="main">${body}</main>${footer()}</body></html>`.replace(/(href|src|poster|data-src)="\/(?!\/)/g, `$1="${basePath}/`);
+const shell=(title,description,body,active,design,share,extraStyles='')=>`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${e(title)} — ${e(site.name)}</title><meta name="description" content="${e(description)}">${share?sharing(title,description,share):''}<meta name="color-scheme" content="light">${icons}${commonStyles}${homeStyles}${pageTransition}${design==='portfolio-home'?coverLinks:''}${design==='portfolio-home'||design.endsWith('-case')?sectionMotion:''}${design==='kinetica-case'?caseStyles:''}${design==='confluence-case'?confluenceStyles:''}${design==='portfolio-journal'?notesStyles:''}${design==='portfolio-home'||active==='about'?aboutStyles:''}${body.includes('data-size=')?mediaStyles:''}${extraStyles}${body.includes('data-compare')?sliderScript:''}<script type="module" src="/anchor-motion.mjs"></script><script type="module" src="/external-video.mjs"></script></head><body id="top" class="${design}"><a class="skip" href="#main">Skip to content</a><header><a class="brand" href="/">${e(site.name)}</a><nav aria-label="Main navigation">${navigation(active,design==='portfolio-home')}</nav></header><main id="main">${body}</main>${footer()}</body></html>`.replace(/(href|src|poster|data-src)="\/(?!\/)/g, `$1="${basePath}/`);
 const home = `
 <section class="home-introduction" aria-labelledby="intro-heading">
  <h1 class="masthead" id="intro-heading"><strong>${e(site.headline[0])}</strong> <em>${e(site.headline[1])}</em></h1>
@@ -391,7 +398,8 @@ const articleSection = (block,index) => {
  paragraphs.forEach((p,i)=>{
   const items = media.filter(m=>(m.afterParagraph??paragraphs.length)===i+1);
   const last = i===paragraphs.length-1;
-  copy += `<p>${measuredText(p)}</p>`;
+  const text = typeof p === 'string' ? measuredText(p) : `<strong>${e(p.label)}</strong> — ${measuredText(p.text)}`;
+  copy += `<p>${text}</p>`;
   if (!items.length && !last) return;
   const related = last ? actions : '';
   const composition = items[0]?.composition;
@@ -432,7 +440,7 @@ const articleTitle = title => {
 const adjacentNote = (note,direction) => note ? `<div class="neighbor neighbor-${direction}"><span>${direction === 'previous' ? 'Previous note' : 'Next note'} · ${noteDate(note)}</span>${action('/notes/'+note.slug+'/',note.title,'heading-link')}</div>` : '';
 for (const [index,note] of notes.entries()) {
  const contents = note.body.flatMap((block,i)=>block.heading?[a('#section-'+(i+1),e(block.heading))]:[]);
- const body = `<article class="note-page">
+ const body = `<article class="note-page${note.layout==='sequence'?' note-sequence':''}">
   <div class="article-dateline">${back('/notes/','Development Notes')}${noteDate(note)}</div>
   <div class="note-heading"><h1>${articleTitle(note.title)}</h1><p class="note-summary">${summaryText(note.summary)}</p></div>
 ${note.hero?noteImage(note.hero,true):''}
@@ -448,6 +456,7 @@ ${note.tags?.length?`<div class="tags" aria-label="Technical tags">${note.tags.m
  </article>`;
  const directory = new URL('Notes/'+noteFolder(note.slug)+'/',root);
  mkdirSync(directory,{recursive:true});
- writeFileSync(new URL('index.html',directory),shell(note.title,note.summary,body,'notes','portfolio-journal',{route:'/notes/'+note.slug+'/',image:note.hero || (note.project === confluenceProject.name ? confluence.media.overview : featuredProject.preview),date:note.date}));
+ const extraStyles = note.layout === 'sequence' ? stylesheet('note-layouts.css') : '';
+ writeFileSync(new URL('index.html',directory),shell(note.title,note.summary,body,'notes','portfolio-journal',{route:'/notes/'+note.slug+'/',image:note.hero || (note.project === confluenceProject.name ? confluence.media.overview : featuredProject.preview),date:note.date},extraStyles));
 }
 console.log(`Rendered home, authorship, legacy redirect, Kinetica, Confluence, 404, notes index and ${notes.length} note pages.`);

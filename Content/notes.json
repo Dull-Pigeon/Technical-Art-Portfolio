@@ -1323,5 +1323,230 @@
       }
     ],
     "media": []
+  },
+  {
+    "slug": "confluence-a-city-built-up-the-mountainside",
+    "layout": "sequence",
+    "date": "2027-01-02",
+    "project": "Project Confluence",
+    "title": "Project Confluence — A City Built Up the Mountainside",
+    "summary": "I wanted the shoreline to follow the old river valleys. To see what that meant for one hillside street, I traced the walk home from the tram.",
+    "tags": [
+      "Environment Design",
+      "Urban Design",
+      "Unreal Engine 5"
+    ],
+    "hero": {
+      "src": "/assets/notes/confluence-a-city-built-up-the-mountainside/valley.webp",
+      "width": 1920,
+      "height": 1080,
+      "alt": "A river cuts between two densely built slopes. A low railway viaduct and a higher arched footbridge cross the inlet at the coast.",
+      "caption": "The north shore before the station revision. The tram crosses the lower bridge. The orange arch carries a footpath at the level of the shops."
+    },
+    "body": [
+      {
+        "heading": "Eighty metres back",
+        "paragraphs": [
+          "Last week I was counting columns under the arcade of Building 01, a block of flats over three shops. This week I looked out between them. If I’d just stepped off the tram and stopped here to pick up groceries, could I see where to go next?",
+          "In the first district blockout in Unreal Engine, the tram stop, the shops and the upper street all fitted into one shot. Pull the camera back 80 m and the hillside ended abruptly in the bottom left corner.",
+          "In Confluence, people lived on the slopes long before the sea reached them. As rising water gradually put the low streets out of use, those neighbourhoods had to accommodate more homes, shops and public transport. I wanted to feel how far the city continued uphill from the arcade.",
+          "I plan to finish one district in detail. But even a narrow gap between two houses can give me a view all the way across the bay. What should be on the other side?"
+        ],
+        "media": [
+          {
+            "layout": "paired",
+            "afterParagraph": 2,
+            "images": [
+              {
+                "src": "/assets/notes/confluence-a-city-built-up-the-mountainside/district-edge.webp",
+                "width": 1152,
+                "height": 648,
+                "alt": "The rough edge of the original terrain cuts across the lower left, just below the tram stop. A few white blocks stand out at sea."
+              },
+              {
+                "src": "/assets/notes/confluence-a-city-built-up-the-mountainside/island-blockout.webp",
+                "width": 1152,
+                "height": 648,
+                "alt": "From the same position, a tram stands below a curved glass roof and rows of housing climb beyond the top of the frame."
+              }
+            ],
+            "caption": "The original district and the second blockout, a separate study of the whole island. Same camera and framing, different lighting and exposure."
+          }
+        ]
+      },
+      {
+        "heading": "Where the rivers used to run",
+        "paragraphs": [
+          "In the second blockout, rows of flats finally climbed out of the frame. But on the map a broad strip of low ground wrapped around the head of the bay. With so much room down there, why build so far up the mountain?",
+          "The terrain for that first island was a set of static meshes. For the next study I proposed leaving the present shoreline until much later. I wanted to start with the land as it might have been before the sea rose, work out where rain would run off the mountains and give the rivers time to cut into the slopes.",
+          "Starting from a rough layout of ridges, valleys and low passes, the terrain-generation scripts traced runoff and modelled erosion and deposition. Raising the water level on that surface showed which valleys would fill.",
+          "At the head of the bay the sea reached back along two channels, leaving a tongue of higher ground between them. That was the relationship I’d been looking for. A street on that ridge could once have been well inland and now have water on two sides.",
+          "The revised terrain uses native Landscape tiles in Unreal Engine. Keeping the eroded surface on a separate layer lets me see where a street follows the slope and where it needs a deeper cut.",
+          "Both island studies include the earthworks for streets and terraces. The area between sea level and +30 m with a gradient under 12% shrank from about 67 to 23 square kilometres. Some of that ground still has to carry runoff.",
+          "At the inlet in the opening image, I wanted to keep the valley open. That meant carrying two routes across it. The higher bridge lets someone walk home from the shops without losing the 20 m they’ve just climbed from the tram."
+        ],
+        "media": [
+          {
+            "layout": "paired",
+            "afterParagraph": 3,
+            "images": [
+              {
+                "src": "/assets/notes/confluence-a-city-built-up-the-mountainside/river-valleys.webp",
+                "width": 800,
+                "height": 500,
+                "alt": "Blue drainage lines converge on two channels flowing from the hills into the head of a narrow bay."
+              },
+              {
+                "src": "/assets/notes/confluence-a-city-built-up-the-mountainside/flooded-valleys.webp",
+                "width": 800,
+                "height": 500,
+                "alt": "At the higher water level the bay forks inland along the two channels, with a spur of land between them."
+              }
+            ],
+            "caption": "The same valleys at two water levels, before any terraces were cut. Blue lines on the first map trace runoff. Follow the two largest channels into the second map."
+          },
+          {
+            "layout": "paired",
+            "afterParagraph": 5,
+            "images": [
+              {
+                "src": "/assets/notes/confluence-a-city-built-up-the-mountainside/first-relief.webp",
+                "width": 1280,
+                "height": 993,
+                "alt": "Relief map of the static mesh island. Smooth ridges curve around a broad pale lowland at the head of the bay."
+              },
+              {
+                "src": "/assets/notes/confluence-a-city-built-up-the-mountainside/revised-relief.webp",
+                "width": 1280,
+                "height": 993,
+                "alt": "The revised island at the same scale. Branching valleys cut into the ridges and the bay extends inland between smaller patches of low ground."
+              }
+            ],
+            "caption": "The static mesh island and the revised landscape at the same scale. Inlets break up the broad strip of low ground around the bay."
+          }
+        ]
+      },
+      {
+        "heading": "Making room for arrivals",
+        "paragraphs": [
+          "In the new landscape the tram stop looked small against all those flats. I also had a problem one level up. Where could people pause as they came out of the station without blocking the way along the shopfronts?",
+          "I wanted the shops to stay close to the pavement. Could the station grow out over the slope? In the revised blockout the tracks through the station sit 16.5 m closer to the sea. The main building now extends 108 m along the line, up from about 60 m. A wider forecourt opens onto the promenade.",
+          "The station feels the right size to me now. I can pick it out below the housing and still follow the streets uphill. On either side, the long, even steps of the retaining walls make the slope look too regular again."
+        ],
+        "media": [
+          {
+            "layout": "paired",
+            "afterParagraph": 2,
+            "slider": true,
+            "images": [
+              {
+                "src": "/assets/notes/confluence-a-city-built-up-the-mountainside/station-below.webp",
+                "width": 1536,
+                "height": 864,
+                "alt": "A narrow station roof rises below a line of small buildings. The tram tracks hug the foot of the retaining wall."
+              },
+              {
+                "src": "/assets/notes/confluence-a-city-built-up-the-mountainside/station-extended.webp",
+                "width": 1536,
+                "height": 864,
+                "alt": "A wider roof stretches along the new platforms on tall supports. Stepped retaining walls flank the station below the shopfronts."
+              }
+            ],
+            "caption": "The same camera before and after the district revision. The tracks move out over the slope while the orange bridge stays in place."
+          }
+        ]
+      },
+      {
+        "heading": "A stop at the shops",
+        "paragraphs": [
+          "For the walk home I chose a detour. From the forecourt I follow the shopping street, then double back under the arcade to the public stairs. Someone going straight home can skip the shops altogether.",
+          "Inside the station at +30 m I lose sight of the hillside. Turning away from the tram, I can see the first flight of stairs. For now that’s enough of the route to show me.",
+          "At +50 m I’m looking for a smaller opening. In the revision, Building 01 sits 24.5 m farther west. With the low block beside it gone, I can pick out the entrance to the flats before I reach the first column. I’d keep it here.",
+          "I expected the larger station to close in the view from the arcade. Standing in the shade, I can still see across the forecourt between the columns. There’s the curve of the roof again. I can tell where I came up from the tram without stepping out from under the building."
+        ],
+        "media": [
+          {
+            "src": "/assets/notes/confluence-a-city-built-up-the-mountainside/walk-profile.svg",
+            "width": 1600,
+            "height": 656,
+            "alt": "Walking profile from the tram at +30 m up to the arcade at +50 m, then to the upper street at +70 m and along the slope to about +74 m.",
+            "caption": "The recorded walk unfolds from left to right, including the detour through the arcade. Heights are scene elevations. The vertical scale is exaggerated.",
+            "afterParagraph": 1
+          },
+          {
+            "src": "/assets/notes/confluence-a-city-built-up-the-mountainside/tram-hall.webp",
+            "width": 1152,
+            "height": 648,
+            "alt": "An orange-edged stair rises beside glass lift shafts inside the tram hall. The tram is visible through the columns on the right.",
+            "caption": "The first climb starts beside the platform.",
+            "afterParagraph": 2,
+            "composition": "split"
+          },
+          {
+            "src": "/assets/notes/confluence-a-city-built-up-the-mountainside/street-corner.webp",
+            "width": 1152,
+            "height": 648,
+            "alt": "A small canopy with orange trim marks a doorway beside the glazed lift shaft at the corner of a six-storey block.",
+            "caption": "The entrance to the flats beside the first column.",
+            "afterParagraph": 3,
+            "composition": "split"
+          },
+          {
+            "src": "/assets/notes/confluence-a-city-built-up-the-mountainside/under-cover.webp",
+            "width": 1536,
+            "height": 864,
+            "alt": "Looking along the shaded shop windows, the curved station roof and figures across the forecourt are visible between two square columns.",
+            "caption": "Looking back towards the station from inside the arcade."
+          }
+        ],
+        "links": [
+          {
+            "label": "Public routes and street levels · GitHub",
+            "url": "https://github.com/Dull-Pigeon/Project-Confluence-Public/blob/main/Documentation/World-and-Design.md#urban-structure"
+          }
+        ]
+      },
+      {
+        "heading": "Where the view opens",
+        "paragraphs": [
+          "The public stairs run through an atrium so the route can stay open after the shops close. Halfway up, at +60 m, I turn along the back of the atrium. For a few steps I can see the station roof between the walls, with a strip of water just above it.",
+          "At +70 m the view opens all the way to the opposite shore. What I keep trying to see, though, is the shopping street I’ve just crossed. The rail cuts right across it and the two platforms fill much of the foreground.",
+          "Four metres higher up the residential street, the view narrows again. I like this last glimpse. A front door, a few steps between the houses and a piece of the far shore tell me how high up I am.",
+          "The district is still a blockout. I’m keeping the overall layout, but I’m still not happy with the atrium. From the upper landing, can I trace my way back to the shops as easily as I can pick out the station roof?"
+        ],
+        "media": [
+          {
+            "src": "/assets/notes/confluence-a-city-built-up-the-mountainside/looking-back.webp",
+            "width": 1536,
+            "height": 864,
+            "alt": "At the top of the stairs, two platforms frame the bay and distant hills. A thick rail crosses the view of the street below.",
+            "caption": "Looking back over the station roof at +70 m. The forecourt is just visible below the rail.",
+            "afterParagraph": 2
+          },
+          {
+            "src": "/assets/notes/confluence-a-city-built-up-the-mountainside/between-homes.webp",
+            "width": 1152,
+            "height": 648,
+            "alt": "A doorway beside a narrow gap between two shaded residential blocks. Sunlight, water and the opposite shore show through the gap.",
+            "caption": "Near +74 m, looking between the houses.",
+            "afterParagraph": 3
+          }
+        ]
+      },
+      {
+        "heading": "Contributions",
+        "paragraphs": [
+          {
+            "label": "My role",
+            "text": "I developed the setting, planned the relationship between the station, shopping street and hillside homes, and proposed modelling erosion before raising the sea level. I reviewed the blockouts in Unreal Engine and directed revisions to the terrain, building masses and pedestrian routes."
+          },
+          {
+            "label": "AI-assisted production",
+            "text": "I worked with ChatGPT on design exploration and technical planning. Codex implemented the terrain generation and scene assembly, produced much of the geometry, ran automated checks and captured the views. It also selected the images, created the walking profile and drafted this article in English for my review."
+          }
+        ]
+      }
+    ],
+    "media": []
   }
 ]

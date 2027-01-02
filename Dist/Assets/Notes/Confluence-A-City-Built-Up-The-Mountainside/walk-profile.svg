@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="656" viewBox="0 0 800 328">
+  <title>Two climbs on the walk home</title>
+  <desc>Horizontal distance follows the recorded path from the tram through the arcade to the upper street and up the residential slope. The vertical scale is exaggerated.</desc>
+  <style>
+    text { font: 600 19px Inter, "Segoe UI", Arial, sans-serif; fill: #11253f }
+    .height { font-size: 21px; fill: #2166af }
+    @media (max-width: 620px) { text { font-size: 24px } .height { font-size: 26px } }
+    @media (max-width: 460px) { text { font-size: 30px } .height { font-size: 32px } }
+    @media (max-width: 340px) { text { font-size: 33px } .height { font-size: 35px } }
+  </style>
+  <rect width="800" height="328" fill="#edf2f5"/>
+  <path d="M44 244 72 244 80 235 89 235 96 226 105 226 112 217 122 216 129 208 138 207 145 198 155 198 162 189 171 189 178 180 187 180 195 171 448 171 456 162 464 162 471 153 481 152 488 144 493 143 500 135 520 134 528 125 533 125 539 116 549 116 556 108 561 107 568 98 608 98 756 83V328H44Z" fill="#e0eaf2"/>
+  <path d="M44 171H195M44 98H285M442 98H568" stroke="#afc2d0" stroke-width="1.4" stroke-dasharray="6 6" fill="none"/>
+  <path d="M44 244 72 244 80 235 89 235 96 226 105 226 112 217 122 216 129 208 138 207 145 198 155 198 162 189 171 189 178 180 187 180 195 171 448 171 456 162 464 162 471 153 481 152 488 144 493 143 500 135 520 134 528 125 533 125 539 116 549 116 556 108 561 107 568 98 608 98 756 83" fill="none" stroke="#226bb8" stroke-width="4.5" stroke-linejoin="round"/>
+  <g fill="#edf2f5" stroke="#11253f" stroke-width="3.5">
+    <circle cx="44" cy="244" r="5.5"/>
+    <circle cx="364" cy="171" r="5.5"/>
+    <circle cx="580" cy="98" r="5.5"/>
+    <circle cx="756" cy="83" r="5.5"/>
+  </g>
+  <text x="53" y="280">Tram</text>
+  <text class="height" x="53" y="314">+30 m</text>
+  <g text-anchor="middle">
+    <text x="364" y="114">Arcade</text>
+    <text class="height" x="364" y="149">+50 m</text>
+    <text x="616" y="152">Upper street</text>
+    <text class="height" x="616" y="187">+70 m</text>
+  </g>
+  <g text-anchor="end">
+    <text x="762" y="34">Residential slope</text>
+    <text class="height" x="762" y="66">+74 m</text>
+  </g>
+</svg>
