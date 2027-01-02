@@ -144,7 +144,43 @@ const comparison = ({images,caption,slider=false},attributes='class="media note-
  if (images[0].width !== images[1].width || images[0].height !== images[1].height) throw new Error('Comparison images require identical dimensions');
  return `<figure ${attributes} ${frame(images[0],'pair')}${slider?' data-compare':''}><div class="comparison-panels">${panels.join('')}</div><figcaption>${e(caption)}</figcaption></figure>`;
 };
+// The existing pair stays usable without scripting or if the map cannot load.
+const coastlineStudy = item => {
+ const map = item.coastline;
+ if (!map || item.layout !== 'paired' || item.slider || item.disclosure || item.composition) throw new Error('Coastline studies require a static fallback pair');
+ requiredText(map.caption, 'coastline caption');
+ noteUrl(map.bands);
+ if (![map.src,map.bands].every(src=>src?.startsWith('/assets/notes/'))) throw new Error('Coastline assets must be local');
+ // Exchange the fallback during parsing, before lazy loading can request its
+ // two large crops. With scripts disabled the pair is ordinary article HTML.
+ return `<template data-src="/coastline.mjs?v=${assetVersion('coastline.mjs')}">
+  <figure class="media note-media coast-study" ${frame(map,'coastline')}>
+   <div class="coast-map">${noteImageContent(map)}<canvas data-src="${e(map.bands)}" aria-hidden="true"></canvas></div>
+   <div class="coast-controls" role="group" aria-label="Coastline playback">
+    <button type="button" class="coast-play" aria-label="Play coastline change" disabled>
+     <svg viewBox="0 0 24 24" aria-hidden="true"><path class="play" d="M6 3v18l15-9Z"/><path class="pause" d="M5 4h5v16H5zm9 0h5v16h-5Z"/><g class="replay"><path d="M6 7a8 8 0 1 1-1.7 7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 2v8h8Z"/></g></svg>
+     <span>Play</span>
+    </button>
+    <div class="coast-scrub">
+     <button type="button" disabled>Earlier coastline</button>
+     <input type="range" min="0" max="1" step="any" value="0" aria-label="Coastline change" aria-valuetext="Earlier coastline" disabled>
+     <button type="button" disabled>Present coastline</button>
+    </div>
+   </div>
+   <figcaption>${e(map.caption)}</figcaption>
+  </figure>
+ </template>${comparison(item)}
+ <script>{
+  const pair = document.currentScript.previousElementSibling;
+  const source = pair.previousElementSibling;
+  const map = source.content.firstElementChild;
+  pair.replaceWith(map);
+  import(source.dataset.src).then(module => module.enhance(map, pair)).catch(() => map.replaceWith(pair));
+  source.remove();
+ }</script>`;
+};
 const noteSectionMedia = item => {
+ if (item.coastline !== undefined) return coastlineStudy(item);
  if (item.slider !== undefined && !item.images) throw new Error('A slider requires a shared-caption pair');
  if (item.disclosure !== undefined) {
   requiredText(item.disclosure, 'media disclosure label');

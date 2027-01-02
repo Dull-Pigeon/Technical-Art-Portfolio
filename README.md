@@ -86,6 +86,7 @@ Store supplied note images in `Dist/Assets/Notes/<Title-Case-Slug>/` and referen
 - Omit `layout` for a single figure. Use `"portrait"` for a tall diagram. Set `"size": "detail"` on a supporting close-up.
 - For separate captions, place two adjacent `layout: "paired"` images in the section.
 - For one shared caption, use a group with `layout: "paired"`, a nonempty `caption` and an `images` array of exactly two panels. The panels must have identical dimensions and omit individual captions, layouts and disclosures.
+- The mountainside note adds `coastline` to a static pair. Its `src`, `width`, `height`, `alt` and `caption` describe the island. The local `bands` image must match the relief pixel for pixel and encode the order in which contours flood. [Coastline playback](Dist/coastline.mjs) enhances the pair only on articles that request it. Keep both fallback panels available.
 - A nonempty `disclosure` on a single full-width section image creates a collapsed, keyboard-operable figure. Keep the shared plus/minus marker. Only use a disclosure to reveal additional content. A visible figure has a single presentation size and can link to the original for detail.
 - For wide Blueprint, Shader Graph or interface evidence, use `readableWidth` on a single disclosed note image or a case-study image. The value is a positive integer no greater than the source width. Only that figure gains a named, keyboard-focusable horizontal scroll region. Fit ordinary screenshots, covers, posters, portrait captures and Kinetica's runtime architecture to the page.
 

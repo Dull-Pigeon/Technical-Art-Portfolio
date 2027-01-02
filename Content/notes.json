@@ -1547,10 +1547,10 @@
         "paragraphs": [
           "In the second blockout, rows of flats finally climbed out of the frame. But on the map a broad strip of low ground wrapped around the head of the bay. With so much room down there, why build so far up the mountain?",
           "The terrain for that first island was a set of static meshes. For the next study I proposed leaving the present shoreline until much later. I wanted to start with the land as it might have been before the sea rose, work out where rain would run off the mountains and give the rivers time to cut into the slopes.",
-          "Starting from a rough layout of ridges, valleys and low passes, the terrain-generation scripts traced runoff and modelled erosion and deposition. Raising the water level on that surface showed which valleys would fill.",
-          "At the head of the bay the sea reached back along two channels, leaving a tongue of higher ground between them. That was the relationship I’d been looking for. A street on that ridge could once have been well inland and now have water on two sides.",
-          "The revised terrain uses native Landscape tiles in Unreal Engine. Keeping the eroded surface on a separate layer lets me see where a street follows the slope and where it needs a deeper cut.",
-          "Both island studies include the earthworks for streets and terraces. The area between sea level and +30 m with a gradient under 12% shrank from about 67 to 23 square kilometres. Some of that ground still has to carry runoff.",
+          "Starting from a rough layout of ridges, valleys and low passes, the terrain-generation scripts traced runoff and modelled erosion and deposition. As the water rose over that surface, I followed the two rivers that flow into the head of the bay.",
+          "The sea reached up both valleys and the ridge between them became a narrow headland. I could imagine a street running along that ridge. Once well inland, it would now have water on two sides.",
+          "That left me with a different question. How much room had I given the city in each version of the island? The revised terrain uses native Landscape tiles in Unreal Engine. Keeping the eroded surface on a separate layer lets me see where a street follows the slope and where it needs a deeper cut.",
+          "I compared the low ground in the two designs, including the earthworks for streets and terraces in each. Between sea level and +30 m, about 67 square kilometres of the static mesh island had a gradient under 12%. On the revised island that figure was about 23 square kilometres. Some of that ground still has to carry runoff.",
           "At the inlet in the opening image, I wanted to keep the valley open. That meant carrying two routes across it. The higher bridge lets someone walk home from the shops without losing the 20 m they’ve just climbed from the tram."
         ],
         "media": [
@@ -1571,7 +1571,15 @@
                 "alt": "At the higher water level the bay forks inland along the two channels, with a spur of land between them."
               }
             ],
-            "caption": "The same valleys at two water levels, before any terraces were cut. Blue lines on the first map trace runoff. Follow the two largest channels into the second map."
+            "caption": "At the head of the bay, the sea follows the two river valleys inland. Both views show the same terrain before the terraces were cut.",
+            "coastline": {
+              "src": "/assets/notes/confluence-a-city-built-up-the-mountainside/island-drainage.webp",
+              "bands": "/assets/notes/confluence-a-city-built-up-the-mountainside/coast-bands.webp",
+              "width": 1680,
+              "height": 1304,
+              "alt": "Rivers descend from the island’s mountain ridges into a bay on the right. As the sea rises, two valleys at the head of the bay fill with water, leaving a headland between them.",
+              "caption": "Move the slider to follow the sea inland. Lighter blue marks newly flooded ground."
+            }
           },
           {
             "layout": "paired",
@@ -1710,7 +1718,7 @@
           },
           {
             "label": "AI-assisted production",
-            "text": "I worked with ChatGPT on design exploration and technical planning. Codex implemented the terrain generation and scene assembly, produced much of the geometry, ran automated checks and captured the views. It also selected the images, created the walking profile and drafted this article in English for my review."
+            "text": "I worked with ChatGPT on design exploration and technical planning. Codex implemented the terrain generation and scene assembly, produced much of the geometry, ran automated checks and captured the views. It also selected the images, created the walking profile and interactive coastline study, and drafted this article in English for my review."
           }
         ]
       }
