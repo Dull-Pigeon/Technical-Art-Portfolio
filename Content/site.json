@@ -31,9 +31,9 @@
       {
         "heading": "AI-assisted implementation",
         "paragraphs": [
-          "I use ChatGPT to explore design alternatives, examine technical approaches, plan development and organise documentation.",
-          "Codex leads a substantial share of the implementation, including Unreal Blueprints, editor integration, Blender tools, procedural asset generation, scripting, debugging and automated testing. I also use AI in material development, asset production and technical writing.",
-          "AI contributes ideas as well as implementation. I evaluate those suggestions against the project's design goals and make the final decisions about what to adopt."
+          "I use ChatGPT to explore design alternatives, discuss technical approaches, plan development and organise documentation. I assess its design and technical suggestions against the project’s goals.",
+          "I built the early Unreal prototypes myself. For T0, ChatGPT explained the Blueprint nodes and gave me short examples. I wired, adjusted and tested the system. I also built the first T1 row of walls and balconies in Blueprint with AI guidance on specific techniques. Window Kit was an early exception. Codex wrote the Blender add-on to my specifications, and I tested it and requested changes.",
+          "As T1 grew to cover whole buildings and visual editing, Codex took on much of the Blueprint work, editor integration, scripting, procedural asset generation, debugging and automated testing. I also use AI in material development and technical writing. I review the results and decide what to keep."
         ]
       },
       {

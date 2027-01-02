@@ -170,8 +170,8 @@
   "authorship": {
     "title": "Contribution",
     "paragraphs": [
-      "I develop the world, design the architecture and make the key technical and visual decisions. I defined the Spatial Unit model, the editor workflow and my acceptance criteria. I test changes in Unreal and trace problems back to the requirements. When I found gaps at the ends of handrails, I specified separate clearances for the rails and posts and checked the revised joints.",
-      "I use ChatGPT for design discussion and technical planning. Codex led much of the Blueprint work, scripting, tool implementation, procedural asset production and automated testing. It also helped prepare the captures, assembly visualisations, film and written material. I review the results and decide what to keep. My familiarity with the underlying code varies by system."
+      "I develop the world, design the architecture and make the key technical and visual decisions. I designed T1 around Spatial Units, defined the assembly parameters and wired the Blueprints for the first row of walls and balconies in Unreal. I designed the Building Configurator workflow and set the acceptance criteria. When I found gaps at the ends of the handrails, I specified that the posts needed clearance for their base plates but the rails had to reach the walls. I checked the revised joints in Unreal.",
+      "I use ChatGPT for design discussion and technical planning. As T1 expanded to whole buildings and visual editing, Codex led much of the implementation, asset production and automated testing. It also helped prepare the screenshots, assembly visualisations, film and written material. I review the results and decide what to keep. My familiarity with the underlying code varies by system."
     ]
   },
   "media": {
