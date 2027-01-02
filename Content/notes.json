@@ -41,6 +41,19 @@
             "url": "/projects/kinetica/"
           }
         ]
+      },
+      {
+        "heading": "Contributions",
+        "paragraphs": [
+          {
+            "label": "My role",
+            "text": "I designed most of the functions behind the impact effects. I built and refined the deformation in Shader Graph, tuned the particles and tested the results in Unity. I took the project screenshots. Later, I revisited the techniques and answered Gemini’s questions in Chinese and English. My answers formed the first draft of the Technical Breakdown, which was then rewritten in English."
+          },
+          {
+            "label": "AI-assisted production",
+            "text": "Gemini taught me how to work with Shader Graph and particle effects and suggested approaches to the C# code. Some scripts began with AI-generated code that I modified, tested and refined. AI wrote this Development Note."
+          }
+        ]
       }
     ]
   },
@@ -168,6 +181,19 @@
           "Confluence remains in early development. The current district is a graybox environment, while the Blueprint, material, and rendering experiments were developed separately in the UE5 learning sandbox. Procedural city generation, dynamic water behavior, final environment assets, and the full transit system have not yet been implemented.",
           "The next phase focuses on validating pedestrian circulation, architectural massing, terrain connections, and transit geometry before developing more advanced procedural environment tools. The objective is to resolve the district's fundamental spatial relationships and build a coherent, technically grounded environment before expanding the city."
         ]
+      },
+      {
+        "heading": "Contributions",
+        "paragraphs": [
+          {
+            "label": "My role",
+            "text": "I built the procedural Actor and MF_WaterlineWetness in an Unreal sandbox and tested how the wetness mask responded to changes in water level. In the district level, I blocked out the tram stop, shopping street and homes on three terraces. I took the screenshots for this note."
+          },
+          {
+            "label": "AI-assisted production",
+            "text": "ChatGPT guided me through the Blueprint, material and lighting exercises and helped me troubleshoot the results. AI wrote this note."
+          }
+        ]
       }
     ]
   },
@@ -257,6 +283,19 @@
           "The experiment established a functional Blueprint prototype for editable spline-based geometry generation, combining continuous Spline Mesh segments with fixed-spacing Instanced Static Mesh placement. The continuous mesh workflow was validated through Level Editor modifications. The instancing workflow was implemented, but its visual presentation remains provisional.",
           "The prototype is not a completed tram system. Production-ready track geometry, asset alignment, broader reuse testing, and integration into the coastal district remain future work. Vehicle movement, switches, and transport simulation were outside the scope of this experiment.",
           "The primary outcome was a better understanding of spline data, procedural component creation, and instancing as practical tools for environment production. Future development will depend on Confluence's visual and production requirements rather than expanding the system unnecessarily."
+        ]
+      },
+      {
+        "heading": "Contributions",
+        "paragraphs": [
+          {
+            "label": "My role",
+            "text": "I built the spline Blueprint and tested it in the Level Editor. When the cube distorted on bends, I made a mesh with more subdivisions along its length and matched the forward axis to it. I also tested fixed spacing for the repeated pieces and took the screenshots."
+          },
+          {
+            "label": "AI-assisted production",
+            "text": "ChatGPT explained how to sample the spline and place instances, and helped me troubleshoot the results. AI wrote this note."
+          }
         ]
       }
     ]
@@ -350,6 +389,19 @@
           "This session produced an initial facade asset set, a first Blender-to-Unreal import test, and a second modeling and in-engine assembly pass informed by the proportions observed in the environment. It is still an early building kit. The work does not yet establish a complete residential building, a finished retrofit system, or a kit validated across the entire district. Glass geometry is part of the set, while its final in-engine appearance remains a separate material task.",
           "The most useful lesson was to evaluate assets in context before expanding them. The first import made the components available in Unreal; the facade test gave the next modeling pass a concrete direction."
         ]
+      },
+      {
+        "heading": "Contributions",
+        "paragraphs": [
+          {
+            "label": "My role",
+            "text": "I modelled the walls, frames and glass in Blender, prepared the UVs and set the object origins. The first window looked small on the balcony facade in Unreal, so I made a larger one and took screenshots to compare the proportions."
+          },
+          {
+            "label": "AI-assisted production",
+            "text": "ChatGPT walked me through the modelling and export steps and helped me correct mistakes along the way. AI wrote this note."
+          }
+        ]
       }
     ]
   },
@@ -384,7 +436,7 @@
       {
         "heading": "Develop a parameterized Window Kit",
         "paragraphs": [
-          "With AI and Codex assistance, the repeated preparation workflow developed into Window Kit, a Blender add-on with a parameter panel and generation-and-export controls. I defined the module requirements, tested the panel, and used the generated results to check whether the tool preserved the intended asset conventions. The interface also brought the opening preset, module specifications, output mode, and run summary into one place, making the current configuration easier to review.",
+          "Window Kit brings these preparation steps into a Blender add-on with a parameter panel and controls for generating and exporting modules. I could review the opening preset, module specifications, output mode and run summary together in the panel.",
           "The tool connects geometry generation with asset preparation and export, while keeping the resulting assets available for inspection. This matters because a successful tool run is only one part of the workflow: the geometry, UVs, and placement conventions still need to behave as expected when the components are used in the environment."
         ],
         "media": [
@@ -446,8 +498,21 @@
       {
         "heading": "Results and next steps",
         "paragraphs": [
-          "This stage connects component preparation in Blender with repeated assembly in Unreal. Window Kit provides an adjustable way to generate the assets, while BP_ModularFacade controls their distribution across a facade. AI and Codex assisted with tool implementation; my work focused on defining the requirements, testing the output, working through the Blueprint assembly logic, and evaluating the results against Confluence’s architectural needs.",
+          "This stage connects component preparation in Blender with repeated assembly in Unreal. Window Kit provides an adjustable way to generate the assets, while BP_ModularFacade controls their distribution across a facade.",
           "The current result is a tested generation-and-assembly workflow for the inspected window module, with working column and floor controls. Time savings and rendering performance have not been measured. The next step is to introduce module-type selection and evaluate the assembly within a more representative building arrangement, with material refinement following the structural work."
+        ]
+      },
+      {
+        "heading": "Contributions",
+        "paragraphs": [
+          {
+            "label": "My role",
+            "text": "I specified the window modules, tested the Blender add-on and requested changes after checking the pivots and UVs against my original assets. In Unreal I built BP_ModularFacade and checked how the wall, frame and glass lined up as I changed the grid. I took the screenshots in both applications."
+          },
+          {
+            "label": "AI-assisted production",
+            "text": "Codex wrote the Window Kit add-on for Blender. ChatGPT explained the Blueprint approach in Unreal and illustrated it with short examples. AI wrote this note."
+          }
         ]
       }
     ]
@@ -529,6 +594,19 @@
             "composition": "split"
           }
         ]
+      },
+      {
+        "heading": "Contributions",
+        "paragraphs": [
+          {
+            "label": "My role",
+            "text": "I added a module choice to each facade cell, made window placement reusable and built the RebuildFacade function in Blueprint. I changed the module width from 200 to 240 cm and took screenshots to check how the adjoining facade moved."
+          },
+          {
+            "label": "AI-assisted production",
+            "text": "ChatGPT explained the nodes and gave me short Blueprint examples that I adapted to the facade grid. AI wrote this note."
+          }
+        ]
       }
     ]
   },
@@ -606,6 +684,19 @@
           {
             "label": "Archived system · T0 Building Assembly",
             "url": "https://github.com/Dull-Pigeon/Project-Confluence-Public/blob/main/Documentation/Modular-Building-System.md#building-assembly"
+          }
+        ]
+      },
+      {
+        "heading": "Contributions",
+        "paragraphs": [
+          {
+            "label": "My role",
+            "text": "I wired the Blueprint to place all four facades around the footprint, corrected the rotations of C and D and moved the placement logic into PositionFacades. I took screenshots of the shell at two different depths to check the corners."
+          },
+          {
+            "label": "AI-assisted production",
+            "text": "ChatGPT showed me how the relevant Blueprint nodes worked in a small example. AI wrote this note."
           }
         ]
       }
@@ -688,6 +779,19 @@
         "paragraphs": [
           "After testing the corner placement, I organized the building logic under BuildBuildingShell. The workflow calculates the dimensions used by the shell, builds the corner instances, and positions the facades. Separating these steps makes the current assembly easier to inspect as the building system develops.",
           "The next step is to add a simple roof slab that responds to the footprint. With the basic shell in place, I can then return to the architectural and visual development of the residential building."
+        ]
+      },
+      {
+        "heading": "Contributions",
+        "paragraphs": [
+          {
+            "label": "My role",
+            "text": "I added four instanced corner columns and organised the assembly steps in BuildBuildingShell. I varied the width, depth and storey count to check that the columns stayed aligned with the walls. I took the comparison screenshots in Unreal."
+          },
+          {
+            "label": "AI-assisted production",
+            "text": "ChatGPT explained the nodes and demonstrated parts of the Blueprint logic with short examples. AI wrote this note."
+          }
         ]
       }
     ]
@@ -773,6 +877,19 @@
           {
             "label": "Archived system · Modular Building System T0",
             "url": "https://github.com/Dull-Pigeon/Project-Confluence-Public/blob/main/Documentation/Modular-Building-System.md"
+          }
+        ]
+      },
+      {
+        "heading": "Contributions",
+        "paragraphs": [
+          {
+            "label": "My role",
+            "text": "I wired the Blueprint to fit the roof slab to the walls, gave each placed building its own facade layouts and centred the assembly on its footprint. I reduced the depth from three bays to two and took screenshots to check that the roof still met the corners."
+          },
+          {
+            "label": "AI-assisted production",
+            "text": "ChatGPT explained the approach and showed me short examples of the nodes involved. AI wrote this note."
           }
         ]
       }
@@ -886,6 +1003,19 @@
             "url": "https://github.com/Dull-Pigeon/Project-Confluence-Public/blob/main/Documentation/Modular-Building-System.md"
           }
         ]
+      },
+      {
+        "heading": "Contributions",
+        "paragraphs": [
+          {
+            "label": "My role",
+            "text": "I designed the shop frontage and assembled the arcade and both balcony studies by hand in Unreal. The first recess looked too dark, so I moved half a metre of the slab beyond the facade and removed the solid parapet. I took the screenshots to compare the two versions."
+          },
+          {
+            "label": "AI-assisted production",
+            "text": "AI wrote this note."
+          }
+        ]
       }
     ]
   },
@@ -959,6 +1089,19 @@
         "heading": "Bringing the row back to Building 01",
         "paragraphs": [
           "Building 01 gives this prototype its next test. The retrofit design keeps the original stair and hillside access gallery and adds an external lift on the V2 side. A footbridge from V2 gives the second floor a new public entrance as part of its planned conversion to commercial use. The assembly work currently covers one row. I’ll add railings and work through shared boundaries, corner joins and storey stacking before using T1 to assemble the full building."
+        ]
+      },
+      {
+        "heading": "Contributions",
+        "paragraphs": [
+          {
+            "label": "My role",
+            "text": "I designed the assembly logic and parameters for Building System T1. I proposed Spatial Units to describe how many bays each space occupies and gave the wall inset and slab projection separate controls. In Unreal I wired the Blueprint nodes that distribute the wall segments and generate the balconies in the first row. I tested the same balcony with and without a half-metre projection and took the screenshots."
+          },
+          {
+            "label": "AI-assisted production",
+            "text": "I used AI to learn specific Blueprint techniques as I implemented the design. AI also wrote this note."
+          }
         ]
       }
     ],
@@ -1133,8 +1276,20 @@
       {
         "heading": "Back to Building 01",
         "paragraphs": [
-          "I defined the architectural rules, designed the three-panel editor and tested the interactions. ChatGPT helped plan the work. Codex led implementation and automated testing across Blueprints, the browser and the editor. It also helped write this note and capture the examples.",
           "I’ve accepted the configurator for this stage of production. The test shell leaves the interior open. Building 01 still needs to be assembled in the district, including its stair annex and hillside access gallery. For the retrofit, I plan to convert the second floor to shops and connect it to V2 by footbridge. Where should the entrance interrupt the rhythm of those four flats?"
+        ]
+      },
+      {
+        "heading": "Contributions",
+        "paragraphs": [
+          {
+            "label": "My role",
+            "text": "I defined the architectural rules, designed the three-panel Building Configurator and tested the editing workflow. When I spotted gaps at the ends of the handrails, I specified that the posts should leave room for their base plates and the rails should reach the walls. I checked the revised joints in Unreal."
+          },
+          {
+            "label": "AI-assisted production",
+            "text": "ChatGPT helped me plan the work. Codex led the implementation and automated testing across the Blueprints, browser interface and Unreal Editor integration. Codex took the screenshots. AI wrote this note."
+          }
         ]
       }
     ],
@@ -1303,7 +1458,7 @@
         "heading": "Back to the Street",
         "paragraphs": [
           "Back under the six-storey building, the most useful line is the one I can see along the shop windows. It runs past all three frontages. On the other side, five columns interrupt the view of the coast at regular intervals. Low sunlight reaches across the paving line between them.",
-          "I defined the layout, the editing behaviour and the checks I wanted. Codex implemented the Blueprint and editor changes, ran the comparisons and helped prepare these diagrams and this article. My next test is at walking height on the 50 m terrace. If two people stop outside the middle shop, can a third pass under cover without walking around a column?"
+          "My next test is at walking height on the 50 m terrace. If two people stop outside the middle shop, can a third pass under cover without walking around a column?"
         ],
         "media": [
           {
@@ -1318,6 +1473,19 @@
           {
             "label": "Project Confluence · Designing a City That Adapts",
             "url": "/projects/confluence/#building-01"
+          }
+        ]
+      },
+      {
+        "heading": "Contributions",
+        "paragraphs": [
+          {
+            "label": "My role",
+            "text": "I planned the three shopfronts and the five columns along the arcade. I specified how the eraser should distinguish a column from the bay beneath it and asked for a check that would catch even a single window moving elsewhere on the building."
+          },
+          {
+            "label": "AI-assisted production",
+            "text": "Codex implemented the Blueprint and editor changes, compared the Unreal instances before and after the edit, took the screenshots and helped prepare the diagrams. AI wrote this note."
           }
         ]
       }
