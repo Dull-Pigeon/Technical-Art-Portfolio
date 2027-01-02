@@ -453,7 +453,7 @@ ${note.tags?.length?`<div class="tags" aria-label="Technical tags">${note.tags.m
   <nav id="article-navigation" class="article-navigation" aria-label="Development Notes navigation">
    <div class="neighbors">${adjacentNote(notes[index+1],'previous')}${adjacentNote(notes[index-1],'next')}</div>
   </nav>
- </article>`;
+ </article>${contents.length>1?'<script type="module" src="/case-contents.mjs"></script>':''}`;
  const directory = new URL('Notes/'+noteFolder(note.slug)+'/',root);
  mkdirSync(directory,{recursive:true});
  const extraStyles = note.layout === 'sequence' ? stylesheet('note-layouts.css') : '';

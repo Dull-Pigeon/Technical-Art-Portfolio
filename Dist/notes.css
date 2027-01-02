@@ -41,6 +41,8 @@
 .article-reading aside nav span { border-top: 1px solid var(--line); padding-block: 10px 8px; font: italic 1.25rem var(--serif); }
 .article-reading aside nav a { padding: 7px 0; color: var(--muted); font-size: .94rem; font-weight: 400; line-height: 1.42; }
 .article-reading aside nav a:is(:hover,:focus-visible) { color: var(--accent); }
+.article-reading aside nav a[aria-current] { color: var(--accent); -webkit-text-stroke: .026em; }
+.article-reading aside nav a[aria-current]:is(:hover,:focus-visible) { color: #0c4862; }
 .note-body section { margin-bottom: clamp(30px, 3.5vw, 55px); }
 .note-body section:last-child, .note-body .tags { margin-bottom: 0; }
 .note-body h2 { font: 450 clamp(1.55rem, 2.35vw, 2.2rem)/1.15 var(--serif); letter-spacing: -.035em; text-wrap: balance; }
